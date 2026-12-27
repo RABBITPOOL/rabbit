@@ -196,6 +196,11 @@ ol{list-style:none;margin:0;padding:0}
 .reglas ul{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .reglas .caja{padding:20px}.reglas h3{margin:10px 0 6px}.reglas p{font-size:16px}.reglas .boton{margin:22px 4px 0}
 .tras{margin-top:4px}
+.medallero{margin-top:18px}.medallero .dosm{display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center}.medallero .falta{filter:grayscale(1);opacity:.45}
+.medalla{width:120px;height:120px;image-rendering:pixelated}.medallero .pasos{margin:10px 0}.medallero ul{margin:18px 0 0;padding:18px 0 0;border-top:4px dotted var(--line);list-style:none;display:flex;flex-wrap:wrap;gap:16px;text-align:center}.medallero ul:empty{display:none}
+.medallero li span{display:block;font:400 22px/1.1 Pixel,ui-monospace,monospace}.medallero .zona{margin:18px 0 0}.medallero .zona::before{display:none}
+.expo{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}.expo .par{display:flex;gap:10px}.reglas .expo h3{margin:0 0 6px}
+.meds{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.meds:not(:empty){margin-top:6px}.meds canvas{width:40px;height:40px;image-rendering:auto}.meds span{font-size:15px;color:var(--mut)}
 .aviso2{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:22px}.aviso2 .nota{margin:0}
 @media(max-width:900px){.reglas ul{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
@@ -203,6 +208,7 @@ ol{list-style:none;margin:0;padding:0}
 .reglas .caja{display:grid;grid-template-columns:auto 1fr;gap:0 16px}.reglas .ic{grid-row:1/3}.reglas h3{margin-top:0}
 .suelo .caja{grid-template-columns:auto auto;justify-content:space-between}.suelo .caja>div{grid-column:1/-1;grid-row:2}
 .hud .in{grid-template-columns:1fr 1fr;gap:10px}.hola .caja{grid-template-columns:minmax(0,1fr);padding-block:16px 20px}.hola .atajos{grid-template-columns:1fr 1fr}.hola .boton{font-size:24px;padding-inline:8px}.reloj{grid-column:1/-1;grid-row:2;grid-template-columns:auto auto auto;gap:14px;align-items:center;justify-content:center;padding:8px 10px}.reloj .ic{width:32px;height:32px;margin:0}.eq{padding:10px;gap:0 8px}.eq h2{font-size:28px}.eq p[id^=dep]::after{content:none!important}.eq .cara{width:48px;height:42px}.eq p,.reloj b{font-size:14px}.reloj b{text-align:left}.campo{height:320px}
+.medallero .dosm{grid-template-columns:84px 1fr;gap:14px}.medallero .dosm .medalla{width:84px;height:84px}.reglas .expo{grid-template-columns:minmax(0,1fr);gap:12px}.reglas .expo .par{justify-content:center}
 .apila{display:contents}[data-vista=intercambio] .hueco{order:-1}.filtros{gap:10px}.filtros .atajos{width:100%;gap:6px;flex-wrap:nowrap}.filtros button{flex:1 1 auto;text-align:center;font-size:21px;padding-inline:6px}.tabla .d{display:none}.tabla td{padding:10px 4px}.tabla th{padding-inline:4px}.quien{gap:8px}.quien canvas{width:40px;height:44px}.tabla td.p{font-size:25px}.quien code{font-size:13px}.tabla th:first-child,.tabla td:first-child{width:56px}.tabla .pu{min-width:44px;font-size:24px;padding-inline:4px}
 #hist li{grid-template-columns:auto auto}#hist li>div:last-child{grid-column:1/-1}#hist .q{justify-self:end}
 }
@@ -259,6 +265,12 @@ setTimeout(() => {
     <div class="bando"><canvas id="jCara" aria-hidden="true"></canvas><div><div class="num" id="jBando"></div><p id="jParte"></p></div><code id="jDir"></code></div>
     <dl class="datos" id="jDatos"></dl>
   </div>
+  <div class="caja medallero" id="medallero" hidden>
+    <h3>Medalla de la temporada</h3>
+    <div class="dosm"><canvas class="medalla" id="mDibujo" aria-hidden="true"></canvas><div><b id="mCuenta"></b><div class="pasos" id="mBarra" aria-hidden="true"></div><p id="mTexto"></p><p class="nota" id="mNota"></p></div></div>
+    <ul id="mTengo"></ul>
+    <div class="zona" id="medalla" aria-live="polite" hidden></div>
+  </div>
   <div class="zonas">
   <div class="zona caja" id="cobro" aria-live="polite" hidden></div>
   <div class="zona caja" id="entrada" aria-live="polite" hidden></div>
@@ -274,7 +286,10 @@ setTimeout(() => {
   <li class="caja"><i class="ic i-zanahoria"></i><h3>2. Suma puntos</h3><p>Deposita en el juego tu parte de la pool, que se mide en LP. Cada LP da 1 punto por hora. Al pedir la retirada deja de sumar, y lo recoges <span id="rE">1 día</span> después.</p></li>
   <li class="caja"><i class="ic i-copa"></i><h3>3. Gana la semana</h3><p>Gana el bando con más puntos. El que lleva <span id="rN">2</span> derrotas seguidas o más cuenta un <span id="rB">10</span> % más, solo para decidir quién gana. El bando que gana más semanas es campeón de la temporada.</p></li>
   <li class="caja"><i class="ic i-moneda"></i><h3>4. Cobra tu parte</h3><p>Se reparten hasta <span id="rR">100.000</span> RBT por semana: el <span id="rG">70</span> % para el bando ganador. El otro cobra según sus puntos, hasta un <span id="rT">30</span> %. Si empatan, mitad y mitad.</p></li>
-</ul><a class="boton sec" href="documentos.html#reglas">Ver todas las reglas</a></div></section>
+</ul>
+<div class="caja expo"><div class="par"><canvas class="medalla" id="xPlata" role="img" aria-label="Medalla de plata de los Conejos"></canvas><canvas class="medalla" id="xOro" role="img" aria-label="Medalla de oro de las Liebres campeonas"></canvas></div>
+<div><h3>Medallas de temporada</h3><p>Juega <span id="rM">7</span> semanas de la temporada, seguidas o no, y al acabar recoges una medalla de recuerdo. Es de plata, o de oro si tu bando es campeón. No se puede vender ni pasar a otra wallet, y no da RBT ni ventajas.</p></div></div>
+<a class="boton sec" href="documentos.html#reglas">Ver todas las reglas</a></div></section>
 
 <section class="band"><div class="in">
   <h2 class="cartel">Semanas anteriores</h2><div class="caja tras"><ol id="hist"></ol><p class="nota" id="histN"></p></div>
@@ -672,6 +687,38 @@ const Juego = {
   }
 };
 </script>
+<script id="medallas-dibujo">
+// Los mismos datos que guarda RabbitMedalArt.sol. Cada 4 letras son un tramo: 6 bits de fila, 6 de columna y 4 de largo menos uno.
+// Con la fila 63 no hay tramo: es el color de los siguientes. La de los campeones se dibuja encima de la normal
+const Medallas = {
+  MIN_SEMANAS: 7, MIN_LP: 10n ** 16n, // lo mismo que MIN_EPOCHS y MIN_STAKE del contrato; se comprueba al leerlo
+  colores: '2443a82a14102f62f02f7d323d6bea3f9a354c912869b2366cc24a7fa4ff9299ab94592caac4ffc4501ac98b4ed5d9e2d99a1ed9cfc6e0524fff6a13ff8a2bff9d9dffb36bffd09affd23efff3b0fffdf5ffffff',
+  arte: ['fc01005a02ca045004f006c00760085008f00ac00b600c600d000eb00f501060110012b013501460150016b01750187019101aa01b401c701d101ea01f402070211022a023402480252026902730288029202a902b302c802d202e902f3030903130328033203490353036803720389039303a803b203ca03d403dc33e703f1040a04140418b4270431044a045434643471048b049414a614b004cb04d214dc34e814f0050b05111518352035291530055015562563256a158f159515a515ab15cf05d405e705ec060e06130628062d064d16520669066d168d069116a916ae06cd06d106de16e216ea06ee070c0710171d07201724072a172f074c0750075d07601764076b076f078c0790079d07a017a407ab07af07cc07d007dd07e017e407eb07ef080b180f081d0824082c082f184b184f085c0865086c086f188b188f089c08a108a418ac08af18cb18cf08d758e108e418ec08ef190c091009160925092b092f094c095009560964096b096f098c0990099619a309ab09af09cc09d019d609e309ea19ef0a0d0a110a160a230a2a0a2e0a4d0a511a560a630a691a6e0a8d1a920a970a9d2aa30aa90aad1ace0ad30ad85ae03ae80aed0b0f0b140b270b2c0b4f1b551b651b6b1b901baa1bd11be91c120c290fc06ad43ade1ae43b15fb251b57dfc07a532a644a933aa44fc0a7ee082d186d18ad18ed192c296c29ac29ec2a2b2a6b2aaa2ae93b283b673ba90fc0d06d207320ad20b320ec20f2212c2132216c217221ab21b121eb21f1222b2231226a227022aa22b022ea22f02329232f2369236f23a923af23e823ee2428242e2468246e24a814ad24ed252d2fc0f45f449e74e07524456635a735e83629366a26ab26eb272c276c27ac27ec188e08cd190d294d298d29cd2a0e2a4e2a8f2acf3b103b513b920fc11a190a574a600a984aa00fc129230fc1395e599f3fc14046204c2086208c20c720cd2107210d2147214d2188218e21c821ce2208220e2249224f2289228f22c922cf230a2310234a2350238a239023cb23d1240b2411244b2451248c249214cc250c2fc1575f0763079f07a307df07e30fc16791b7a557d1b7e55810c8256850b8665890b8a658d068e65911492649514965599149a469d239e45a123a245fc1751c35599597d5d5f5e51614f6243653f6635693f6a356d2b6e016e45712a7254751b7655fc1a0492070208920b020ca20ef210a212f214a216f218b21ae21cb21ee220b222e224c226d228c22ad22cc22ed230d232c234d236c238d23ac23ce23eb240e242b244e246b248f24aa24cf24ea250f152b171e1722175e0762079e07a207de07e2081e585d789d38a218dd38e21917b9240957699869d7ba171a1a8a5c3a611aa11fc1b458649674d475134552359135d0360f364f268e26ce270d274d278d27cd280d184d188d0',
+    'fc011dd1217021c021f02240257125b026002631297029912a112a402d702e40317032403570364039703a403d703e404170424048804b304c704c904f204f40506050a053105350546054a057105750586058a15b015b505c605ca05cc05ce05ed05ef05f105f50606060b262e263506450647064b06700674067606840686068806b306b506b706c306c716f316f807030708073307380744074a177017770784078917b117b707c507c907f207f60804183618430845287428780882088618b418b908c308c708c918f118f408f809030909093209380944094909720977098509b609c609c809f309f50a053a333a440a480a4a1a701a730a770a840a890a8b0ab00ab20ab70ac40acb0af00af70b050b360b461b741b883b8e0bad0bb03bc84bce0bed0bef4c070c340c470c740c881c920ca90cb21cca6cd20ce90ceb6d0e3d2a3d4d0d6e0d8c0daf0dcd1ded1e0f3e293fc035cb05f0060a0631064a0671068906b206c906f207481772178807b307c807f30808083308480873088808b308c808f30908093309480973098909b209c909f20a090a320a490a720a8a0ab10aca0af10b0b0b300b4b0b700b8c0baf0bcd0bee0c0d1c2d1c4f0c6c0c8f0cac0cd10cea0d120d290fc0435d139d1fc05509053205490572058905b205c905f2060906320649064c066f06720685068a26af26b606c606ca06f106f50706170907320734174707740787078b07b007b407c707ca17f017f4080918311844084908720877088508b608c608f50906190a193019341947094a097109740988098a09b109b309ca09f10a0c0a2f0a452a4c0a6f0a742a871a8c0aaf0ab31ac81acc0aef0af21b0a0b0c0b2f0b310b4c0b6f0b8f0bac0bcf1beb1c093c0f1c2b1c2f3c4c2c500c6b0c6d2c900cab0d4e4d694fc084c804f30507153315471573158715b315c715f3160716331648067306c416cb16ef16f61704170a1730173617451775178517b517c607f508061834184a08710883188918b118b718c418f6190419361945194b097009751986198b09b009b419c709cb09f009f40a0a1a301a851ab51ac52acd0aee0af42b063b0d1b2d1b323b482b4d1b6d1b712b8d0bae0c080c110c2a0c330c483c511c691c703c8a4c910caa0cad4d8d5da95dcf3de93fc102a302e2132213600363039f13a303d8b7ee082d186d18ad18ed192c296c29ac29ec2a2b2a6b2aaa2ae93b283b673ba90fc123591361139913a11fc1651c355c459c35d515dc35e51614361c36243653465c36644693569d26a356d456dd06e43716372507573fc17791779c07a557d277dc07e558174825089b08d60911492639514965599149a559d239e63a121a281fc1821d125c025e1298029b52d893189358035b135f0398039b145f449e74e07524456635a735e83629366a26ab26eb272c276c27ac27ec188e08cd190d294d298d29cd2a0e2a4e2a8f2acf3b103b513b920fc19458649674d475134552359135d0360f364f268e26ce270d274d278d27cd280d184d188d0fc1a25d0',
+    'fc0006d207320ad20b320ec20f2212c2132216c217221ab21b121eb21f1222b2231226a227022aa22b022ea22f02329232f2369236f23a923af23e823ee2428242e2468246e24a814ad24ed252d2fc01005a02ca045004f006c00760085008f00ac00b600c600d000eb00f501060110012b013501460150016b01750187019101aa01b401c701d101ea01f402070211022a023402480252026902730288029202a902b302c802d202e902f3030903130328033203490353036803720389039303a803b203ca03d403dc33e703f1040a04140418b4270431044a045434643471048b049414a614b004cb04d214dc34e814f0050b05111518352035291530055015562563256a158f159515a515ab15cf05d405e705ec060e06130618261d2628062d064d16520657365c3669066d168d06911697369c36a916ae06cd06d106d716da06dc16df06ea06ee070c07101717071a071c071f072a172f074c07500757075a075c075f076b076f078c07900797079a179e07ab07af07cc07d007d707da17de07eb07ef080b180f0817081e082c082f184b184f0856185a085f086c086f188b188f0896189a089f08ac08af18cb18cf08d608df08ec08ef190c09100917191f492b092f094c095009590964096b096f098c0990099909a419ab09af09cc09d019d909e419ea19ef0a0d0a110a190a240a2a0a2e0a4d0a511a580a5b3a640a691a6e0a8d1a920a980a9b0a9e0aa10aa40aa90aad1ace0ad30ad70ada0adc0adf0ae10ae40ae80aed0b0f0b140b172b1c2b212b270b2c0b4f1b551b651b6b1b901baa1bd11be91c120c290fc02919595a3fc04046204c2086208c20c720cd2107210d2147214d2188218e21c821ce2208220e2249224f2289228f22c922cf230a2310234a2350238a239023cb23d1240b2411244b2451248c249214cc250c2fc06ad42adb0ae00ae52b151b1a1b1f1b242b57dfc07a534a653a934a9c1aa53fc09791579fb7d157dfb810681fc8505860b89058a0b8d058e0b911592469517965599179a649d269e63a126a254fc0a7ee082d186d18ad18ed192c296c29ac29ec2a2b2a6b2aaa2ae93b283b673ba90fc0ba200a5f0a9f1add1fc0c51c35599597d5d5f5e51614361b16207653365b06608693369b06a086d246db06e09712471b07209751575b0760afc0e6d906de0719071e0759075e0799079d07d817dc18185858185b3898189b38d8695e599a99da9a1a5a212a591a603a991aa21ad81ae21fc0f45f449e74e07524456635a735e83629366a26ab26eb272c276c27ac27ec188e08cd190d294d298d29cd2a0e2a4e2a8f2acf3b103b513b920fc128d70fc15718071d0758075d0798079c0fc1a0492070208920b020ca20ef210a212f214a216f218b21ae21cb21ee220b222e224c226d228c22ad22cc22ed230d232c234d236c238d23ac23ce23eb240e242b244e246b248f24aa24cf24ea250f152b1fc1b458649674d475134552359135d0360f364f268e26ce270d274d278d27cd280d184d188d0',
+    'fc011dd1217021c021f02240257125b026002631297029912a112a402d702e40317032403570364039703a403d703e404170424048804b304c704c904f204f40506050a053105350546054a057105750586058a15b015b505c605ca05cc05ce05ed05ef05f105f50606060b262e263506450647064b06700674067606840686068806b306b506b706c306c716f316f807030708073307380744074a177017770784078917b117b707c507c907f207f60804183618430845287428780882088618b418b908c308c708c918f118f408f809030909093209380944094909720977098509b609c609c809f309f50a053a333a440a480a4a1a701a730a770a840a890a8b0ab00ab20ab70ac40acb0af00af70b050b360b461b741b883b8e0bad0bb03bc84bce0bed0bef4c070c340c470c740c881c920ca90cb21cca6cd20ce90ceb6d0e3d2a3d4d0d6e0d8c0daf0dcd1ded1e0f3e293fc035cb05f0060a0631064a0671068906b206c906f207481772178807b307c807f30808083308480873088808b308c808f30908093309480973098909b209c909f20a090a320a490a720a8a0ab10aca0af10b0b0b300b4b0b700b8c0baf0bcd0bee0c0d1c2d1c4f0c6c0c8f0cac0cd10cea0d120d290fc0435d139d1fc05509053205490572058905b205c905f2060906320649064c066f06720685068a26af26b606c606ca06f106f50706170907320734174707740787078b07b007b407c707ca17f017f4080918311844084908720877088508b608c608f50906190a193019341947094a097109740988098a09b109b309ca09f10a0c0a2f0a452a4c0a6f0a742a871a8c0aaf0ab31ac81acc0aef0af21b0a0b0c0b2f0b310b4c0b6f0b8f0bac0bcf1beb1c093c0f1c2b1c2f3c4c2c500c6b0c6d2c900cab0d4e4d694fc084c804f30507153315471573158715b315c715f3160716331648067306c416cb16ef16f61704170a1730173617451775178517b517c607f508061834184a08710883188918b118b718c418f6190419361945194b097009751986198b09b009b419c709cb09f009f40a0a1a301a851ab51ac52acd0aee0af42b063b0d1b2d1b323b482b4d1b6d1b712b8d0bae0c080c110c2a0c330c483c511c691c703c8a4c910caa0cad4d8d5da95dcf3de93fc0951c355c459c35d515dc35e51614361c062436533664469336a356d426e25716072237613fc0c791579f07a377d247df07e28820586008a008e04911592459517965599159a649d239e63a121a281fc102a302e2132213600363039f13a303d8b7ee082d186d18ad18ed192c296c29ac29ec2a2b2a6b2aaa2ae93b283b673ba90fc123591361139913a11fc1821d125c025e1298029b52d893189358035b135f0398039b145f449e74e07524456635a735e83629366a26ab26eb272c276c27ac27ec188e08cd190d294d298d29cd2a0e2a4e2a8f2acf3b103b513b920fc19458649674d475134552359135d0360f364f268e26ce270d274d278d27cd280d184d188d0fc1a25d0'],
+  // bando: 1 Conejos, 2 Liebres. temporada: la primera es la 1
+  dibujar(lienzo, bando, oro, temporada) {
+    const L = lienzo.width = lienzo.height = 60, g = lienzo.getContext('2d'), r = (c, x, y, w, h) => { g.fillStyle = '#' + c; g.fillRect(x, y, w, h); };
+    for (const a of Medallas.arte.slice(bando * 2 - 2, bando * 2 - (oro ? 0 : 1))) for (let i = 0, c; i < a.length; i += 4) {
+      const v = parseInt(a.substr(i, 4), 16);
+      if (v >> 10 === 63) c = Medallas.colores.substr((v & 1023) * 6, 6); else r(c, v >> 4 & 63, v >> 10, (v & 15) + 1, 1);
+    }
+    const t = '' + temporada, w = t.length * 8 + 14, x = w < L ? Math.floor((L - w) / 2) : 0;
+    r('2a1410', x + 1, 45, w - 2, 15); r('2a1410', x, 46, w, 13); r(oro ? 'ffd23e' : 'd5d9e2', x + 1, 46, w - 2, 12); r(oro ? 'fff3b0' : 'ffffff', x + 1, 46, w - 2, 1); r(oro ? 'd99a1e' : '9299ab', x + 1, 58, w - 2, 1);
+    [29842, ...[...t].map(d => [31599, 11415, 29671, 29647, 23497, 31183, 31215, 29266, 31727, 31695][d])].forEach((bits, k) => {
+      for (let i = 0; i < 15; i++) if (bits >> (14 - i) & 1) r('2a1410', x + 4 + k * 8 + i % 3 * 2, 48 + Math.floor(i / 3) * 2, 2, 2);
+    });
+  },
+  // Semanas de una temporada en las que el jugador llega al minimo, como epochsPlayed(). hora: segundos
+  jugadas(e, j, temporada, hora) {
+    let n = 0;
+    for (let s = temporada * e.semanasTemporada; s < (temporada + 1n) * e.semanasTemporada; s++) if (Medallas.cuenta(e, j, s, hora)) n++;
+    return n;
+  },
+  cuenta(e, j, semana, hora) { return Juego.puntosJugador(e, j, semana, hora) >= Medallas.MIN_LP * e.duracion; }
+};
+</script>
 <script>
 {
 // Version para los contratos con reparto anual y perdedor segun sus puntos (REGLAS 0.6, con temporadas).
@@ -683,6 +730,8 @@ const JUEGO = '0x0bB389Df8bf107fD94579C9DadC2d8bd5509FDF9';
 const BLOQUE_JUEGO = 12422867;
 // Router oficial de Uniswap v2 en Sepolia. Con otra red hay que cambiarlo
 const ROUTER = '0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3';
+// Contrato de medallas (RabbitMedals). Si se deja vacio, se ven las semanas que llevas, pero no se ofrece recoger nada
+const MEDALLAS = '0x1A51B1Df8c42B40cb4D67975c15DA4561b599641';
 const RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
 const MAX_SEMANAS = 200n, SEL_CATCHUP = '7503a52c';
 
@@ -776,6 +825,82 @@ async function leerJugador(a, e) {
   }
   return j;
 }
+// ---- Medallas: el resto de la pagina no depende de esta lectura ----
+const MAX_MEDALLAS = 1000n; // las ultimas que se leen para la clasificacion
+const med = { vale: false, mias: null, de: new Map(), leidas: 0n };
+const fichaMedalla = ([temporada, b, oro]) => ({ temporada, b: Number(b), oro: oro === 1n });
+async function leerMedallas(e, a) {
+  if (!MEDALLAS) return;
+  const g = d => [MEDALLAS, d];
+  if (!med.vale) {
+    const [[juego], [semanas], [lp]] = await leer([g('0xc3fe3e28'), g('0x26b0916e'), g('0xcb1c2b5c')], e.bloque);
+    if (juego !== BigInt(JUEGO) || Number(semanas) !== Medallas.MIN_SEMANAS || lp !== Medallas.MIN_LP) throw new Error('las medallas no son de este juego');
+    med.vale = true;
+  }
+  if (a) {
+    const ts = [...e.temporadas.keys()], act = (BigInt(e.hora) - e.inicio) / e.duracion / e.semanasTemporada;
+    for (let k = (ts.at(-1) ?? 0n) + 1n; k < act; k++) ts.push(k); // temporadas acabadas que nadie ha cerrado
+    const ids = (await leer(ts.map(k => g('0xc8cbd163' + dir(a) + num(k))), e.bloque)).map(x => x[0]).filter(Boolean);
+    const suyas = (await leer(ids.map(n => g('0xa84b968c' + num(n))), e.bloque)).map(fichaMedalla);
+    // Una lectura vieja que llega tarde no pisa a la nueva: volveria a ofrecer la medalla ya recogida
+    if (a === jugador && !(med.mias?.a === a && med.mias.hora > e.hora)) med.mias = { a, hora: e.hora, lista: suyas };
+  }
+}
+// Las de los demas, para la clasificacion. Va aparte: si falla, el boton de recoger sigue
+async function leerMedallasDeTodos(e) {
+  if (!med.vale) return;
+  const g = d => [MEDALLAS, d];
+  // Una medalla no cambia nunca de wallet, asi que cada una se lee una sola vez
+  const [[total]] = await leer([g('0x18160ddd')], e.bloque);
+  let n = total - MAX_MEDALLAS > med.leidas ? total - MAX_MEDALLAS : med.leidas;
+  while (n < total) {
+    const ns = []; for (let k = n + 1n; k <= total && ns.length < 45; k++) ns.push(k);
+    const q = await leer(ns.flatMap(k => [g('0x6352211e' + num(k)), g('0xa84b968c' + num(k))]), e.bloque);
+    ns.forEach((k, i) => { const w = '0x' + q[2 * i][0].toString(16).padStart(40, '0'); if (!med.de.has(w)) med.de.set(w, new Map()); med.de.get(w).set(k, fichaMedalla(q[2 * i + 1])); });
+    n = med.leidas = ns.at(-1);
+  }
+}
+const nombreMedalla = x => 'Medalla de la temporada ' + (x.temporada + 1n) + ', ' + NOMBRE[x.b] + (x.oro ? ', campeones' : '');
+const retratoMedalla = x => { const c = el('canvas', 'medalla'); Medallas.dibujar(c, x.b, x.oro, x.temporada + 1n); c.setAttribute('role', 'img'); c.setAttribute('aria-label', nombreMedalla(x)); c.title = nombreMedalla(x); return c; };
+let medallasPintadas = '';
+function medallero(m, t) {
+  $('medallero').hidden = !J?.bando;
+  if (!J?.bando) return zona('medalla', '');
+  const S = E.semanasTemporada, k = m.temporada, min = Medallas.MIN_SEMANAS, n = Medallas.jugadas(E, J, k, t), hoy = Medallas.cuenta(E, J, m.actual, t), luego = Medallas.cuenta(E, J, m.actual, m.fin);
+  const quedan = Number((k + 1n) * S - 1n - m.actual), lista = med.mias?.a === J.a ? med.mias.lista : [], tiene = n >= min, llega = n + quedan + (hoy ? 0 : 1) >= min;
+  const clave = [J.a, J.bando, k, n, tiene, luego, lista.map(nombreMedalla)].join('|');
+  if (clave !== medallasPintadas) {
+    medallasPintadas = clave;
+    Medallas.dibujar($('mDibujo'), J.bando, false, k + 1n); $('mDibujo').classList.toggle('falta', !tiene);
+    $('mBarra').replaceChildren(...Array.from({ length: min }, (_, i) => el('i', i < n ? 'ya' : i === n && luego && !hoy ? 'hoy' : '')));
+    $('mTengo').replaceChildren(...lista.map(x => { const li = el('li'); li.append(retratoMedalla(x), el('span', '', x.oro ? 'Campeones' : NOMBRE[x.b])); return li; }));
+  }
+  pon('mCuenta', 'Temporada ' + (k + 1n) + ': ' + Math.min(n, min) + ' de ' + min + ' semanas jugadas');
+  pon('mTexto', tiene ? '¡Conseguida! Se podrá recoger cuando acabe la temporada, el ' + fecha(m.finTemporada) + '.'
+    : !llega ? 'Esta temporada ya no da tiempo a conseguirla. La siguiente empieza el ' + fecha(m.finTemporada) + '.'
+    : (n === min - 1 ? 'Falta 1 semana.' : 'Faltan ' + (min - n) + ' semanas.') + (hoy ? ' La de ahora ya cuenta.' : luego ? ' La de ahora contará si el depósito sigue dentro.' : ' La de ahora no llega al mínimo con este depósito.'));
+  pon('mNota', 'Una semana cuenta con ' + f(pts(Medallas.MIN_LP * E.duracion)) + ' puntos: lo que dan ' + f(uds(Medallas.MIN_LP)) + ' LP durante la semana entera. Si el bando es campeón, la medalla es de oro.');
+  // Recoger: solo de temporadas acabadas, con el contrato leido despues del ultimo cambio
+  let op = null;
+  if (med.vale && med.mias?.a === J.a && mia()) {
+    const ts = [...m.temporadas.keys()].filter(x => x < k && !lista.some(y => y.temporada === x) && Medallas.jugadas(E, J, x, t) >= min).sort((a, b) => a < b ? -1 : 1);
+    if (ts.length) {
+      const x = ts[0], b = J.bandos.get(x) || 0, oro = m.temporadas.get(x).campeon === b;
+      // El contrato cierra 20 semanas como mucho en cada llamada. Si hay mas, el boton para cerrarlas sale en la zona de cobrar
+      if (b && E.cerradas + TOPE >= (x + 1n) * S) op = { a: MEDALLAS, data: '0x379607f5' + num(x), boton: 'Recoger la medalla de la temporada ' + (x + 1n), hecho: 'Medalla recogida. Ya está en tu wallet.', b, oro, x,
+        texto: 'Crea en tu wallet la medalla de la temporada ' + (x + 1n) + ', de ' + (b === 1 ? 'los Conejos' : 'las Liebres') + (oro ? ', de oro por ser campeones' : '') + '. No se puede vender ni pasar a otra wallet, y no da RBT. No mueve tu depósito ni tus tokens: solo pagas la comisión de la red.' };
+      else op = { texto: 'Tienes una medalla por recoger. Antes hay que cerrar semanas atrasadas, con el botón de más abajo.' };
+    }
+  }
+  zona('medalla', op ? op.texto + (op.boton || '') : '', () => op.boton ? [retratoMedalla({ temporada: op.x, b: op.b, oro: op.oro }), bot(op.boton, () => revisar(op, 'medalla'))] : [el('p', '', op.texto)]);
+}
+// Las de cada jugador en la clasificacion: las 3 ultimas y cuantas mas tiene
+const medallasDe = a => [...(med.de.get(a)?.values() || [])].sort((x, y) => x.temporada < y.temporada ? 1 : -1);
+function filaMedallas(a) {
+  const d = el('div', 'meds'), l = medallasDe(a);
+  d.append(...l.slice(0, 3).map(retratoMedalla)); if (l.length > 3) d.append(el('span', '', '+' + (l.length - 3)));
+  return d;
+}
 // ---- Jugadores de la pradera: solo lectura ----
 // El contrato no dice cuantos hay, asi que se cuentan con sus eventos: quien entra, cambia de bando, deposita o pide retirar
 const EV = { '0x040850c6a6d12756ea634bb172e124899591cb8365c95e3188dd0cf5682dad3d': 'entra', '0xe729d442a622cf9bce1b5c149e277812551a468caf8ccef2a92f6f06c6395035': 'cambia', '0x9e71bc8eea02a63969f509818f2dafb9254532904319f9dbda79b67bd34a5f3d': 'mete', '0x57e41df54512c76148b5ba9b643d149752b0d35e493b969bd017d0a3fe5228cf': 'saca',
@@ -863,14 +988,14 @@ function clasificacion(m, t) {
   const general = numerar(todas), lista = verBando ? numerar(todas.filter(j => j.b === verBando)) : general;
   let ver = lista.slice(0, MAX_FILAS); const mio = lista.find(j => j.a === mi);
   if (mio && !ver.includes(mio)) ver = [...ver, mio];
-  const clave = [modo, verBando, mi, !!mia(), ...ver.map(j => j.a + j.b)].join('|');
+  const clave = [modo, verBando, mi, !!mia(), ...ver.map(j => j.a + j.b + '.' + (med.de.get(j.a)?.size || 0))].join('|');
   if (clave !== tablaPintada) {
     tablaPintada = clave;
     $('tabla').querySelector('th:last-child').hidden = !semana;
     $('filas').replaceChildren(...ver.map(j => {
       const tr = el('tr', j.a === mi ? 'yo' : ''), quien = el('div', 'quien'), cara = el('canvas'), txt = el('div'), code = el('code', '', j.a.slice(0, 6) + '…' + j.a.slice(-4)), c = [el('td'), el('td'), el('td', 'p'), el('td', 'd'), el('td', 'd')];
       cara.setAttribute('aria-hidden', 'true'); Pradera.retrato(cara, j.b - 1); code.title = j.a;
-      txt.append(code, el('span', 'q ' + CLASE[j.b], j.a === mi && mia() ? NOMBRE[j.b] + ', eres tú' : NOMBRE[j.b])); quien.append(cara, txt);
+      txt.append(code, el('span', 'q ' + CLASE[j.b], j.a === mi && mia() ? NOMBRE[j.b] + ', eres tú' : NOMBRE[j.b])); txt.append(filaMedallas(j.a)); quien.append(cara, txt);
       c[0].append(el('span', 'pu')); c[1].append(quien); c[4].hidden = !semana; tr.append(...c); return tr;
     }));
   }
@@ -1027,6 +1152,10 @@ async function cargar() {
     desfase = Math.abs(d) < 90 ? 0 : d; // reloj del PC mal puesto: manda la red
     E = e; leido = Date.now();
     if (a === jugador) J = j;
+    // Tras una transaccion se espera a las medallas, para no volver a ofrecer la que se acaba de recoger. Si falla, se deja de ofrecer
+    const pm = leerMedallas(e, a).catch(() => { med.mias = null; });
+    pm.then(() => leerMedallasDeTodos(e)).then(pintar, () => {});
+    if (paso.fase === 'espera' && paso.zona === 'medalla') await pm; else pm.then(pintar);
     $('aviso').hidden = true;
     pintar(); historial();
     contar(e); // sin esperar: el marcador no depende de esto
@@ -1072,6 +1201,7 @@ function pintar() {
   cobro(m, t);
   // Ni el dibujo ni la clasificacion pueden parar lo demas
   try { animales(m); } catch {}
+  try { medallero(m, t); } catch {}
   try { clasificacion(m, t); } catch {}
   try { tablon(t); } catch {}
 }
@@ -1127,7 +1257,7 @@ function historial() {
   pon('histN', !todo.length ? 'La primera semana todavía se está jugando. Aquí aparecerá el ganador en cuanto termine.'
     : (m.pendientes.length ? '“Sin cerrar”: la semana ya terminó, pero nadie ha enviado aún la transacción que guarda el resultado en el contrato. El ganador está calculado con sus mismas reglas. ' : '')
       + (todo.length > 24 ? 'Se muestran las últimas 24. ' : '') + 'En el contrato las semanas empiezan en 0: la semana 1 de aquí es la 0 allí.');
-  pon('rN', '' + E.minDerrotas); pon('rB', '' + Number(E.bonoBps) / 100); pon('rR', f(uds(Juego.semanalEn(E, m.actual)), 0)); pon('rT', '' + (100 - Number(E.ganadorBps) / 100)); pon('rG', '' + Number(E.ganadorBps) / 100); pon('rD', espera()); pon('rE', espera()); pon('rH', espera()); pon('rS', '' + E.semanasTemporada);
+  pon('rN', '' + E.minDerrotas); pon('rB', '' + Number(E.bonoBps) / 100); pon('rR', f(uds(Juego.semanalEn(E, m.actual)), 0)); pon('rT', '' + (100 - Number(E.ganadorBps) / 100)); pon('rG', '' + Number(E.ganadorBps) / 100); pon('rD', espera()); pon('rE', espera()); pon('rH', espera()); pon('rS', '' + E.semanasTemporada); pon('rM', '' + Medallas.MIN_SEMANAS);
 }
 
 // ---- Entrar y cobrar: unica parte que envia transacciones, y siempre las aprueba la wallet ----
@@ -1494,6 +1624,7 @@ window.rabbitListo = true; $('aviso').hidden = true; $('reintentar').onclick = c
 irA();
 let guardado = ''; try { guardado = localStorage.getItem('rabbit-jugador') || ''; } catch {}
 if (/^0x[0-9a-fA-F]{40}$/.test(guardado)) elegir(guardado); else cargar();
+Medallas.dibujar($('xPlata'), 1, false, 1); Medallas.dibujar($('xOro'), 2, true, 1);
 botones();
 window.addEventListener('eip6963:announceProvider', ev => { const d = ev.detail; if (d?.info) anadir(d.info.rdns || d.info.uuid, d.info.name || 'wallet', d.provider); });
 window.dispatchEvent(new Event('eip6963:requestProvider'));
