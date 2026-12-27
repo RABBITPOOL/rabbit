@@ -114,6 +114,18 @@ main:has(#ficha:not([hidden])) .hola{display:none}
 .caja .nota{color:var(--mut)}
 .marca a{color:inherit;text-decoration:none}
 .apila{display:grid;gap:18px;align-content:start}.apila>.cartel{margin-bottom:-4px}
+/* Tablon, letrero de la pradera y escena de cierre */
+#tablon li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:center;padding:10px 0}#tablon li+li{border-top:4px dotted var(--line)}
+#tablon canvas{width:40px;height:44px;image-rendering:pixelated}#tablon time{font-size:15px;color:var(--mut);white-space:nowrap}#tablon .nuevo{background:#ffe48a}
+#masTablon{margin-top:12px}
+.suceso{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 20px 16px;text-align:center;font:400 26px/1.1 Pixel,ui-monospace,monospace;margin:0;z-index:1}
+#hist .ver{font-size:20px;min-height:40px;padding:2px 12px 7px;margin-top:6px}
+.escena{width:min(760px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);border:4px solid var(--ink);padding:0;background:var(--papel);color:var(--ink);overflow:auto}
+.escena::backdrop{background:#1c0d0ad9}
+.escena canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;border-bottom:4px solid var(--ink)}
+.escena .txt{padding:18px 22px 22px;display:grid;gap:10px}.escena h2{font:400 clamp(32px,6vw,50px)/1 Pixel,ui-monospace,monospace}
+.escena .nota{margin:0;color:var(--mut)}.escena .nota:empty,#eTuyo:empty{display:none}#eTuyo{background:var(--oro);border:4px solid var(--ink);padding:10px 14px}
+.escena .atajos{margin-top:6px}
 /* Intercambio */
 .lado{background:var(--papel2);border:4px solid var(--ink);padding:12px 16px 14px}
 .lado label,.lado .t{font:400 25px/1.1 Pixel,ui-monospace,monospace;color:var(--mut)}
@@ -210,11 +222,16 @@ ol{list-style:none;margin:0;padding:0}
   <div class="barra" aria-hidden="true"><i class="c" id="ladoC" style="width:50%"></i><i class="l" id="ladoL" style="width:50%"></i></div>
 </div></section>
 <div data-vista="juego">
-<div class="campo"><canvas id="campo" role="img" aria-label="Pradera con un animal por cada jugador"></canvas></div>
+<div class="campo"><canvas id="campo" role="img" aria-label="Pradera con un animal por cada jugador"></canvas><p class="suceso caja" id="suceso" role="status" hidden></p></div>
 <div class="hierba" aria-hidden="true"></div>
 <div class="suelo"><div class="in"><div class="caja"><b id="nC"></b><div><p id="leyenda">Contando los jugadores…</p><p id="estado" role="status">Leyendo Sepolia…</p></div><b id="nL"></b></div></div></div>
 
 <section class="band veredicto"><div class="in"><div class="caja"><i class="ic"></i><h2 id="veredicto">Cargando el marcador…</h2><div class="datosv"><p id="temporada"></p><p id="prevision"></p><p id="bonus"></p></div></div></div></section>
+
+<section class="band"><div class="in">
+  <h2 class="cartel">Qué está pasando</h2>
+  <div class="caja"><ol id="tablon"></ol><button class="sec" id="masTablon" type="button" hidden>Ver más</button><p class="nota" id="tablonN">Leyendo lo que ha pasado…</p></div>
+</div></section>
 
 <section class="band" id="jugar"><div class="in">
   <h2 class="cartel">Juega</h2>
@@ -304,6 +321,12 @@ ol{list-style:none;margin:0;padding:0}
 </div></section>
 </div>
 </main>
+<dialog class="escena" id="escena" aria-labelledby="eTitulo">
+  <canvas id="eCampo" role="img" aria-label="Pradera al cerrar la semana"></canvas>
+  <div class="txt"><h2 id="eTitulo"></h2><p id="ePuntos"></p><p id="eTuyo"></p><p class="nota" id="eMas"></p>
+    <div class="atajos"><button id="eImagen" type="button">Guardar imagen</button><a class="boton sec" id="eX" target="_blank" rel="noopener noreferrer">Escribir en X</a><button class="sec" id="eCerrar" type="button">Cerrar</button></div>
+    <p class="nota" id="eAviso" role="status"></p></div>
+</dialog>
 <footer class="pie"><div class="in">
 <nav aria-label="Pie de página"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a href="documentos.html#tokenomics">Tokenomics</a><a href="documentos.html#ruta">Hoja de ruta</a><a href="documentos.html#contratos">Contratos</a><a href="documentos.html#seguridad">Seguridad</a></nav>
 <p>Contacto: <a href="mailto:rabbitpool@proton.me">rabbitpool@proton.me</a>. En X: <a href="https://x.com/RabbitpoolPlay" target="_blank" rel="noopener noreferrer">@RabbitpoolPlay</a></p>
@@ -373,14 +396,15 @@ const Pradera = (() => {
   const azar = s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, ((s ^ s >>> 13) >>> 0) / 4294967296);
   const PASO_X = 14, PASO_Y = 8, REDONDOS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 5000, 10000];
 
-  function crear(lienzo) {
+  function crear(lienzo, fijo) { // fijo: [ancho, alto] para la escena de cierre, que siempre se dibuja igual
     const g = lienzo.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion:reduce)');
-    let n = [0, 0], yo = -1, W = 0, H = 0, hz = 0, fondo = null, clave = '', bichos = [], cada = 1, aviso = null, puesto = false;
+    let n = [0, 0], yo = -1, W = 0, H = 0, hz = 0, fondo = null, clave = '', bichos = [], cada = 1, aviso = null, puesto = false, gana = 0;
+    const fiesta = [0, 0];
     const sitios = (w, h) => { const z = Math.round(h * .5), cols = Math.floor((w / 2 - 22) / PASO_X) + 0, filas = Math.floor((h - 5 - z - 8) / PASO_Y) + 1; return { z, cols, filas, caben: cols * filas }; };
 
     function medir() {
-      const cw = lienzo.clientWidth, ch = lienzo.clientHeight, mas = Math.max(...n);
-      if (!cw || !ch) return;
+      const [cw, ch] = fijo || [lienzo.clientWidth, lienzo.clientHeight], mas = Math.max(...n);
+      if (cw < 160 || !ch) return; // sin sitio para dibujar
       // Pixeles gordos con poca gente, mas finos si hace falta sitio. Si aun asi no caben, cada animal vale por varios
       let e = cw < 600 ? 4 : 6, s;
       for (;; e--) { s = sitios(Math.ceil(cw / e), Math.ceil(ch / e)); if (e === 2 || s.caben * .72 >= mas) break; }
@@ -469,13 +493,17 @@ const Pradera = (() => {
       if (!fondo) return;
       g.drawImage(fondo, 0, 0);
       for (const a of bichos) {
-        const s = dibujo(a.b, a.tono, (t + a.fase * 3 | 0) % 70 < 2 && !quieto.matches), v = (t + a.fase) % a.ritmo;
+        const s = dibujo(a.b, a.tono, gana === 2 - a.b || (t + a.fase * 3 | 0) % 70 < 2 && !quieto.matches), feliz = gana === a.b + 1 || t < fiesta[a.b], triste = gana === 2 - a.b, v = (t + a.fase) % (feliz ? 9 + a.ritmo % 8 : a.ritmo);
         let sube = v < 6 ? [2, 4, 5, 5, 4, 2][Math.floor(v)] : 0, x = a.x;
         // Al entrar viene saltando desde su lado de la pantalla
         if (a.entra > 0) { a.entra = Math.max(0, a.entra - .045); x += Math.round((a.b ? W - a.x + 4 : -a.x - 20) * a.entra); sube = Math.round(Math.abs(Math.sin(a.entra * 22)) * 7); }
-        if (quieto.matches) { x = a.x; sube = 0; }
+        if (quieto.matches || triste) { x = a.x; sube = 0; }
         g.fillStyle = a.b ? '#1d5c34' : '#4c9128'; g.fillRect(x + 2, a.y - 1, 12, 2);
-        g.drawImage(s, x, a.y - s.height - sube);
+        if (triste) { // cabizbajo: la cabeza dos pixeles mas abajo y una lagrima
+          const q = a.b ? 12 : 9, y = a.y - s.height;
+          g.drawImage(s, 0, q, 16, s.height - q, x, y + q, 16, s.height - q); g.drawImage(s, 0, 0, 16, q, x, y + 3, 16, q);
+          g.fillStyle = '#7ec8f0'; g.fillRect(x + (a.b ? 1 : 14), y + q + 3 + (quieto.matches ? 0 : (t + a.fase | 0) % 18 / 4 | 0), 1, 2);
+        } else g.drawImage(s, x, a.y - s.height - sube);
         if (a.yo) a.fx = x, a.fy = a.y - s.height - sube;
       }
       // Un bando sin nadie tiene un cartel que invita a entrar
@@ -490,19 +518,81 @@ const Pradera = (() => {
         g.fillStyle = ['#ff6fa3', '#fff', '#ffd23e'][i]; g.fillRect(x - 1 - a, y, 1 + a, 2); g.fillRect(x + 1, y, 1 + a, 2); g.fillStyle = '#2a1410'; g.fillRect(x, y, 1, 2);
         if ((t + i * 17) % 40 < 26) { g.fillStyle = '#ffe97a'; g.fillRect(Math.round(W * (.62 + i * .12) + Math.sin(t / 31 + i) * 10), Math.round(hz + 1 + i * 6 + Math.cos(t / 17 + i) * 5), 1, 1); }
       }
+      // Confeti en el lado que celebra y lluvia en el que pierde. Sin movimiento si la persona lo prefiere asi
+      for (const b of [0, 1]) {
+        const x0 = b ? W / 2 + 5 : 0, w = W / 2 - 6, k = quieto.matches ? 40 : t;
+        if (gana === b + 1 || t < fiesta[b]) for (let i = 0; i < w / 3; i++) { g.fillStyle = ['#ffd23e', '#ff6fa3', '#fffdf5', PANUELO[b]][i % 4]; g.fillRect(Math.round(x0 + (i * 37.7 + Math.sin(k / 9 + i) * 3 + w) % w), Math.round((i * 23.3 + k * (.7 + i % 3 * .25)) % H), 1 + i % 2, 1 + (i + (k >> 2)) % 2); }
+        else if (gana === 2 - b) for (let i = 0; i < w / 4; i++) { g.fillStyle = b ? '#8fb0ff' : '#7ec8f0'; g.fillRect(Math.round(x0 + i * 29.3 % w), Math.round((i * 17.9 + k * 3) % H), 1, 2); }
+      }
       const m = bichos.find(a => a.yo);
       if (m) { const y = m.fy - 9 + (quieto.matches ? 0 : Math.floor(t / 4) % 2), x = m.fx + 4;
         g.fillStyle = '#2a1410'; g.fillRect(x - 1, y - 1, 11, 4); g.fillRect(x + 1, y + 3, 7, 2); g.fillRect(x + 3, y + 5, 3, 2);
         g.fillStyle = '#ffd23e'; g.fillRect(x, y, 9, 2); g.fillRect(x + 2, y + 2, 5, 2); g.fillRect(x + 4, y + 4, 1, 2); }
     }
     let ult = 0;
-    const bucle = h => { requestAnimationFrame(bucle); if (h - ult < 66) return; ult = h; t++; if (!quieto.matches || t % 8 === 0) pintar(); };
+    const bucle = h => { requestAnimationFrame(bucle); if (h - ult < 66 || !lienzo.clientWidth) return; ult = h; t++; if (!quieto.matches || t % 8 === 0) pintar(); };
     const ro = new ResizeObserver(() => { medir(); pintar(); }); ro.observe(lienzo); requestAnimationFrame(bucle);
-    return { poner(c, l, mio = -1) { n = [c, l]; yo = mio; puesto = true; medir(); pintar(); }, alCambiar(fn) { aviso = fn; }, get cada() { return cada; } };
+    return { poner(c, l, mio = -1) { n = [c, l]; yo = mio; puesto = true; medir(); pintar(); }, alCambiar(fn) { aviso = fn; }, celebrar(b) { fiesta[b] = t + 90; }, final(b) { gana = b; pintar(); }, get cada() { return cada; } };
   }
   function retrato(lienzo, b, tono = 0) { const s = dibujo(b, tono); lienzo.width = 20; lienzo.height = 22; lienzo.getContext('2d').drawImage(s, 2, 22 - s.height); }
   return { crear, retrato };
 })();
+</script>
+<script id="cronica">
+// Cuenta lo que ha pasado usando solo los eventos del contrato y la hora de sus bloques. No lee ni envia nada.
+const Cronica = {
+  // Bando de una wallet en una temporada, segun lo que ha pedido hasta entonces. 0 si no tiene
+  bando(j, temporada) {
+    let b = 0, s = -2n;
+    for (const [k, x] of j.bandos) if (k <= temporada && k > s) { s = k; b = x; }
+    return b === 1 || b === 2 ? b : 0;
+  },
+  aplicar(g, x) {
+    let j = g.get(x.quien); if (!j) g.set(x.quien, j = { dep: 0n, movs: 0, bandos: new Map() });
+    if (x.t === 'entra') j.bandos.set(-1n, Number(x.v)); else if (x.t === 'cambia') j.bandos.set(x.s, Number(x.v));
+    else if (x.t !== 'cobra') { j.dep += x.t === 'mete' ? x.v : -x.v; j.movs++; }
+    return j;
+  },
+  // Cuantas wallets con deposito tenia cada bando al acabar la semana n
+  animales(e, eventos, n) {
+    const fin = e.inicio + (n + 1n) * e.duracion, g = new Map(), c = [0, 0];
+    for (const x of eventos) if (x.h <= fin) Cronica.aplicar(g, x);
+    for (const j of g.values()) { const b = Cronica.bando(j, n / e.semanasTemporada); if (b && j.dep > 0n) c[b - 1]++; }
+    return c;
+  },
+  // Lo ultimo que ha pasado, de lo mas nuevo a lo mas viejo. m es Juego.calcular(e, hora)
+  lista(e, m, eventos, semanas, hora) {
+    if (eventos.some(x => x.h == null)) return null; // sin la hora de los bloques no se puede contar
+    const ini = e.inicio + m.actual * e.duracion, g = new Map(), todo = [], elige = new Map(), nuevos = [];
+    const suma = () => { const d = [0n, 0n]; for (const j of g.values()) { const b = Cronica.bando(j, m.temporada); if (b) d[b - 1] += j.dep; } return d; };
+    let dep = null, p = [0n, 0n], t = ini, manda = 0;
+    // Avanza el marcador en linea recta hasta el momento h y apunta si un bando adelanta al otro
+    const avanza = h => {
+      const d0 = p[0] - p[1], v = dep[0] - dep[1], dt = h - t, d1 = d0 + v * dt, quien = d1 > 0n ? 1 : d1 < 0n ? 2 : 0;
+      if (quien && manda && quien !== manda) { const a = d0 < 0n ? -d0 : d0, w = v < 0n ? -v : v; nuevos.push({ t: 'adelanta', b: quien, h: t + a / w + 1n, quien: '' }); }
+      if (quien) manda = quien;
+      p = [p[0] + dep[0] * dt, p[1] + dep[1] * dt]; t = h;
+    };
+    for (const x of eventos) {
+      if (x.h > hora) continue;
+      if (x.h > ini) { dep ??= suma(); avanza(x.h); }
+      const antes = g.get(x.quien), tenia = antes?.dep ?? 0n, movs = antes?.movs ?? 0, j = Cronica.aplicar(g, x);
+      if (dep) dep = suma();
+      const b = Cronica.bando(j, (x.h - e.inicio) / e.duracion / e.semanasTemporada), y = { b, h: x.h, quien: x.quien, v: x.v };
+      if (x.t === 'entra') { y.t = 'elige'; elige.set(x.quien, y); }
+      else if (x.t === 'cambia') { y.t = Number(x.v) === b ? 'sigue' : 'pide'; y.s = x.s; }
+      else if (x.t === 'mete') { y.t = !movs ? 'llega' : tenia ? 'suma' : 'vuelve'; if (!movs) { const z = elige.get(x.quien); if (z) todo.splice(todo.indexOf(z), 1); } }
+      else if (x.t === 'saca') y.t = j.dep ? 'baja' : 'sale';
+      else { y.t = 'cobra'; y.s = x.s; }
+      todo.push(y);
+    }
+    dep ??= suma(); avanza(hora);
+    // Los adelantamientos solo se cuentan si el marcador rehecho da justo lo que dice el contrato
+    if (p[0] === m.c && p[1] === m.l) todo.push(...nuevos);
+    for (const r of semanas) if (r.c + r.l) todo.push({ t: 'cierre', b: r.gana, h: e.inicio + (r.n + 1n) * e.duracion, s: r.n, quien: '' });
+    return todo.sort((a, b) => a.h < b.h ? 1 : a.h > b.h ? -1 : 0);
+  }
+};
 </script>
 <script id="reglas-juego">
 // Calcula lo mismo que RabbitFactions.sol, sin enviar nada. Todo en enteros (BigInt), como el contrato.
@@ -676,7 +766,8 @@ async function leerJugador(a, e) {
 }
 // ---- Jugadores de la pradera: solo lectura ----
 // El contrato no dice cuantos hay, asi que se cuentan con sus eventos: quien entra, cambia de bando, deposita o pide retirar
-const EV = { '0x040850c6a6d12756ea634bb172e124899591cb8365c95e3188dd0cf5682dad3d': 'entra', '0xe729d442a622cf9bce1b5c149e277812551a468caf8ccef2a92f6f06c6395035': 'cambia', '0x9e71bc8eea02a63969f509818f2dafb9254532904319f9dbda79b67bd34a5f3d': 'mete', '0x57e41df54512c76148b5ba9b643d149752b0d35e493b969bd017d0a3fe5228cf': 'saca' };
+const EV = { '0x040850c6a6d12756ea634bb172e124899591cb8365c95e3188dd0cf5682dad3d': 'entra', '0xe729d442a622cf9bce1b5c149e277812551a468caf8ccef2a92f6f06c6395035': 'cambia', '0x9e71bc8eea02a63969f509818f2dafb9254532904319f9dbda79b67bd34a5f3d': 'mete', '0x57e41df54512c76148b5ba9b643d149752b0d35e493b969bd017d0a3fe5228cf': 'saca',
+  '0x987d620f307ff6b94d58743cb7a7509f24071586a77759b77c2d4e29f75a2f9a': 'cobra' }; // cobrar no cambia el recuento: solo sale en el tablon
 const TRAMO = 45000, REPASO = 40; // el nodo admite 50.000 bloques por peticion; los ultimos se repasan por si la red los reordena
 let eventos = [], hasta = BLOQUE_JUEGO - 1, contando = false, gente = null, falloGente = false;
 async function pedirEventos(de, a) {
@@ -685,7 +776,7 @@ async function pedirEventos(de, a) {
     try {
       const [r] = await rpc([['eth_getLogs', [{ address: JUEGO, topics: [Object.keys(EV)], fromBlock: '0x' + de.toString(16), toBlock: '0x' + a.toString(16) }]]]);
       return r.filter(x => !x.removed && x.address.toLowerCase() === JUEGO.toLowerCase()).map(x => ({ b: Number(x.blockNumber), t: EV[x.topics[0]], quien: x.topics[1],
-        v: BigInt(x.data.slice(0, 66)), s: x.topics[2] ? BigInt(x.topics[2]) : 0n }));
+        h: /^0x[0-9a-f]{1,12}$/i.test(x.blockTimestamp) ? BigInt(x.blockTimestamp) : null, v: BigInt(x.data.slice(0, 66)), s: x.topics[2] ? BigInt(x.topics[2]) : 0n }));
     } catch (err) { if (i >= 11) throw err; await new Promise(k => setTimeout(k, 300)); }
   }
 }
@@ -706,21 +797,23 @@ async function contar(e) {
     }
     const g = new Map();
     for (const x of eventos) {
-      if (x.b > fin) continue;
+      if (x.b > fin || x.t === 'cobra') continue;
       let j = g.get(x.quien); if (!j) g.set(x.quien, j = { dep: 0n, movs: 0, bandos: new Map() });
       if (x.t === 'entra') j.bandos.set(-1n, Number(x.v)); else if (x.t === 'cambia') j.bandos.set(x.s, Number(x.v));
       else { j.dep += x.t === 'mete' ? x.v : -x.v; j.movs++; }
     }
     const m = Juego.calcular(e, BigInt(e.hora)), suma = [0n, 0n, 0n];
     for (const j of g.values()) suma[bandoDe(j, m.temporada)] += j.dep;
+    const vistos = eventos.filter(x => x.b <= fin);
     hasta = Math.max(BLOQUE_JUEGO - 1, fin - REPASO); eventos = eventos.filter(x => x.b <= hasta);
     // Si algun bando no cuadra con sus depositos en el contrato, faltan eventos: se empieza de cero en vez de ensenar un numero falso
     if (suma[0] || suma[1] !== m.depC || suma[2] !== m.depL) { eventos = []; hasta = BLOQUE_JUEGO - 1; throw new Error('el recuento no cuadra'); }
     gente = [...g].filter(([, j]) => j.dep > 0n); falloGente = false;
+    try { contarNovedades(e, m, vistos); } catch {}
     if (vista === 'clasificacion') await leerClasificacion(e, g, m);
   } catch { falloGente = true; }
   contando = false;
-  if (E) pintar();
+  if (E) { pintar(); try { cierreSolo(); } catch {} }
 }
 // ---- Clasificacion: solo lectura. Los puntos salen del contrato y avanzan solos con el deposito de cada uno ----
 const MAX_FILAS = 100, MAX_LEIDOS = 400;
@@ -805,6 +898,112 @@ function animales(m) {
   const d = 'Pradera con ' + $('nC').textContent + ' a la izquierda y ' + $('nL').textContent + ' a la derecha';
   if ($('campo').getAttribute('aria-label') !== d) $('campo').setAttribute('aria-label', d);
 }
+// ---- Tablon y escena de cierre: solo lectura, todo sale de los eventos del contrato ----
+let registro = null, noticias = null, sabidas = null, masNoticias = false, cola = [], letrero = 0, tablonPintado = '';
+const clave = x => [x.t, x.quien, x.b, x.s ?? '', x.v ?? '', x.t === 'adelanta' ? x.h / 60n : x.h].join('.');
+const LOS = ['', 'los Conejos', 'las Liebres'], UNO = ['Un jugador', 'Un conejo', 'Una liebre'], mayus = x => x[0].toUpperCase() + x.slice(1);
+function frase(x) {
+  const yo = mia() && x.quien === '0x' + dir(J.a), q = yo ? '' : UNO[x.b], ha = yo ? 'Has ' : ' ha ', lp = x.v != null ? f(uds(x.v)) + ' LP' : '';
+  return x.t === 'llega' ? (yo ? 'Has entrado en la pradera con ' + lp + '.' : (x.b === 1 ? 'Un conejo nuevo' : 'Una liebre nueva') + ' ha entrado con ' + lp + '.')
+    : x.t === 'vuelve' ? q + ha + 'vuelto con ' + lp + '.' : x.t === 'suma' ? q + ha + 'añadido ' + lp + '.'
+    : x.t === 'baja' ? q + ha + 'pedido retirar ' + lp + '.' : x.t === 'sale' ? q + ha + 'pedido retirar todo, ' + lp + '.'
+    : x.t === 'elige' ? (yo ? 'Has' : 'Alguien ha') + ' elegido ' + LOS[x.b] + ', pero aún no ha' + (yo ? 's' : '') + ' depositado.'
+    : x.t === 'pide' ? q + ha + 'pedido pasar a ' + LOS[3 - x.b] + ' en la temporada ' + (x.s + 1n) + '.' : x.t === 'sigue' ? q + ha + 'decidido seguir con ' + LOS[x.b] + '.'
+    : x.t === 'cobra' ? q + ha + 'cobrado ' + f(uds(x.v)) + ' RBT de la semana ' + (x.s + 1n) + '.'
+    : x.t === 'adelanta' ? mayus(LOS[x.b]) + ' se ponen por delante.'
+    : 'Acaba la semana ' + (x.s + 1n) + (x.b ? ': ganan ' + LOS[x.b] + '.' : ' en empate.');
+}
+const hace = s => s < 60 ? 'ahora mismo' : s < 3600 ? 'hace ' + Math.floor(s / 60) + ' min' : s < 86400 ? 'hace ' + Math.floor(s / 3600) + ' h' : 'hace ' + (s < 172800 ? '1 día' : Math.floor(s / 86400) + ' días');
+function contarNovedades(e, m, eventos) {
+  registro = eventos;
+  noticias = Cronica.lista(e, m, eventos, [...resultados.values(), ...m.pendientes], BigInt(e.hora));
+  if (!noticias) return;
+  const antes = sabidas; sabidas = new Set(noticias.map(clave));
+  if (!antes) return; // al abrir la pagina no se anuncia lo que ya habia pasado
+  for (const x of noticias.filter(x => !antes.has(clave(x)) && x.t !== 'cierre' && BigInt(e.hora) - x.h < 600n).reverse()) if (cola.length < 5) cola.push(x);
+}
+function tablon(t) {
+  if (vista !== 'juego') return;
+  if (!noticias) { pon('tablonN', registro || falloGente ? 'Ahora mismo no se puede leer lo que ha pasado. Se vuelve a intentar sola cada pocos segundos.' : 'Leyendo lo que ha pasado…'); return; }
+  const ver = noticias.slice(0, masNoticias ? 30 : 5), filas = ver.map(x => [x.b, frase(x), hace(Number(t > x.h ? t - x.h : 0n)), x.h]), k = JSON.stringify(filas.map(x => x.slice(0, 3)));
+  if (k !== tablonPintado) {
+    tablonPintado = k;
+    $('tablon').replaceChildren(...filas.map(([b, txt, cuando, h]) => {
+      const li = el('li', Number(t - h) < 300 ? 'nuevo' : ''), c = el(b ? 'canvas' : 'span'), w = el('time', '', cuando);
+      c.setAttribute('aria-hidden', 'true'); if (b) Pradera.retrato(c, b - 1); w.title = fecha(h); w.dateTime = new Date(Number(h) * 1000).toISOString();
+      li.append(c, el('span', '', txt), w); return li;
+    }));
+  }
+  $('masTablon').hidden = noticias.length <= 5; pon('masTablon', masNoticias ? 'Ver menos' : 'Ver más');
+  const hoy = noticias.some(x => x.t !== 'cierre' && x.h > E.inicio + Juego.calcular(E, t).actual * E.duracion);
+  pon('tablonN', !noticias.length ? 'Todavía no ha pasado nada en este juego.' : (hoy ? '' : 'Esta semana todavía no se ha movido nadie. ') + 'Sale todo de lo que queda apuntado en Sepolia.' + (falloGente ? ' Ahora mismo no se puede actualizar, así que puede faltar lo último.' : ''));
+  // Lo nuevo sale en un letrero sobre la pradera, de uno en uno, y su bando lo celebra
+  if (Date.now() < letrero) return;
+  const x = cola.shift();
+  $('suceso').hidden = !x;
+  if (x) { letrero = Date.now() + 7000; pon('suceso', frase(x)); if (['llega', 'vuelve', 'suma', 'adelanta'].includes(x.t)) prado.celebrar(x.b - 1); }
+}
+$('masTablon').addEventListener('click', () => { masNoticias = !masNoticias; pintar(); });
+const PUBLICA = 'https://rabbitpool.github.io/rabbit/', MEMORIA = 'rabbit-cierre-' + JUEGO.slice(0, 10);
+let escena = null, cierre = null, ultimoVisto = null;
+const semanaDe = (m, n) => resultados.get(n) || m.pendientes.find(r => r.n === n);
+function abrirCierre(n) {
+  const m = Juego.calcular(E, ahora()), r = semanaDe(m, n);
+  if (!r || !(r.c + r.l) || $('escena').open) return;
+  const bono = r.gana && (r.gana === 1 ? r.c < r.l : r.l < r.c), temp = m.temporadas.get(n / E.semanasTemporada), ultima = (n + 1n) % E.semanasTemporada === 0n;
+  const puntos = 'Conejos ' + f(pts(r.c)) + ' puntos, Liebres ' + f(pts(r.l)) + ' puntos';
+  cierre = { n, gana: r.gana, puntos, titulo: r.gana ? '¡Ganan ' + LOS[r.gana] + '!' : '¡Empate!' };
+  pon('eTitulo', 'Semana ' + (n + 1n) + ': ' + cierre.titulo); pon('ePuntos', puntos + (bono ? '. Ganan gracias al bonus.' : '.'));
+  pon('eMas', ultima && temp ? (temp.campeon ? mayus(LOS[temp.campeon]) + ' son campeones de la temporada ' + (n / E.semanasTemporada + 1n) + '.' : 'La temporada ' + (n / E.semanasTemporada + 1n) + ' acaba sin campeón.').replace('Liebres son campeones', 'Liebres son campeonas') : '');
+  let tuyo = '';
+  if (mia()) {
+    const premio = Juego.premio(E, Juego.bandoEn(E, J, n), r, Juego.puntosJugador(E, J, n, ahora()));
+    if (premio) tuyo = J.semanas.get(n)?.cobrado ? 'Ya has cobrado tu premio de esta semana: ' + f(uds(premio)) + ' RBT.' : 'Te tocan ' + f(uds(premio)) + ' RBT. Cierra esta ventana y cóbralos en «Juega».';
+  }
+  pon('eTuyo', tuyo); pon('eAviso', '');
+  $('eX').href = 'https://x.com/intent/post?' + new URLSearchParams({ text: 'Semana ' + (n + 1n) + ' en Rabbit: ' + cierre.titulo + ' ' + puntos + '. Es un juego en pruebas, sin dinero real.', url: PUBLICA });
+  escena ??= Pradera.crear($('eCampo'), [1200, 675]);
+  $('escena').showModal(); $('escena').scrollTop = 0;
+  const [c, l] = registro?.every(x => x.h != null) ? Cronica.animales(E, registro, n) : [r.c ? 1 : 0, r.l ? 1 : 0];
+  escena.poner(c, l); escena.final(r.gana);
+  $('eCampo').setAttribute('aria-label', 'Pradera al cerrar la semana ' + (n + 1n) + (r.gana ? ': ' + LOS[r.gana] + ' celebran y ' + LOS[3 - r.gana] + ' están cabizbajos' : ', con empate'));
+}
+// Se abre sola una vez por semana de juego, y solo a quien ya habia estado antes. Nunca en medio de una transaccion ni mientras se escribe
+function cierreSolo() {
+  if (!registro) return;
+  const n = Juego.calcular(E, BigInt(E.hora)).actual - 1n; // con la hora de la red: la semana ha acabado de verdad
+  if (ultimoVisto === null) {
+    let v = null; try { v = localStorage.getItem(MEMORIA); } catch {}
+    ultimoVisto = /^-?\d{1,9}$/.test(v ?? '') ? BigInt(v) : jugador && n >= 0n ? n - 1n : n; // quien ya tiene una direccion guardada no es nuevo
+  }
+  if (n > ultimoVisto && (document.hidden || $('escena').open || paso.fase && !['fin', 'error'].includes(paso.fase) || document.activeElement?.matches('input'))) return;
+  const toca = n > ultimoVisto; ultimoVisto = n;
+  try { localStorage.setItem(MEMORIA, '' + n); } catch {}
+  if (toca) abrirCierre(n);
+}
+// Imagen de 1200 x 675 para compartir, hecha aqui mismo a partir de la escena
+async function imagenCierre() {
+  await Promise.all([document.fonts.load('40px Ocho'), document.fonts.load('40px Pixel')]);
+  const c = el('canvas'), g = c.getContext('2d'), s = $('eCampo'); c.width = 1200; c.height = 675;
+  g.imageSmoothingEnabled = false; const k = 1200 / s.width; g.drawImage(s, 0, 0, 1200, s.height * k);
+  const caja = (x, y, w, h, color) => { g.fillStyle = '#2a1410'; g.fillRect(x - 6, y - 6, w + 12, h + 12); g.fillStyle = color; g.fillRect(x, y, w, h); };
+  const txt = (t, y, letra, color) => { g.font = letra; g.fillStyle = color; g.fillText(t, 600, y); };
+  g.textAlign = 'center'; g.fontKerning = 'none';
+  caja(400, 34, 400, 66, '#d29a5b'); txt('Semana ' + (cierre.n + 1n), 82, '32px Ocho, monospace', '#2a1410');
+  caja(170, 122, 860, 150, '#fff1cf'); txt(cierre.titulo, 198, '84px Pixel, monospace', '#2a1410'); txt(cierre.puntos, 248, '38px Pixel, monospace', '#6d4638');
+  g.fillStyle = '#2a1410'; g.fillRect(0, 621, 1200, 54); txt('Rabbit, juego en pruebas y sin dinero real: rabbitpool.github.io/rabbit', 657, '30px Pixel, monospace', '#ffd23e');
+  return c;
+}
+$('eImagen').addEventListener('click', async () => {
+  try {
+    const c = await imagenCierre(), nombre = 'rabbit-semana-' + (cierre.n + 1n) + '.png', b = await new Promise(k => c.toBlob(k, 'image/png')), file = new File([b], nombre, { type: 'image/png' });
+    if (movil && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+    const a = el('a'); a.href = c.toDataURL('image/png'); a.download = nombre; a.click();
+    pon('eAviso', 'Imagen guardada en tus descargas. Para enseñarla en X, añádela tú a la publicación.');
+  } catch (err) { if (err?.name !== 'AbortError') pon('eAviso', 'No se ha podido crear la imagen en este navegador. Puedes hacer una captura de pantalla.'); }
+});
+$('eCerrar').addEventListener('click', () => $('escena').close());
+$('escena').addEventListener('click', ev => { if (ev.target === $('escena')) $('escena').close(); });
 async function cargar() {
   if (cargando) { otra = true; return; }
   cargando = true;
@@ -861,6 +1060,7 @@ function pintar() {
   // Ni el dibujo ni la clasificacion pueden parar lo demas
   try { animales(m); } catch {}
   try { clasificacion(m, t); } catch {}
+  try { tablon(t); } catch {}
 }
 function ficha(m, t) {
   $('ficha').hidden = !J;
@@ -900,6 +1100,7 @@ function historial() {
     const li = el('li'), a = el('div'), b = el('div', 'q ' + CLASE[r.gana], r.gana ? NOMBRE[r.gana] : r.c ? 'Empate' : 'Sin puntos'), c = el('div');
     a.append(el('b', '', 'Semana ' + (r.n + 1n)));
     if (r.pendiente) a.append(el('small', '', 'Sin cerrar'));
+    if (r.c + r.l) a.append(bot('Ver el final', () => abrirCierre(r.n), 'sec ver'));
     if (r.gana && (r.gana === 1 ? r.c < r.l : r.l < r.c)) b.append(el('small', '', 'Gracias al bonus'));
     const ba = el('div', 'barra'), t = r.c + r.l, i1 = el('i', 'c'), i2 = el('i', 'l'), p = el('div', 'pies');
     i1.style.width = pc(r.c, t) + '%'; i2.style.width = pc(r.l, t) + '%'; ba.append(i1, i2);
@@ -937,7 +1138,7 @@ function siguiente(m, t) {
   if (!lista.length) return null;
   const { n, premio } = lista[0], q = f(uds(premio)) + ' RBT';
   return { tipo: 'cobrar', data: '0x379607f5' + num(n), boton: 'Cobrar semana ' + (n + 1n) + ': ' + q,
-    texto: 'Cobra tu premio de la semana ' + (n + 1n) + ': el contrato crea ' + q + ' y los envía a tu wallet. Tu depósito sigue en el juego.' + (lista.length > 1 ? ' Se cobra una semana cada vez; te quedan ' + lista.length + '.' : '') };
+    texto: 'Cobra tu premio de la semana ' + (n + 1n) + ': el contrato crea ' + q + ' y los envía a tu wallet. Tu depósito sigue en el juego.' + (lista.length > 1 ? ' Cada semana se cobra aparte, con su propia firma: te quedan ' + lista.length + ' por firmar.' : '') };
 }
 // Pasos para entrar a jugar. Cada uno sale de lo que hay ahora mismo en la red
 let aporte = '0.0002';
