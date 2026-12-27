@@ -170,7 +170,7 @@ input{flex:1 1 300px;font:600 16px/1.2 ui-monospace,Consolas,monospace;padding:0
 #conectar{margin:0}#conectar:empty{display:none}
 .zona .atajos{margin:0;width:100%}
 .zona{margin:4px;display:grid;grid-template-columns:1fr auto;gap:12px;justify-items:start;align-content:start}.zona>*{grid-column:1/-1}.zona>:first-child{grid-column:1}
-.zona p{max-width:68ch}.zona .ojo{margin:0;padding:10px 14px;background:#a3271b;color:#fff;border:4px solid var(--ink)}
+.faucet{display:grid;gap:10px;justify-items:start;padding-bottom:14px;border-bottom:4px dotted var(--line)}.faucet code{overflow-wrap:anywhere}.faucet .atajos{margin:0}.hola .caja p+p{margin-top:8px}.zona p{max-width:68ch}.zona .ojo{margin:0;padding:10px 14px;background:#a3271b;color:#fff;border:4px solid var(--ink)}
 .zona input{width:100%;max-width:420px;font-size:18px}.zona h3{padding-right:4px}
 #errj{color:#a5190f;font-weight:700;margin-top:8px}#errj:empty{display:none}
 .ficha{display:grid;grid-template-columns:minmax(230px,.8fr) 2fr;margin-top:26px;padding:0}
@@ -230,7 +230,7 @@ setTimeout(() => {
 
 <main>
 <section class="hola" data-vista="juego" aria-label="Qué es Rabbit"><div class="in"><div class="caja">
-  <div><h2>¿Conejos o Liebres?</h2><p>Elige bando, haz un depósito y suma puntos para los tuyos. El bando que gana la semana se lleva la mayor parte del premio en RBT, la moneda del juego. Aquí cada semana dura <span id="rH">1 día</span>.</p></div>
+  <div><h2>¿Conejos o Liebres?</h2><p>Elige bando, deposita monedas de prueba y suma puntos para los tuyos. El bando que gana la semana se lleva la mayor parte del premio en RBT, la moneda del juego. Aquí cada semana dura <span id="rH">1 día</span>.</p><p><b>Para jugar, gratis:</b> una wallet y un poco de ETH de prueba. La <a href="guia.html#wallet">guía</a> te dice cómo conseguirlos.</p></div>
   <div class="atajos"><a class="boton" href="#jugar">Quiero jugar</a><a class="boton sec" href="guia.html">Ver la guía</a></div>
 </div></div></section>
 <section class="hud" data-vista="juego clasificacion" aria-label="Marcador de la semana"><div class="in">
@@ -1471,11 +1471,24 @@ function bandoSiguiente(m) {
       texto: pedido ? 'Anula el cambio: en la temporada siguiente seguirás con ' + los(J.bando) + '. No mueve tus tokens.'
         : 'Pide pasar a ' + los(otro) + ' en la temporada siguiente. Tu depósito sigue sumando para ' + los(J.bando) + ' hasta entonces, y luego pasa solo. No mueve tus tokens y lo puedes anular antes de que empiece.' }] };
 }
+// Sin ETH de prueba no se puede dar ni el primer paso: se avisa antes y se dice donde conseguirlo
+const POCO_ETH = 10n ** 15n; // 0,001 ETH
+const FAUCETS = [['Google (pide cuenta de Google)', 'https://cloud.google.com/application/web3/faucet/ethereum/sepolia'], ['pk910 (sin cuenta, tarda más)', 'https://sepolia-faucet.pk910.de/']];
+function pideEth() {
+  if (J.eth >= POCO_ETH) return [];
+  const copiar = bot('Copiar mi dirección', () => navigator.clipboard?.writeText(J.a).then(() => { copiar.textContent = 'Dirección copiada'; }, () => {}), 'sec');
+  const webs = el('div', 'atajos');
+  webs.append(...FAUCETS.map(([nombre, url]) => { const a = el('a', 'boton', nombre); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }));
+  const c = el('div', 'faucet');
+  c.append(el('h3', '', 'Antes: consigue ETH de prueba'), el('p', '', 'Cada paso paga una pequeña comisión de red en ETH de Sepolia, que es de prueba y gratis. En esta wallet tienes ' + eth(J.eth) + '. Copia tu dirección, pégala en una de estas dos webs y vuelve: esta página se actualiza sola.'),
+    el('code', '', J.a), copiar, webs, el('p', 'nota', 'Ninguna pide tu frase de recuperación ni dinero. Si una web lo pide, ciérrala.'));
+  return [c];
+}
 function cobro(m, t) {
   const sig = mia() && J.bando ? siguiente(m, t) : null, ent = mia() && !['cerrar', 'puntos'].includes(sig?.tipo) ? entrar() : null; // el contrato no deja depositar sin ponerse al dia
   zona('cobro', sig ? sig.data + sig.texto : '', () => [bot(sig.boton, () => revisar(sig, 'cobro'))]);
-  zona('entrada', ent ? ent.titulo + ent.texto + (ent.aviso || '') + ent.opciones.map(o => o.boton + o.texto + (o.aviso || '')) + aporte : '', () =>
-    [el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'ETH de Sepolia que quieres poner en total', aporte, v => { aporte = v; }) : []),
+  zona('entrada', ent ? ent.titulo + ent.texto + (ent.aviso || '') + ent.opciones.map(o => o.boton + o.texto + (o.aviso || '')) + aporte + (J.eth < POCO_ETH ? eth(J.eth) + J.a : '') : '', () =>
+    [...pideEth(), el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'ETH de Sepolia que quieres poner en total', aporte, v => { aporte = v; }) : []),
       ...avisar(ent.aviso), ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada')))]);
   const cb = mia() && J.bando && sig?.tipo !== 'cerrar' ? bandoSiguiente(m) : null;
   zona('bando', cb ? cb.texto + cb.opciones[0].boton : '', () => [el('h3', '', 'Tu bando para la temporada siguiente'), el('p', '', cb.texto), ...cb.opciones.map(o => bot(o.boton, () => revisar(o, 'bando'), 'sec'))]);
@@ -1485,8 +1498,11 @@ function cobro(m, t) {
   const sal = mia() ? salir() : null;
   zona('salida', sal ? J.lp + '|' + sal.texto + salida + sal.opciones.map(o => o.boton) : '', () => [el('h3', '', 'Sacar tu liquidez de la pool'),
     ...campo('sacaLp', 'LP que quieres sacar (vacío = todos)', salida, v => { salida = v.trim(); }, J.lp), el('p', '', sal.texto), ...sal.opciones.map(o => bot(o.boton, () => revisar(o, 'salida'), 'sec'))]);
+  // Al conectar, en el movil los pasos quedan una pantalla mas abajo: se baja hasta ellos
+  if (irAPasos && J && mia() && vista === 'juego') { irAPasos = false; if (ent) $('entrada').scrollIntoView({ behavior: 'smooth' }); }
   intercambio();
 }
+let irAPasos = false;
 let salida = '';
 function salir() {
   if (!J.lp) return null;
@@ -1661,7 +1677,7 @@ function usar(w, cuentas) {
 }
 async function conectar(w) {
   pon('wEstado', '');
-  try { usar(w, await w.p.request({ method: 'eth_requestAccounts' })); }
+  try { const c = await w.p.request({ method: 'eth_requestAccounts' }); irAPasos = vista === 'juego'; usar(w, c); }
   catch (err) { pon('wEstado', err?.code === 4001 ? 'Has cancelado la conexión.' : err?.code === -32002 ? 'La wallet ya tiene una petición abierta. Ábrela para responder.' : 'La wallet no ha respondido. Desbloquéala y prueba otra vez.'); }
 }
 function anadir(id, nombre, p) {
