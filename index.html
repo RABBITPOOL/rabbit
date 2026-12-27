@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rabbit: Conejos contra Liebres</title>
-<meta name="description" content="Marcador en directo de la batalla de Rabbit en la red de pruebas Sepolia.">
+<meta name="description" content="Elige bando, suma puntos y gana la semana. Un juego pixel art de dos bandos, gratis y sin dinero real, en la red de pruebas Sepolia.">
+<meta name="theme-color" content="#2a1410">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAALCAYAAABGbhwYAAAAdElEQVR4nGNggAItEYH/WiIC/3Hx4YL//379///v1/8wBch8BgYGBiYUHQtWMODioyrEA4hWiOFGdAxzI6OWiMD/qy+f4jVIW1wau9Xa4tIYbOLdiMtt//9+/f8gyB/uTsb/f79CQj9XDrv7Vv1luPbmAyMAXoFoUzEoRZQAAAAASUVORK5CYII=">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Rabbit: Conejos contra Liebres">
+<meta property="og:description" content="Elige bando, suma puntos y gana la semana. Un juego pixel art de dos bandos, gratis y sin dinero real, en la red de pruebas Sepolia.">
+<meta property="og:url" content="https://rabbitpool.github.io/rabbit/">
+<meta property="og:image" content="https://rabbitpool.github.io/rabbit/portada.png">
+<meta property="og:image:alt" content="Una pradera en pixel art con conejos a un lado y liebres al otro">
+<meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://ethereum-sepolia-rpc.publicnode.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <style>
 /* Tipografias con licencia SIL Open Font (openfontlicense.org): Press Start 2P (c) 2012 The Press Start 2P Project Authors; Jersey 10 (c) 2023 The Soft Type Project Authors */
@@ -14,9 +24,12 @@
 :root{color-scheme:light;--tierra:#5a2f22;--tierra2:#43211a;--papel:#fff1cf;--papel2:#f7dca6;--ink:#2a1410;--mut:#6d4638;--line:#e0bd80;
 --con:#ff8a2b;--lie:#3d6bea;--oro:#ffd23e;--enlace:#9a3412}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--tierra) url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4BAMAAADLSivhAAAAHlBMVEXAekiKalioWixvUUOKQyBVcC9DWSpoOipaLyJMJhtXTkqEAAAEHklEQVR4nK1ZPY6UMQx9ye5QICGSK4yADmklLsARhmJ7Km7AHUDbICqq1R5hb8IijkBFlbS7aBSK/Npx8mUWXIy+OHm24zh2klGfsE73Xz/WhgrQJ2DxBbe1EYBzAHDKLIH3rK0BwA6wnH3AoQdnsmywZ+3dJdccHODiMDfElXmFtkNDWcAartXQ74Ih3tEAlKVaOflRhwYQJsApJYeN/B1JsXZyUQbnZhLFBofydX/VqhIjbDyNGmPKpAjbolDsrjEW/EAzpzpnGmML4OCqD2iMLYCVHflgBv58uyF2Ar7HH9EQswLWfPtGarbGBLzDLplwlVls8uqbxxZ91i8PEt+eb2O77FPs0AtgGhnVYUGXTxzv7tBvCvDIqA5TxWHHOzy7wGxT9Cm2bIyz1z8Ez6vnRU+zPSLZUAHH78e7DkzyHTPK+Qq+Pv66kKydUAE/aCka2TyZ7qp5305JJacTs+NSNAKKw25gd5U9SahRrHWALWD94i0AwHg22FnAGy7CAXDZ7Iezd/GDY2HRV7zEVqcU90RlwU8q7omKZxlYkdAW4pwQA1Mvb9Wwx5idSHXgecUjRE5DwQGBVjxZY5HfgJXti6moMcm3Dbi4dmg5c75rwC5jhpZ3zm/MHmFExc7jpKXKipVFmtsj1rkG0hJ4VC5XwLFcBsZVdgkcyyUPgeAm4Dq4lEtO49NQY+blYMim2bNtScA8tgyAp1eU186dHtZNP4zcKwAyndkJMHiMK7t67pNmkro8GcTvFa3kCCapy2TZFujvFS1NvL19hv+HBPifwTz8TwLXEDAt2/BiIoIrkbLqRf9N5uzHXVvglQxewezssuK5Cs6FQHDMGNzdwOTAkrh6swinfskePRSbaTILvTVgRsuxrUyvYxkcfD+7/7arFm/wNRC0yJ2SWCW3o7mNYFvA1mA7moOrp2/nncl5e2my7aws4DtvD2fdio/WK8MfloYmtFKj9cGnJ625vVU92/Mrd8mqnmKhSXvxUS2O5WeS4LEcaMFJJXYQaMefuGAsvXjAzpdcQueLnhYvuctbUrrkbjws1Zpzrd+cqrlgH/jA+6s1sy0A7J9Q5hfcLr2HOQA3+ECZe1DNs1XTr2g7HHAgmier9nD+ljLU7nJ+HVSmyHvyXjSHCWT7dp4SuWY/HS2CTdFsBuOIBgo+Sd/o8u2Er05v7aJgK3x1emtXBitq0BplcGh+18FGYG7cwLN9SnwD3KiW2b7yHnZK0i2UX9abF7f1VU+7iizrshEaWE3z/TpqYJTmS25Isvt1FJcqqikLNjqrKO1lT8vh4n63N8ug0W9iKZdFnr3BbWNSOpNE5enxXnJf4u2BJoaa09DK+ZX9m7DwktTQ7rJVMSuxpKcqGSUD+lZKbKJKlClHqUIxHJy4eMQhwSN4/AXbQBKmYy8euQAAAABJRU5ErkJggg==) 0 0/480px;image-rendering:pixelated;color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h3,button,dt,.boton{font-family:Pixel,ui-monospace,monospace;line-height:1.1;margin:0;font-weight:400}
-h1,h2,.num{font-family:Ocho,ui-monospace,monospace;line-height:1.3;margin:0;font-weight:400}
+h1,h2{font-family:Ocho,ui-monospace,monospace;line-height:1.3;margin:0;font-weight:400}
+.num{font-family:Pixel,ui-monospace,monospace;line-height:1.1;margin:0;font-weight:400}
+h1,h2,h3,dt,b,th,button,.boton,.num,.marca,nav{font-variant-ligatures:none;font-kerning:none}
 h3{font-size:30px}
 p{margin:0}
 a{text-underline-offset:4px}
@@ -39,18 +52,30 @@ button.sec{background:var(--papel2)}button:disabled{opacity:.55;cursor:default}
 .cabecera{background:var(--ink);color:var(--papel)}
 .cabecera .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding-block:8px}
 .marca{font:400 26px/1.3 Ocho,ui-monospace,monospace;color:var(--oro);margin-right:auto;text-decoration:none}
-.cabecera nav{display:flex;flex-wrap:wrap;gap:0 22px;font:400 25px Pixel,ui-monospace,monospace}
-.cabecera nav a{color:inherit;padding:9px 0}
-.cabecera nav a[aria-current]{color:var(--oro)}
+.cabecera nav{display:flex;flex-wrap:wrap;gap:6px;font:400 25px/1.1 Pixel,ui-monospace,monospace}
+.cabecera nav a{color:inherit;padding:8px 12px 12px;text-decoration:none;text-align:center}
+.cabecera nav a:hover{background:var(--tierra)}
+.cabecera nav a[aria-current]{background:var(--oro);color:var(--ink)}
 .prueba{background:var(--oro);color:var(--ink)}
 .pie{background:var(--ink);color:var(--papel);padding:28px 0 44px;font-size:15px;border-top:12px solid #1c0d0a}
-.pie nav{display:flex;flex-wrap:wrap;gap:10px;font:400 24px Pixel,ui-monospace,monospace;margin-bottom:12px}
-.pie a{color:inherit}.pie nav a{padding:6px 14px 10px;background:var(--tierra);border:4px solid #1c0d0a;text-decoration:none}.pie nav a:hover{background:#7a4331}
+.pie nav{display:flex;flex-wrap:wrap;gap:2px 22px;font:400 23px/1.1 Pixel,ui-monospace,monospace;margin-bottom:12px}
+.pie a{color:inherit}.pie nav a{padding:10px 0 12px;text-decoration:none}.pie nav a:hover{color:var(--oro)}
 .pie p{margin-top:6px;overflow-wrap:anywhere}
-@media(max-width:640px){.marca{font-size:20px}.cabecera nav{gap:0 16px}.caja{padding:20px 18px}}
+/* En el movil, el menu son seis casillas iguales: arriba el nombre y la ayuda, abajo las paginas del juego */
+@media(max-width:700px){.caja{padding:20px 18px}
+.cabecera .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-block:6px 8px}.cabecera nav{display:contents}
+.marca{font-size:18px;margin:0;grid-area:1/1}.cabecera nav a{font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
+.cabecera nav a:nth-child(n+4){grid-row:1;background:none;text-decoration:underline}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
+.pie nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:21px}.boton{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Propio del juego */
-section .cartel{font-size:clamp(16px,2.4vw,26px)}
+section .cartel{font-size:clamp(14px,2.4vw,26px);scroll-margin-top:12px}
+.hola{background:var(--tierra2);padding:18px 0 8px}.caja a.boton{color:inherit}.eq p[id^=dep]:not(:empty)::after{content:" en juego"}.hola .caja{display:grid;grid-template-columns:1fr auto;gap:14px 30px;align-items:center}
+.eq p:empty{min-height:1.55em}.hola h2{font:400 clamp(30px,4vw,46px)/1 Pixel,ui-monospace,monospace;margin-bottom:8px}.hola p{max-width:62ch}
+.hola .atajos{margin:0;display:grid}.hola .boton{text-align:center}.boton.sec{background:var(--papel2)}
+/* Quien ya juega no necesita la bienvenida */
+main:has(#ficha:not([hidden])) .hola{display:none}
+.pasos{display:flex;gap:6px;width:100%;max-width:420px}.pasos i{flex:1;height:18px;border:4px solid var(--ink);background:var(--papel2)}.pasos .ya{background:#69b236}.pasos .hoy{background:var(--oro)}
 .prueba{padding:8px 0;font-size:15px}
 #aviso{background:#ffd9d6;color:#5e0f0a;padding:12px 0}
 #aviso .in{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -63,10 +88,10 @@ section .cartel{font-size:clamp(16px,2.4vw,26px)}
 .eq.c .cara{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAALCAYAAABGbhwYAAAAdElEQVR4nGNggAItEYH/WiIC/3Hx4YL//379///v1/8wBch8BgYGBiYUHQtWMODioyrEA4hWiOFGdAxzI6OWiMD/qy+f4jVIW1wau9Xa4tIYbOLdiMtt//9+/f8gyB/uTsb/f79CQj9XDrv7Vv1luPbmAyMAXoFoUzEoRZQAAAAASUVORK5CYII=)}.eq.l .cara{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAOCAYAAAAWo42rAAAAkUlEQVR4nGNkgAItEYH/MPa1Nx8Y0cWY0AWwaYQrJAagKJxfboehACYGV3i1sxdDEbIYeVbDgJaIwP+rnb0Mp95tZEjsPMRw7c0HRrjCU+82oihG57Ogm4bNQwwMDAxM6OGV2HkIQ6OWiMB/0jyzzc6eoNUoccrq9wCrot+bFCAKYUBLROA/uuJZmnEMDAwMDABJvi62GHwFHAAAAABJRU5ErkJggg==)}
 .eq h2{font:400 clamp(26px,3.2vw,40px)/1 Pixel,ui-monospace,monospace;text-shadow:none}
 .eq.l{text-align:right}
-.eq .num{font-size:clamp(15px,4.2vw,50px);line-height:1.2}
+.eq .num{font-size:clamp(34px,6vw,76px);line-height:.95}
 .eq p,.reloj b{font-size:15px;font-weight:400}
 .reloj{background:var(--ink);color:var(--papel);text-align:center;display:grid;align-content:center;justify-items:center}.reloj b{display:block}.reloj .ic{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAaUlEQVR4nGNkgAItEYH/DHjAtTcfGBkYGBhYkAXnl9thVZzYeQjOZiTVBhSgJSLw///frygY3SAWDF1XPfFZhAm0RAT+/79k9///JTsM0/FqIknx/79fibMBxdOX7MjwNJYAIDkeSI5pAE7YTihk/zzyAAAAAElFTkSuQmCC);margin-bottom:6px}
-.reloj .num{font-size:clamp(14px,2.4vw,28px);line-height:1.5;color:var(--oro);white-space:nowrap}
+.reloj .num{font-size:clamp(28px,3.6vw,46px);line-height:1.1;color:var(--oro);white-space:nowrap}
 .barra{display:flex;height:22px;background:#000;padding:4px;gap:4px}
 .barra i{display:block;transition:width .5s steps(8)}
 .barra .c{background:var(--con)}.barra .l{background:var(--lie)}
@@ -77,7 +102,7 @@ section .cartel{font-size:clamp(16px,2.4vw,26px)}
 .suelo .caja{display:grid;grid-template-columns:auto 1fr auto;gap:8px 22px;align-items:center;padding:14px 18px 18px;text-align:center}
 .suelo b{font:400 28px/1 Pixel,ui-monospace,monospace;padding:7px 14px 11px;border:4px solid var(--ink)}.suelo b:empty{visibility:hidden}
 #nC{background:var(--con)}#nL{background:#3560dc;color:#fff}
-#estado{font-size:14px;color:var(--mut);margin-top:2px}
+#estado{font-size:15px;color:var(--mut);margin-top:2px}
 .band{padding:clamp(24px,3vw,38px) 0}.band+.band{padding-top:12px}.band:last-child{padding-bottom:64px}
 .band.veredicto{padding-bottom:16px}
 .veredicto .caja{display:grid;grid-template-columns:auto 1.1fr 1fr;gap:14px 26px;align-items:center}
@@ -96,7 +121,7 @@ section .cartel{font-size:clamp(16px,2.4vw,26px)}
 .lado input,.lado output{flex:1 1 0;width:100%;font:400 clamp(30px,5vw,44px)/1.1 Pixel,ui-monospace,monospace;min-height:58px;overflow:hidden;text-overflow:ellipsis}
 .lado output{display:flex;align-items:center;padding-left:4px}
 .lado .fila b{font:400 30px/1 Pixel,ui-monospace,monospace;background:var(--ink);color:var(--oro);padding:8px 14px 12px}
-.lado .pies{align-items:center;margin-top:8px;min-height:22px}.lado .pies button{font-size:20px;min-height:36px;padding:2px 12px 7px}
+.lado .pies{align-items:center;margin-top:8px;}.lado .pies:not(:has(:not(:empty):not([hidden]))){display:none}.lado .pies button{font-size:20px;min-height:36px;padding:2px 12px 7px}
 .girar{display:block;margin:-6px auto;position:relative;z-index:1;text-align:center}
 .cuentas{margin:14px 0 0;font-size:16px}.cuentas div{display:flex;justify-content:space-between;gap:14px;padding:7px 0}.cuentas div+div{border-top:4px dotted var(--line)}
 .cuentas dt{font:inherit;color:var(--mut)}.cuentas dd{margin:0;text-align:right;font-weight:700}
@@ -110,12 +135,12 @@ section .cartel{font-size:clamp(16px,2.4vw,26px)}
 .tabla td{padding:10px;text-align:right;border-top:4px dotted var(--line);font-size:16px}
 .tabla th:nth-child(2),.tabla td:nth-child(2){text-align:left}.tabla th:first-child,.tabla td:first-child{text-align:center;width:76px;padding-inline:4px}
 .tabla td.p{font:400 30px/1 Pixel,ui-monospace,monospace}
-.tabla .pu{display:inline-block;min-width:54px;padding:9px 8px 7px;font:400 16px/1 Ocho,ui-monospace,monospace;border:4px solid transparent}
+.tabla .pu{display:inline-block;min-width:54px;padding:6px 8px 10px;font:400 28px/.8 Pixel,ui-monospace,monospace;border:4px solid transparent}
 .pu.m1,.pu.m2,.pu.m3{border-color:var(--ink)}.pu.m1{background:var(--oro)}.pu.m2{background:#d5d9e2}.pu.m3{background:#dd9a5f}
 .quien{display:flex;align-items:center;gap:12px}.quien canvas{width:50px;height:55px;flex:none;image-rendering:pixelated}
 .quien code{display:block;font-size:15px;overflow-wrap:anywhere}.quien .q{display:inline-block;font:400 20px/1 Pixel,ui-monospace,monospace;margin-top:4px}
 .tabla tr.yo td{background:var(--papel2)}
-.puesto{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}.puesto .num{font-size:clamp(34px,6vw,58px)}.puesto .num:empty{display:none}
+.puesto{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}.puesto .num{font-size:clamp(50px,7vw,76px)}.puesto .num:empty{display:none}
 .caja a{color:var(--enlace)}.caja>.nota:only-child{margin:0}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .con{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start}.con .nota{margin-top:6px}
@@ -131,19 +156,19 @@ input{flex:1 1 300px;font:600 16px/1.2 ui-monospace,Consolas,monospace;padding:0
 .zona .atajos{margin:0;width:100%}
 .zona{margin:4px;display:grid;grid-template-columns:1fr auto;gap:12px;justify-items:start;align-content:start}.zona>*{grid-column:1/-1}.zona>:first-child{grid-column:1}
 .zona p{max-width:68ch}
-.zona input{width:100%;max-width:420px}
+.zona input{width:100%;max-width:420px;font-size:18px}.zona h3{padding-right:4px}
 #errj{color:#a5190f;font-weight:700;margin-top:8px}#errj:empty{display:none}
 .ficha{display:grid;grid-template-columns:minmax(230px,.8fr) 2fr;margin-top:26px;padding:0}
 .ficha .bando{padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center;align-content:center;background:var(--papel2)}
 .ficha.c .bando{background:var(--con)}.ficha.l .bando{background:#2f58cf;color:#fff}
 .bando canvas{width:80px;height:88px;image-rendering:pixelated}
-.bando .num{font-size:20px}.bando p{font-size:15px;margin-top:6px}
+.bando .num{font-size:34px}.bando p{font-size:15px;margin-top:6px}
 .bando code{font-size:14px;grid-column:1/-1}
 .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;padding:24px;margin:0}
 .datos dt{color:var(--mut);font-size:23px}
 .datos dd{margin:0}
 .datos dd.num{font:400 36px/1.1 Pixel,ui-monospace,monospace;margin:2px 0}
-.datos small{font-size:14px;color:var(--mut)}
+.datos small{font-size:15px;color:var(--mut)}
 ol{list-style:none;margin:0;padding:0}
 #hist li{display:grid;grid-template-columns:130px 150px 1fr;gap:6px 20px;align-items:center;padding:12px 0}
 #hist li+li{border-top:4px dotted var(--line)}
@@ -154,7 +179,7 @@ ol{list-style:none;margin:0;padding:0}
 .pies{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:15px;color:var(--mut);margin-top:4px}
 #hist small{display:block;font:14px system-ui,sans-serif}
 .reglas ul{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.reglas .caja{padding:20px}.reglas h3{margin:10px 0 6px}.reglas p{font-size:16px}
+.reglas .caja{padding:20px}.reglas h3{margin:10px 0 6px}.reglas p{font-size:16px}.reglas .boton{margin:22px 4px 0}
 .tras{margin-top:4px}
 .aviso2{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:22px}.aviso2 .nota{margin:0}
 @media(max-width:900px){.reglas ul{grid-template-columns:1fr 1fr}}
@@ -162,22 +187,26 @@ ol{list-style:none;margin:0;padding:0}
 .ficha,.dos,.reglas ul{grid-template-columns:minmax(0,1fr)}.veredicto .caja{grid-template-columns:auto 1fr}.veredicto .datosv{grid-column:1/-1}.veredicto .ic{width:60px;height:60px}
 .reglas .caja{display:grid;grid-template-columns:auto 1fr;gap:0 16px}.reglas .ic{grid-row:1/3}.reglas h3{margin-top:0}
 .suelo .caja{grid-template-columns:auto auto;justify-content:space-between}.suelo .caja>div{grid-column:1/-1;grid-row:2}
-.hud .in{grid-template-columns:1fr 1fr;gap:10px}.reloj{grid-column:1/-1;grid-row:2;grid-template-columns:auto auto auto;gap:14px;align-items:center;justify-content:center;padding:8px 10px}.reloj .ic{width:32px;height:32px;margin:0}.eq{padding:10px;gap:0 8px}.eq .cara{width:48px;height:42px}.eq p,.reloj b{font-size:14px}.reloj b{text-align:left}.campo{height:320px}
-.tabla .d{display:none}.tabla td{padding:10px 4px}.tabla th{padding-inline:4px}.quien{gap:8px}.quien canvas{width:40px;height:44px}.tabla td.p{font-size:25px}.quien code{font-size:13px}.tabla th:first-child,.tabla td:first-child{width:56px}.tabla .pu{min-width:44px;font-size:13px;padding-inline:4px}
+.hud .in{grid-template-columns:1fr 1fr;gap:10px}.hola .caja{grid-template-columns:minmax(0,1fr);padding-block:16px 20px}.hola .atajos{grid-template-columns:1fr 1fr}.hola .boton{font-size:24px;padding-inline:8px}.reloj{grid-column:1/-1;grid-row:2;grid-template-columns:auto auto auto;gap:14px;align-items:center;justify-content:center;padding:8px 10px}.reloj .ic{width:32px;height:32px;margin:0}.eq{padding:10px;gap:0 8px}.eq h2{font-size:28px}.eq p[id^=dep]::after{content:none!important}.eq .cara{width:48px;height:42px}.eq p,.reloj b{font-size:14px}.reloj b{text-align:left}.campo{height:320px}
+.apila{display:contents}[data-vista=intercambio] .hueco{order:-1}.filtros{gap:10px}.filtros .atajos{width:100%;gap:6px;flex-wrap:nowrap}.filtros button{flex:1 1 auto;text-align:center;font-size:21px;padding-inline:6px}.tabla .d{display:none}.tabla td{padding:10px 4px}.tabla th{padding-inline:4px}.quien{gap:8px}.quien canvas{width:40px;height:44px}.tabla td.p{font-size:25px}.quien code{font-size:13px}.tabla th:first-child,.tabla td:first-child{width:56px}.tabla .pu{min-width:44px;font-size:24px;padding-inline:4px}
 #hist li{grid-template-columns:auto auto}#hist li>div:last-child{grid-column:1/-1}#hist .q{justify-self:end}
 }
 </style>
 </head>
 <body>
 <header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Páginas"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a></nav></div></header>
-<div class="prueba"><p class="in"><b>Esto es una prueba.</b> Funciona en Sepolia, una red de ensayo: ni su ETH ni el RBT tienen valor, y jugar no da derecho a nada. No envíes nunca dinero real. El código no ha pasado una auditoría externa.</p></div>
+<div class="prueba"><p class="in"><b>Es una prueba en la red Sepolia, sin dinero real.</b> Ni su ETH ni los RBT tienen valor, y jugar no da derecho a nada. No envíes nunca dinero de verdad. El código no está auditado.</p></div>
 <div id="aviso" role="alert" hidden><div class="in"><span id="avisoT"></span><button id="reintentar" type="button">Reintentar</button></div></div>
 
 <main>
+<section class="hola" data-vista="juego" aria-label="Qué es Rabbit"><div class="in"><div class="caja">
+  <div><h2>¿Conejos o Liebres?</h2><p>Elige bando, haz un depósito y suma puntos para los tuyos. El bando que gana la semana se lleva la mayor parte del premio en RBT, la moneda del juego. Aquí cada semana dura <span id="rH">1 día</span>.</p></div>
+  <div class="atajos"><a class="boton" href="#jugar">Quiero jugar</a><a class="boton sec" href="guia.html">Ver la guía</a></div>
+</div></div></section>
 <section class="hud" data-vista="juego clasificacion" aria-label="Marcador de la semana"><div class="in">
-  <div class="eq c"><i class="cara"></i><div><h2>Conejos</h2><div class="num" id="ptsC">–</div><p>puntos</p><p id="depC">&nbsp;</p></div></div>
+  <div class="eq c"><i class="cara"></i><div><h2>Conejos</h2><div class="num" id="ptsC">–</div><p>puntos</p><p id="depC"></p></div></div>
   <div class="reloj"><i class="ic"></i><b id="semana">Semana</b><div class="num" id="queda">--:--</div></div>
-  <div class="eq l"><div><h2>Liebres</h2><div class="num" id="ptsL">–</div><p>puntos</p><p id="depL">&nbsp;</p></div><i class="cara"></i></div>
+  <div class="eq l"><div><h2>Liebres</h2><div class="num" id="ptsL">–</div><p>puntos</p><p id="depL"></p></div><i class="cara"></i></div>
   <div class="barra" aria-hidden="true"><i class="c" id="ladoC" style="width:50%"></i><i class="l" id="ladoL" style="width:50%"></i></div>
 </div></section>
 <div data-vista="juego">
@@ -194,7 +223,7 @@ ol{list-style:none;margin:0;padding:0}
       <div class="atajos"><span id="conectar" class="atajos"></span><button class="sec" id="olvidar" type="button" hidden>Desconectar</button></div>
       <p class="nota" id="wEstado"></p></div></div></div>
     <div class="caja con"><i class="ic i-lupa"></i><div><h3>Mira a un jugador</h3><p class="nota">Pega su dirección pública y verás cómo le va.</p>
-      <form id="buscar"><input id="direccion" aria-label="Dirección del jugador" placeholder="0x… dirección pública" autocomplete="off" spellcheck="false"><button>Ver jugador</button></form>
+      <form id="buscar"><input id="direccion" aria-label="Dirección del jugador" placeholder="0x… dirección pública" autocomplete="off" spellcheck="false"><button class="sec">Ver jugador</button></form>
       <p id="errj" role="alert"></p></div></div>
   </div>
   <div class="ficha caja" id="ficha" hidden>
@@ -208,20 +237,20 @@ ol{list-style:none;margin:0;padding:0}
   <div class="zona caja" id="retiro" aria-live="polite" hidden></div>
   <div class="zona caja" id="salida" aria-live="polite" hidden></div>
   </div>
-  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>Tranquilidad.</b> Solo hace falta la dirección pública, la que empieza por 0x. Conectar la wallet solo le enseña esa dirección a la página. Nunca se piden claves, y cada transacción la apruebas tú en la wallet.</p></div>
+  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>Tú tienes el control.</b> Conectar la wallet solo le enseña a la página tu dirección pública, la que empieza por 0x. Cada transacción la apruebas tú. Rabbit nunca te pedirá claves ni tu frase de recuperación.</p></div>
 </div></section>
+
+<section class="band reglas"><div class="in"><h2 class="cartel">Cómo se juega</h2><ul>
+  <li class="caja"><i class="ic i-bandera"></i><h3>1. Elige bando</h3><p>Conejos o Liebres. Te quedas en él toda la temporada, que dura <span id="rS">13</span> semanas de juego. Para la siguiente puedes pedir el otro.</p></li>
+  <li class="caja"><i class="ic i-zanahoria"></i><h3>2. Suma puntos</h3><p>Deposita en el juego tu parte de la pool, que se mide en LP. Cada LP da 1 punto por hora. Al pedir la retirada deja de sumar, y lo recoges <span id="rE">1 día</span> después.</p></li>
+  <li class="caja"><i class="ic i-copa"></i><h3>3. Gana la semana</h3><p>Gana el bando con más puntos. El que lleva <span id="rN">2</span> derrotas seguidas o más cuenta un <span id="rB">10</span> % más, solo para decidir quién gana. El bando que gana más semanas es campeón de la temporada.</p></li>
+  <li class="caja"><i class="ic i-moneda"></i><h3>4. Cobra tu parte</h3><p>Se reparten hasta <span id="rR">100.000</span> RBT por semana: el <span id="rG">70</span> % para el bando ganador. El otro cobra según sus puntos, hasta un <span id="rT">30</span> %. Si empatan, mitad y mitad.</p></li>
+</ul><a class="boton sec" href="documentos.html#reglas">Ver todas las reglas</a></div></section>
 
 <section class="band"><div class="in">
   <h2 class="cartel">Semanas anteriores</h2><div class="caja tras"><ol id="hist"></ol><p class="nota" id="histN"></p></div>
   <div id="campeones" hidden><h2 class="cartel" style="margin-top:44px">Campeones de temporada</h2><div class="caja tras"><ol id="campL"></ol></div></div>
 </div></section>
-
-<section class="band reglas"><div class="in"><h2 class="cartel">Cómo se juega</h2><ul>
-  <li class="caja"><i class="ic i-bandera"></i><h3>Elige bando</h3><p>Conejos o Liebres, para una temporada de <span id="rS">13</span> semanas. Es campeón el bando que gana más semanas. Puedes pedir el otro bando para la temporada siguiente sin retirar nada.</p></li>
-  <li class="caja"><i class="ic i-zanahoria"></i><h3>Suma puntos</h3><p>1 punto es 1 participación de la pool (LP) depositada durante 1 hora. Si la retiras, deja de sumar al pedirlo y la recoges <span id="rE">1 día</span> después.</p></li>
-  <li class="caja"><i class="ic i-copa"></i><h3>Gana la semana</h3><p>Gana el bando con más puntos. Tras <span id="rN">2</span> derrotas seguidas, tu bando cuenta un <span id="rB">10</span> % más.</p></li>
-  <li class="caja"><i class="ic i-moneda"></i><h3>Cobra tu parte</h3><p>Esta semana se reparten hasta <span id="rR">5.000</span> RBT. El <span id="rG">70</span> % va al bando ganador. El perdedor cobra según su parte de los puntos, con un máximo del <span id="rT">30</span> %. Si hay empate, mitad y mitad. El reparto baja un <span id="rJ">10</span> % cada <span id="rA">52</span> semanas.</p></li>
-</ul></div></section>
 </div>
 
 <div data-vista="intercambio" hidden>
@@ -807,12 +836,12 @@ function pintar() {
   if (semanaPintada !== m.actual) { semanaPintada = m.actual; historial(); }
   if (J) J.bando = J.bandos.get(m.temporada) ?? J.bando; // puede cambiar solo al empezar temporada
   const s = Number(m.fin - t), h = Math.floor(s / 3600), dd = Math.floor(h / 24), z = x => String(x).padStart(2, '0');
-  pon('semana', 'Temporada ' + (m.temporada + 1n) + ', semana ' + (m.actual + 1n) + ', quedan');
+  pon('semana', 'La semana ' + (m.actual + 1n) + ' acaba en');
   pon('queda', dd ? dd + ' d ' + (h % 24) + ' h' : (h ? h + ':' : '') + z(Math.floor(s / 60) % 60) + ':' + z(s % 60));
   const tot = m.c + m.l, parte = tot ? pc(m.c, tot) : 50;
   $('ladoC').style.width = parte + '%'; $('ladoL').style.width = 100 - parte + '%';
   pon('ptsC', f(pts(m.c))); pon('ptsL', f(pts(m.l)));
-  pon('depC', f(uds(m.depC)) + ' LP depositados'); pon('depL', f(uds(m.depL)) + ' LP depositados');
+  pon('depC', f(uds(m.depC)) + ' LP'); pon('depL', f(uds(m.depL)) + ' LP');
 
   const [mas, menos] = m.c > m.l ? [m.c, m.l] : [m.l, m.c], lider = m.c > m.l ? 1 : 2;
   const porBono = m.gana && m.c !== m.l && m.gana !== lider;
@@ -884,7 +913,7 @@ function historial() {
   pon('histN', !todo.length ? 'La primera semana todavía se está jugando. Aquí aparecerá el ganador en cuanto termine.'
     : (m.pendientes.length ? '“Sin cerrar”: la semana ya terminó, pero nadie ha enviado aún la transacción que guarda el resultado en el contrato. El ganador está calculado con sus mismas reglas. ' : '')
       + (todo.length > 24 ? 'Se muestran las últimas 24. ' : '') + 'En el contrato las semanas empiezan en 0: la semana 1 de aquí es la 0 allí.');
-  pon('rN', '' + E.minDerrotas); pon('rB', '' + Number(E.bonoBps) / 100); pon('rR', f(uds(Juego.semanalEn(E, m.actual)), 0)); pon('rT', '' + (100 - Number(E.ganadorBps) / 100)); pon('rA', '' + E.semanasAno); pon('rJ', '' + Number(E.bajadaBps) / 100); pon('rG', '' + Number(E.ganadorBps) / 100); pon('rD', espera()); pon('rE', espera()); pon('rS', '' + E.semanasTemporada);
+  pon('rN', '' + E.minDerrotas); pon('rB', '' + Number(E.bonoBps) / 100); pon('rR', f(uds(Juego.semanalEn(E, m.actual)), 0)); pon('rT', '' + (100 - Number(E.ganadorBps) / 100)); pon('rG', '' + Number(E.ganadorBps) / 100); pon('rD', espera()); pon('rE', espera()); pon('rH', espera()); pon('rS', '' + E.semanasTemporada);
 }
 
 // ---- Entrar y cobrar: unica parte que envia transacciones, y siempre las aprueba la wallet ----
@@ -989,6 +1018,14 @@ function zona(id, datos, contenido) {
   if (p.hash) { const a = el('a', '', 'Ver la transacción en Etherscan'); a.href = 'https://sepolia.etherscan.io/tx/' + p.hash; a.target = '_blank'; a.rel = 'noopener noreferrer'; hijos.push(a); }
   c.replaceChildren(...hijos);
 }
+// Barra con los 6 pasos para entrar: hechos, el de ahora y los que faltan
+function pasos(titulo) {
+  const k = Number(/^Paso (\d) de 6/.exec(titulo)?.[1]);
+  if (!k) return [];
+  const d = el('div', 'pasos'); d.setAttribute('aria-hidden', 'true');
+  for (let i = 1; i <= 6; i++) d.append(el('i', i < k ? 'ya' : i === k ? 'hoy' : ''));
+  return [d];
+}
 function bandoSiguiente(m) {
   const sig = J.bandos.get(m.temporada + 1n), otro = J.bando === 1 ? 2 : 1, los = b => (b === 1 ? 'los Conejos' : 'las Liebres');
   if (!sig) return null;
@@ -1002,7 +1039,7 @@ function cobro(m, t) {
   const sig = mia() && J.bando ? siguiente(m, t) : null, ent = mia() && !['cerrar', 'puntos'].includes(sig?.tipo) ? entrar() : null; // el contrato no deja depositar sin ponerse al dia
   zona('cobro', sig ? sig.data + sig.texto : '', () => [bot(sig.boton, () => revisar(sig, 'cobro'))]);
   zona('entrada', ent ? ent.titulo + ent.texto + ent.opciones.map(o => o.boton + o.texto) + aporte : '', () =>
-    [el('h3', '', ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'ETH de Sepolia que quieres poner en total', aporte, v => { aporte = v; }) : []),
+    [el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'ETH de Sepolia que quieres poner en total', aporte, v => { aporte = v; }) : []),
       ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada')))]);
   const cb = mia() && J.bando && sig?.tipo !== 'cerrar' ? bandoSiguiente(m) : null;
   zona('bando', cb ? cb.texto + cb.opciones[0].boton : '', () => [el('h3', '', 'Tu bando para la temporada siguiente'), el('p', '', cb.texto), ...cb.opciones.map(o => bot(o.boton, () => revisar(o, 'bando'), 'sec'))]);
@@ -1152,16 +1189,25 @@ async function enviar() {
 const wallets = new Map();
 const recordar = v => { try { v ? localStorage.setItem('rabbit-wallet', v) : localStorage.removeItem('rabbit-wallet'); } catch {} };
 const recordada = () => { try { return localStorage.getItem('rabbit-wallet'); } catch { return null; } };
+// Sin wallet: en el movil se abre esta misma pagina dentro de la app de MetaMask; en el ordenador, la guia para instalar una
+const movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function sinWallet() {
+  const k = el('a', 'boton', movil ? 'Abrir en MetaMask' : 'Cómo instalar una');
+  k.href = movil ? 'https://link.metamask.io/dapp/' + location.host + location.pathname : 'guia.html#wallet';
+  return k;
+}
 function botones() {
   $('olvidar').hidden = !conectada;
   $('conectar').replaceChildren(...(conectada ? [] : [...wallets.values()].map(w => {
     const b = el('button', '', 'Conectar ' + w.nombre); b.type = 'button';
     b.addEventListener('click', () => conectar(w)); return b;
   })));
+  const web = location.protocol !== 'file:';
+  if (!conectada && !wallets.size && web && !enMarco) $('conectar').replaceChildren(sinWallet());
   if (enMarco) { $('conectar').replaceChildren(); pon('wEstado', 'Estás viendo Rabbit dentro de otra página. Para jugar, ábrelo directamente en tu navegador.'); return; }
   if (!conectada) pon('wEstado', wallets.size ? '' : location.protocol === 'file:'
     ? 'Para conectar la wallet, abre la web con el comando de web/servidor.pl. Con doble clic, el navegador no deja que la wallet la vea.'
-    : 'No se ha encontrado ninguna wallet en este navegador. En el ordenador, instala una y recarga la página. En el móvil, abre esta página desde el navegador que lleva dentro la app de la wallet. La guía lo explica.');
+    : (movil ? 'En el móvil se juega desde el navegador que lleva dentro la app de la wallet. Este botón abre Rabbit ahí. Con otra wallet, abre su app y escribe allí la dirección de esta página.' : 'No se ha encontrado ninguna wallet en este navegador. Cuando la instales, recarga la página.'));
 }
 function usar(w, cuentas) {
   const a = cuentas?.[0];

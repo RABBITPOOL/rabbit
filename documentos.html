@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Documentos de Rabbit</title>
 <meta name="description" content="Reglas, tokenomics, hoja de ruta, contratos y seguridad de Rabbit, en pruebas en Sepolia.">
+<meta name="theme-color" content="#2a1410">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAALCAYAAABGbhwYAAAAdElEQVR4nGNggAItEYH/WiIC/3Hx4YL//379///v1/8wBch8BgYGBiYUHQtWMODioyrEA4hWiOFGdAxzI6OWiMD/qy+f4jVIW1wau9Xa4tIYbOLdiMtt//9+/f8gyB/uTsb/f79CQj9XDrv7Vv1luPbmAyMAXoFoUzEoRZQAAAAASUVORK5CYII=">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Documentos de Rabbit">
+<meta property="og:description" content="Reglas, tokenomics, hoja de ruta, contratos y seguridad de Rabbit, en pruebas en Sepolia.">
+<meta property="og:url" content="https://rabbitpool.github.io/rabbit/documentos.html">
+<meta property="og:image" content="https://rabbitpool.github.io/rabbit/portada.png">
+<meta property="og:image:alt" content="Una pradera en pixel art con conejos a un lado y liebres al otro">
+<meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <style>
 /* Tipografias con licencia SIL Open Font (openfontlicense.org): Press Start 2P (c) 2012 The Press Start 2P Project Authors; Jersey 10 (c) 2023 The Soft Type Project Authors */
@@ -14,9 +24,12 @@
 :root{color-scheme:light;--tierra:#5a2f22;--tierra2:#43211a;--papel:#fff1cf;--papel2:#f7dca6;--ink:#2a1410;--mut:#6d4638;--line:#e0bd80;
 --con:#ff8a2b;--lie:#3d6bea;--oro:#ffd23e;--enlace:#9a3412}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--tierra) url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4BAMAAADLSivhAAAAHlBMVEXAekiKalioWixvUUOKQyBVcC9DWSpoOipaLyJMJhtXTkqEAAAEHklEQVR4nK1ZPY6UMQx9ye5QICGSK4yADmklLsARhmJ7Km7AHUDbICqq1R5hb8IijkBFlbS7aBSK/Npx8mUWXIy+OHm24zh2klGfsE73Xz/WhgrQJ2DxBbe1EYBzAHDKLIH3rK0BwA6wnH3AoQdnsmywZ+3dJdccHODiMDfElXmFtkNDWcAartXQ74Ih3tEAlKVaOflRhwYQJsApJYeN/B1JsXZyUQbnZhLFBofydX/VqhIjbDyNGmPKpAjbolDsrjEW/EAzpzpnGmML4OCqD2iMLYCVHflgBv58uyF2Ar7HH9EQswLWfPtGarbGBLzDLplwlVls8uqbxxZ91i8PEt+eb2O77FPs0AtgGhnVYUGXTxzv7tBvCvDIqA5TxWHHOzy7wGxT9Cm2bIyz1z8Ez6vnRU+zPSLZUAHH78e7DkzyHTPK+Qq+Pv66kKydUAE/aCka2TyZ7qp5305JJacTs+NSNAKKw25gd5U9SahRrHWALWD94i0AwHg22FnAGy7CAXDZ7Iezd/GDY2HRV7zEVqcU90RlwU8q7omKZxlYkdAW4pwQA1Mvb9Wwx5idSHXgecUjRE5DwQGBVjxZY5HfgJXti6moMcm3Dbi4dmg5c75rwC5jhpZ3zm/MHmFExc7jpKXKipVFmtsj1rkG0hJ4VC5XwLFcBsZVdgkcyyUPgeAm4Dq4lEtO49NQY+blYMim2bNtScA8tgyAp1eU186dHtZNP4zcKwAyndkJMHiMK7t67pNmkro8GcTvFa3kCCapy2TZFujvFS1NvL19hv+HBPifwTz8TwLXEDAt2/BiIoIrkbLqRf9N5uzHXVvglQxewezssuK5Cs6FQHDMGNzdwOTAkrh6swinfskePRSbaTILvTVgRsuxrUyvYxkcfD+7/7arFm/wNRC0yJ2SWCW3o7mNYFvA1mA7moOrp2/nncl5e2my7aws4DtvD2fdio/WK8MfloYmtFKj9cGnJ625vVU92/Mrd8mqnmKhSXvxUS2O5WeS4LEcaMFJJXYQaMefuGAsvXjAzpdcQueLnhYvuctbUrrkbjws1Zpzrd+cqrlgH/jA+6s1sy0A7J9Q5hfcLr2HOQA3+ECZe1DNs1XTr2g7HHAgmier9nD+ljLU7nJ+HVSmyHvyXjSHCWT7dp4SuWY/HS2CTdFsBuOIBgo+Sd/o8u2Er05v7aJgK3x1emtXBitq0BplcGh+18FGYG7cwLN9SnwD3KiW2b7yHnZK0i2UX9abF7f1VU+7iizrshEaWE3z/TpqYJTmS25Isvt1FJcqqikLNjqrKO1lT8vh4n63N8ug0W9iKZdFnr3BbWNSOpNE5enxXnJf4u2BJoaa09DK+ZX9m7DwktTQ7rJVMSuxpKcqGSUD+lZKbKJKlClHqUIxHJy4eMQhwSN4/AXbQBKmYy8euQAAAABJRU5ErkJggg==) 0 0/480px;image-rendering:pixelated;color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h3,button,dt,.boton{font-family:Pixel,ui-monospace,monospace;line-height:1.1;margin:0;font-weight:400}
-h1,h2,.num{font-family:Ocho,ui-monospace,monospace;line-height:1.3;margin:0;font-weight:400}
+h1,h2{font-family:Ocho,ui-monospace,monospace;line-height:1.3;margin:0;font-weight:400}
+.num{font-family:Pixel,ui-monospace,monospace;line-height:1.1;margin:0;font-weight:400}
+h1,h2,h3,dt,b,th,button,.boton,.num,.marca,nav{font-variant-ligatures:none;font-kerning:none}
 h3{font-size:30px}
 p{margin:0}
 a{text-underline-offset:4px}
@@ -39,33 +52,45 @@ button.sec{background:var(--papel2)}
 .cabecera{background:var(--ink);color:var(--papel)}
 .cabecera .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding-block:8px}
 .marca{font:400 26px/1.3 Ocho,ui-monospace,monospace;color:var(--oro);margin-right:auto;text-decoration:none}
-.cabecera nav{display:flex;flex-wrap:wrap;gap:0 22px;font:400 25px Pixel,ui-monospace,monospace}
-.cabecera nav a{color:inherit;padding:9px 0}
-.cabecera nav a[aria-current]{color:var(--oro)}
+.cabecera nav{display:flex;flex-wrap:wrap;gap:6px;font:400 25px/1.1 Pixel,ui-monospace,monospace}
+.cabecera nav a{color:inherit;padding:8px 12px 12px;text-decoration:none;text-align:center}
+.cabecera nav a:hover{background:var(--tierra)}
+.cabecera nav a[aria-current]{background:var(--oro);color:var(--ink)}
 .prueba{background:var(--oro);color:var(--ink)}
 .pie{background:var(--ink);color:var(--papel);padding:28px 0 44px;font-size:15px;border-top:12px solid #1c0d0a}
-.pie nav{display:flex;flex-wrap:wrap;gap:10px;font:400 24px Pixel,ui-monospace,monospace;margin-bottom:12px}
-.pie a{color:inherit}.pie nav a{padding:6px 14px 10px;background:var(--tierra);border:4px solid #1c0d0a;text-decoration:none}.pie nav a:hover{background:#7a4331}
+.pie nav{display:flex;flex-wrap:wrap;gap:2px 22px;font:400 23px/1.1 Pixel,ui-monospace,monospace;margin-bottom:12px}
+.pie a{color:inherit}.pie nav a{padding:10px 0 12px;text-decoration:none}.pie nav a:hover{color:var(--oro)}
 .pie p{margin-top:6px;overflow-wrap:anywhere}
-@media(max-width:640px){.marca{font-size:20px}.cabecera nav{gap:0 16px}.caja{padding:20px 18px}}
+/* En el movil, el menu son seis casillas iguales: arriba el nombre y la ayuda, abajo las paginas del juego */
+@media(max-width:700px){.caja{padding:20px 18px}
+.cabecera .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-block:6px 8px}.cabecera nav{display:contents}
+.marca{font-size:18px;margin:0;grid-area:1/1}.cabecera nav a{font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
+.cabecera nav a:nth-child(n+4){grid-row:1;background:none;text-decoration:underline}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
+.pie nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:21px}.boton{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Propio de la guia y los documentos */
 .tira{height:168px;background:#69b236 url(data:image/png;base64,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) center bottom/auto 168px repeat-x;image-rendering:pixelated}
 main{max-width:860px;margin:auto;padding:52px 20px 56px}
 main>.caja{padding:clamp(20px,5vw,52px)}
 h1{font-size:clamp(20px,4.6vw,34px)}
-main .caja .cartel{font-size:clamp(14px,2.6vw,21px);line-height:1.45;margin:52px 0 22px -6px;padding:10px 20px 9px;scroll-margin-top:12px}
+main .caja .cartel{font:400 clamp(29px,4vw,36px)/1.05 Pixel,ui-monospace,monospace;margin:52px 0 20px -6px;padding:7px 18px 12px;scroll-margin-top:12px}
 main h2::before,main h2::after{display:none}
 h3{margin:26px 0 6px}
-main p{margin:0 0 12px}.caja>p:first-child{margin-top:0!important}ul,ol{margin:0 0 12px;padding-left:24px}li{margin:6px 0}
+main>.caja{font-size:18px;line-height:1.6;position:relative}main p{margin:0 0 14px}.caja>p:first-child{margin-top:0!important}ul,ol{margin:0 0 12px;padding-left:24px}li{margin:8px 0}
 main a:not(.boton){color:var(--enlace)}
 .prueba{padding:14px 18px;margin:20px 0!important;border:4px solid var(--ink)}
 .clave{background:var(--papel2);padding:16px 20px}.clave :last-child{margin-bottom:0}
 dt{font-size:26px;margin-top:18px}dd{margin:0}
 .boton{margin:8px 0}
 table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:2px solid var(--line)}
-.dir{overflow-wrap:anywhere}main nav ul{columns:2;column-gap:32px}
-@media(max-width:520px){main nav ul{columns:1}main{padding-inline:12px}}
+.dir{overflow-wrap:anywhere}/* Indice: dos columnas en el movil y, si hay sitio, al lado del texto y siempre a la vista */
+.indice{margin:20px 0}.indice ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.indice li{margin:0;display:grid}
+.indice a:not(.boton){font:400 23px/1.1 Pixel,ui-monospace,monospace;color:var(--ink);background:var(--papel2);padding:9px 12px 13px;text-decoration:none}.indice a:hover{background:var(--oro)!important}
+.aviso{display:grid;grid-template-columns:auto 1fr;gap:16px}
+@media(max-width:520px){main{padding-inline:12px}.indice a:not(.boton){font-size:21px;padding-inline:10px}main>.caja{font-size:17px}
+table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}table.lista :is(th,td){border:0;padding:2px 0}}
+@media(min-width:1200px){main{max-width:1160px;padding-left:290px}
+.indice{position:absolute;margin:0;left:-274px;top:0;bottom:0;width:240px}.indice ul{position:sticky;top:20px;grid-template-columns:1fr}.indice a:not(.boton){border:4px solid var(--ink)}}
 </style>
 </head>
 <body>
@@ -74,7 +99,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;
 <main><h1 class="cartel">Documentos de Rabbit</h1><div class="caja">
 <p style="margin-top:12px">Aquí está cómo funciona Rabbit por dentro: las reglas, la moneda, los planes, los contratos y quién controla cada cosa. Si solo quieres jugar, empieza por la <a href="guia.html">guía</a>.</p>
 <p class="prueba"><b>Rabbit está en pruebas.</b> Funciona en Sepolia, una red de ensayo de Ethereum. Ni su ETH ni los RBT tienen valor, y nada de lo que hay aquí es una oferta ni una promesa de ganar dinero.</p>
-<nav aria-label="Índice"><ul>
+<nav class="indice" aria-label="Índice"><ul>
 <li><a href="#que-es">Qué es Rabbit</a></li>
 <li><a href="#reglas">Reglas del juego</a></li>
 <li><a href="#tokenomics">Tokenomics</a></li>
@@ -115,7 +140,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;
 
 <h2 class="cartel" id="tokenomics">Tokenomics</h2>
 <p>«Tokenomics» es cuántas monedas hay, cómo se crean y quién las recibe. Ahora mismo, el RBT solo sirve para la pool y como premio del juego.</p>
-<table>
+<table class="lista">
 <tr><th scope="row">Máximo que puede existir</th><td>100 millones de RBT. Lo fija el contrato y no se puede subir.</td></tr>
 <tr><th scope="row">Creados al empezar</th><td>10 millones, todos para quien creó Rabbit. Una parte está en la pool.</td></tr>
 <tr><th scope="row">Bloqueados</th><td>2 millones de los que tiene quien creó Rabbit. No sale ninguno hasta el 27 de junio de 2027. Después salen poco a poco, hasta el 24 de diciembre de 2028.</td></tr>
@@ -156,7 +181,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;
 <dt>Router de Uniswap, que hace los cambios en la pool</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3" target="_blank" rel="noopener noreferrer">0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3</a></dd>
 <dt>Bloqueo de 2 millones de RBT de quien creó Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">0x52f9232a958eF4f19b66ccEaB93320692361dA7e</a><br><a href="https://repo.sourcify.dev/11155111/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">Ver el código</a></dd>
 <dt>Wallet de quien creó Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xc77274777122683eA4D943cd9737D2eD44F33370" target="_blank" rel="noopener noreferrer">0xc77274777122683eA4D943cd9737D2eD44F33370</a></dd>
-<dt>Juego anterior, ya sustituido: no lo uses. Aún puede crear hasta 4,9 millones de RBT para los premios que queden por cobrar</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f</a><br><a href="https://repo.sourcify.dev/11155111/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">Ver el código</a></dd>
+<dt>Juego anterior, ya sustituido: no lo uses. Aún puede crear hasta 4,8 millones de RBT para los premios que queden por cobrar</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f</a><br><a href="https://repo.sourcify.dev/11155111/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">Ver el código</a></dd>
 </dl>
 <p style="margin-top:16px"><b>El código de los contratos de Rabbit es público.</b> Está en Sourcify, un registro independiente que ha comprobado que coincide con lo que funciona en Sepolia. Que se pueda leer no significa que no tenga fallos.</p>
 
