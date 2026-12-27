@@ -178,7 +178,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <dl>
 <dt>Done</dt><dd>The RBT token, the game with seasons, the Uniswap pool, this website and the guide. All on Sepolia.</dd>
 <dt>Now: open test</dt><dd>Get people from outside to play, complete several seasons, fix bugs and improve the website’s design.</dd>
-<dt>Next: security</dt><dd>Review the prizes with the data from the test, split control between several signatures, go through an external audit and get legal advice.</dd>
+<dt>Next: security</dt><dd>Review the prizes with the data from the test, split the signatures between separate devices, go through an external audit and get legal advice.</dd>
 <dt>Only if all that goes well: real money</dt><dd>A new version, with new contracts and low limits at first. There’s no date, and it may never happen.</dd>
 <dt>Later</dt><dd>Rabbit’s own pools for other tokens, and letting the community take part in decisions.</dd>
 </dl>
@@ -192,13 +192,14 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <dt>ETH/RBT pool (Uniswap v2)</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x972B08A799de6bDF0c18dA021dBED6C3D6EFa1df" target="_blank" rel="noopener noreferrer">0x972B08A799de6bDF0c18dA021dBED6C3D6EFa1df</a></dd>
 <dt>Uniswap router, which makes the swaps in the pool</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3" target="_blank" rel="noopener noreferrer">0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3</a></dd>
 <dt>Lock holding 2 million RBT from whoever created Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">0x52f9232a958eF4f19b66ccEaB93320692361dA7e</a><br><a href="https://repo.sourcify.dev/11155111/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">See the code</a></dd>
+<dt>Multi-signature wallet that controls who can create RBT</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xbE56e29801E30AeDE9eb9a51031Dad2c5c4e027d" target="_blank" rel="noopener noreferrer">0xbE56e29801E30AeDE9eb9a51031Dad2c5c4e027d</a></dd>
 <dt>Wallet of whoever created Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xc77274777122683eA4D943cd9737D2eD44F33370" target="_blank" rel="noopener noreferrer">0xc77274777122683eA4D943cd9737D2eD44F33370</a></dd>
 <dt>Previous game, already replaced: don’t use it. It can no longer create RBT</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f</a><br><a href="https://repo.sourcify.dev/11155111/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">See the code</a></dd>
 </dl>
 <p style="margin-top:16px"><b>The code of Rabbit’s contracts is public.</b> It’s on Sourcify, an independent registry that has checked that it matches what runs on Sepolia. Being readable doesn’t mean it has no bugs.</p>
 
 <h2 class="cartel" id="control">Who controls what</h2>
-<p>In this test a single person, whoever created Rabbit, has a lot of control, with a single wallet.</p>
+<p>In this test a single person, whoever created Rabbit, has a lot of control. To change who can create RBT, they need to sign with 2 of their 3 wallets. That way, stealing one key isn’t enough, but all three belong to them.</p>
 <h3>They can</h3>
 <ul>
 <li>Remove or reduce the game’s permission to create prizes, instantly. Unclaimed prizes could be lost.</li>

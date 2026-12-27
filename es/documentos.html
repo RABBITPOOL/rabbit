@@ -178,7 +178,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <dl>
 <dt>Hecho</dt><dd>La moneda RBT, el juego con temporadas, la pool en Uniswap, esta web y la guía. Todo en Sepolia.</dd>
 <dt>Ahora: prueba abierta</dt><dd>Que juegue gente de fuera, completar varias temporadas, corregir fallos y mejorar el diseño de la web.</dd>
-<dt>Después: seguridad</dt><dd>Revisar los premios con los datos de la prueba, repartir el control entre varias firmas, pasar una auditoría externa y tener asesoría legal.</dd>
+<dt>Después: seguridad</dt><dd>Revisar los premios con los datos de la prueba, repartir las firmas entre aparatos separados, pasar una auditoría externa y tener asesoría legal.</dd>
 <dt>Solo si todo eso sale bien: dinero real</dt><dd>Una versión nueva, con contratos nuevos y límites bajos al principio. No hay fecha ni es seguro que llegue.</dd>
 <dt>Más adelante</dt><dd>Pools propias de Rabbit para otras monedas y que la comunidad participe en las decisiones.</dd>
 </dl>
@@ -192,13 +192,14 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <dt>Pool ETH/RBT (Uniswap v2)</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x972B08A799de6bDF0c18dA021dBED6C3D6EFa1df" target="_blank" rel="noopener noreferrer">0x972B08A799de6bDF0c18dA021dBED6C3D6EFa1df</a></dd>
 <dt>Router de Uniswap, que hace los cambios en la pool</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3" target="_blank" rel="noopener noreferrer">0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3</a></dd>
 <dt>Bloqueo de 2 millones de RBT de quien creó Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">0x52f9232a958eF4f19b66ccEaB93320692361dA7e</a><br><a href="https://repo.sourcify.dev/11155111/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">Ver el código</a></dd>
+<dt>Wallet de varias firmas que manda sobre los permisos de RBT</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xbE56e29801E30AeDE9eb9a51031Dad2c5c4e027d" target="_blank" rel="noopener noreferrer">0xbE56e29801E30AeDE9eb9a51031Dad2c5c4e027d</a></dd>
 <dt>Wallet de quien creó Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xc77274777122683eA4D943cd9737D2eD44F33370" target="_blank" rel="noopener noreferrer">0xc77274777122683eA4D943cd9737D2eD44F33370</a></dd>
 <dt>Juego anterior, ya sustituido: no lo uses. Ya no puede crear RBT</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f</a><br><a href="https://repo.sourcify.dev/11155111/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">Ver el código</a></dd>
 </dl>
 <p style="margin-top:16px"><b>El código de los contratos de Rabbit es público.</b> Está en Sourcify, un registro independiente que ha comprobado que coincide con lo que funciona en Sepolia. Que se pueda leer no significa que no tenga fallos.</p>
 
 <h2 class="cartel" id="control">Quién controla qué</h2>
-<p>En esta prueba manda mucho una sola persona, quien creó Rabbit, con una sola wallet.</p>
+<p>En esta prueba manda mucho una sola persona, quien creó Rabbit. Para tocar los permisos de creación de RBT necesita firmar con 2 de sus 3 wallets. Así, robar una sola clave no basta, pero las tres son suyas.</p>
 <h3>Puede</h3>
 <ul>
 <li>Quitar o reducir el permiso del juego para crear premios, al momento. Los premios sin cobrar podrían perderse.</li>
