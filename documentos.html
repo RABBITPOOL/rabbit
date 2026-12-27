@@ -118,6 +118,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;
 <table>
 <tr><th scope="row">Máximo que puede existir</th><td>100 millones de RBT. Lo fija el contrato y no se puede subir.</td></tr>
 <tr><th scope="row">Creados al empezar</th><td>10 millones, todos para quien creó Rabbit. Una parte está en la pool.</td></tr>
+<tr><th scope="row">Bloqueados</th><td>2 millones de los que tiene quien creó Rabbit. No sale ninguno hasta el 27 de junio de 2027. Después salen poco a poco, hasta el 24 de diciembre de 2028.</td></tr>
 <tr><th scope="row">Premios del juego</th><td>Hasta 100.000 RBT por semana de juego. Baja un 10 % cada 52 semanas de juego.</td></tr>
 <tr><th scope="row">Máximo que puede crear este juego</th><td>52 millones, sumando todos los premios desde el principio hasta el final.</td></tr>
 </table>
@@ -153,6 +154,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;
 <dt>Juego actual</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x0bB389Df8bf107fD94579C9DadC2d8bd5509FDF9" target="_blank" rel="noopener noreferrer">0x0bB389Df8bf107fD94579C9DadC2d8bd5509FDF9</a><br><a href="https://repo.sourcify.dev/11155111/0x0bB389Df8bf107fD94579C9DadC2d8bd5509FDF9" target="_blank" rel="noopener noreferrer">Ver el código</a></dd>
 <dt>Pool ETH/RBT (Uniswap v2)</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x972B08A799de6bDF0c18dA021dBED6C3D6EFa1df" target="_blank" rel="noopener noreferrer">0x972B08A799de6bDF0c18dA021dBED6C3D6EFa1df</a></dd>
 <dt>Router de Uniswap, que hace los cambios en la pool</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3" target="_blank" rel="noopener noreferrer">0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3</a></dd>
+<dt>Bloqueo de 2 millones de RBT de quien creó Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">0x52f9232a958eF4f19b66ccEaB93320692361dA7e</a><br><a href="https://repo.sourcify.dev/11155111/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">Ver el código</a></dd>
 <dt>Wallet de quien creó Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xc77274777122683eA4D943cd9737D2eD44F33370" target="_blank" rel="noopener noreferrer">0xc77274777122683eA4D943cd9737D2eD44F33370</a></dd>
 <dt>Juego anterior, ya sustituido: no lo uses. Aún puede crear hasta 4,9 millones de RBT para los premios que queden por cobrar</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f</a><br><a href="https://repo.sourcify.dev/11155111/0x14990Ace166f7538c9117572dC3FA4Fc797aBd0f" target="_blank" rel="noopener noreferrer">Ver el código</a></dd>
 </dl>
@@ -164,13 +166,14 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;
 <ul>
 <li>Quitar o reducir el permiso del juego para crear premios, al momento. Los premios sin cobrar podrían perderse.</li>
 <li>Dar permiso a otro contrato para crear RBT, sin pasar del máximo de 100 millones. Se ve en la red y tarda 1 hora en activarse.</li>
-<li>Vender sus RBT o retirar su parte de la pool cuando quiera. El 27 de diciembre de 2026, tenía cerca del 93 % de la pool y, contando esa parte, del 98 % de todos los RBT. Si lo hiciera, el precio cambiaría mucho.</li>
+<li>Vender los RBT que no están bloqueados o retirar su parte de la pool. Si lo hiciera, el precio cambiaría mucho. El 27 de diciembre de 2026 tenía 5,3 millones de RBT libres (el 52 % de todos), 2 millones bloqueados (el 20 %) y cerca del 96 % de la pool, contando lo que tiene en el juego. Sumándolo todo, son suyos cerca del 98 % de los RBT.</li>
 <li>Jugar. Lo hace, con varias wallets y en los dos bandos, para probar que todo funciona.</li>
 </ul>
 <h3>No puede</h3>
 <ul>
 <li>Sacar lo que tú has depositado en el juego, ni impedir que lo retires.</li>
 <li>Cambiar las reglas del juego actual. Para cambiarlas hay que crear otro juego, y cada persona decide si se pasa.</li>
+<li>Sacar antes de tiempo los 2 millones de RBT bloqueados, ni cambiar los plazos.</li>
 <li>Subir el máximo de 100 millones de RBT.</li>
 </ul>
 
