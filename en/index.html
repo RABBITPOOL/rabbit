@@ -212,6 +212,15 @@ ol{list-style:none;margin:0;padding:0}
 <header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Pages"><a href="#jugar">Play</a><a href="#intercambio">Swap</a><a href="#clasificacion">Ranking</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a id="idioma" class="idioma" href="../index.html" lang="es" hreflang="es" aria-label="Versión en español">ES</a></nav></div></header>
 <div class="prueba"><p class="in"><b>This is a test on the Sepolia network, with no real money.</b> Neither its ETH nor RBT have any value, and playing gives you no rights to anything. Never send real money. The code is not audited.</p></div>
 <div id="aviso" role="alert" hidden><div class="in"><span id="avisoT"></span><button id="reintentar" type="button">Try again</button></div></div>
+<script>
+// Si la pagina llega a medias, el programa de abajo no arranca: se avisa y el boton la vuelve a cargar
+setTimeout(() => {
+  if (window.rabbitListo) return;
+  document.getElementById('avisoT').textContent = 'The page is slow or only partly loaded. Reload it. If nothing changes, update your browser or your wallet app.';
+  document.getElementById('reintentar').onclick = () => location.reload();
+  document.getElementById('aviso').hidden = false;
+}, 8000);
+</script>
 
 <main>
 <section class="hola" data-vista="juego" aria-label="What Rabbit is"><div class="in"><div class="caja">
@@ -257,7 +266,7 @@ ol{list-style:none;margin:0;padding:0}
   <div class="zona caja" id="retiro" aria-live="polite" hidden></div>
   <div class="zona caja" id="salida" aria-live="polite" hidden></div>
   </div>
-  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>You’re in control.</b> Connecting your wallet only shows the page your public address, the one that starts with 0x. You approve every transaction. Rabbit will never ask for your keys or your recovery phrase.</p></div>
+  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>You’re in control.</b> Connecting your wallet only shows the page your public address, the one that starts with 0x. You approve every transaction. Rabbit will never ask for your keys or your recovery phrase. If your wallet shows a warning, see <a href="guide.html#warnings">what to check</a>.</p></div>
 </div></section>
 
 <section class="band reglas"><div class="in"><h2 class="cartel">How to play</h2><ul>
@@ -1007,6 +1016,7 @@ $('eImagen').addEventListener('click', async () => {
 });
 $('eCerrar').addEventListener('click', () => $('escena').close());
 $('escena').addEventListener('click', ev => { if (ev.target === $('escena')) $('escena').close(); });
+let insiste = 0; // un solo reintento en marcha, para no amontonar peticiones
 async function cargar() {
   if (cargando) { otra = true; return; }
   cargando = true;
@@ -1023,7 +1033,7 @@ async function cargar() {
   } catch (err) {
     pon('avisoT', (E ? 'The data couldn’t be updated. You’re seeing the last data read.' : 'Sepolia couldn’t be read. Check your connection.') + ' (' + err.message + ')');
     $('aviso').hidden = false;
-    if (!E) pon('estado', 'No connection');
+    if (!E) { pon('estado', 'No connection'); clearTimeout(insiste); insiste = setTimeout(cargar, 4000); } // la primera vez se insiste antes
   } finally {
     cargando = false;
     if (otra) { otra = false; cargar(); }
@@ -1476,7 +1486,7 @@ function elegir(a) {
 }
 $('buscar').addEventListener('submit', ev => { ev.preventDefault(); elegir($('direccion').value); });
 document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => elegir(b.dataset.w)));
-$('reintentar').addEventListener('click', cargar);
+window.rabbitListo = true; $('aviso').hidden = true; $('reintentar').onclick = cargar;
 [['Game', JUEGO], ['Uniswap pool', POOL], ['Uniswap router', ROUTER], ['RBT', RBT]].forEach(([n, a], i) => {
   const k = el('a', '', n); k.href = 'https://sepolia.etherscan.io/address/' + a; k.target = '_blank'; k.rel = 'noopener noreferrer';
   $('contratos').append(i ? ', ' : 'Contracts on Etherscan: ', k);

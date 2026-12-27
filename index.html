@@ -212,6 +212,15 @@ ol{list-style:none;margin:0;padding:0}
 <header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Páginas"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a id="idioma" class="idioma" href="en/index.html" lang="en" hreflang="en" aria-label="English version">EN</a></nav></div></header>
 <div class="prueba"><p class="in"><b>Es una prueba en la red Sepolia, sin dinero real.</b> Ni su ETH ni los RBT tienen valor, y jugar no da derecho a nada. No envíes nunca dinero de verdad. El código no está auditado.</p></div>
 <div id="aviso" role="alert" hidden><div class="in"><span id="avisoT"></span><button id="reintentar" type="button">Reintentar</button></div></div>
+<script>
+// Si la pagina llega a medias, el programa de abajo no arranca: se avisa y el boton la vuelve a cargar
+setTimeout(() => {
+  if (window.rabbitListo) return;
+  document.getElementById('avisoT').textContent = 'La página está tardando o se ha cargado a medias. Vuelve a cargarla. Si sigue igual, actualiza el navegador o la app de tu wallet.';
+  document.getElementById('reintentar').onclick = () => location.reload();
+  document.getElementById('aviso').hidden = false;
+}, 8000);
+</script>
 
 <main>
 <section class="hola" data-vista="juego" aria-label="Qué es Rabbit"><div class="in"><div class="caja">
@@ -257,7 +266,7 @@ ol{list-style:none;margin:0;padding:0}
   <div class="zona caja" id="retiro" aria-live="polite" hidden></div>
   <div class="zona caja" id="salida" aria-live="polite" hidden></div>
   </div>
-  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>Tú tienes el control.</b> Conectar la wallet solo le enseña a la página tu dirección pública, la que empieza por 0x. Cada transacción la apruebas tú. Rabbit nunca te pedirá claves ni tu frase de recuperación.</p></div>
+  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>Tú tienes el control.</b> Conectar la wallet solo le enseña a la página tu dirección pública, la que empieza por 0x. Cada transacción la apruebas tú. Rabbit nunca te pedirá claves ni tu frase de recuperación. Si la wallet te enseña un aviso, mira <a href="guia.html#avisos">qué comprobar</a>.</p></div>
 </div></section>
 
 <section class="band reglas"><div class="in"><h2 class="cartel">Cómo se juega</h2><ul>
@@ -1007,6 +1016,7 @@ $('eImagen').addEventListener('click', async () => {
 });
 $('eCerrar').addEventListener('click', () => $('escena').close());
 $('escena').addEventListener('click', ev => { if (ev.target === $('escena')) $('escena').close(); });
+let insiste = 0; // un solo reintento en marcha, para no amontonar peticiones
 async function cargar() {
   if (cargando) { otra = true; return; }
   cargando = true;
@@ -1023,7 +1033,7 @@ async function cargar() {
   } catch (err) {
     pon('avisoT', (E ? 'No se han podido actualizar los datos. Ves los últimos leídos.' : 'No se ha podido leer Sepolia. Comprueba tu conexión.') + ' (' + err.message + ')');
     $('aviso').hidden = false;
-    if (!E) pon('estado', 'Sin conexión');
+    if (!E) { pon('estado', 'Sin conexión'); clearTimeout(insiste); insiste = setTimeout(cargar, 4000); } // la primera vez se insiste antes
   } finally {
     cargando = false;
     if (otra) { otra = false; cargar(); }
@@ -1476,7 +1486,7 @@ function elegir(a) {
 }
 $('buscar').addEventListener('submit', ev => { ev.preventDefault(); elegir($('direccion').value); });
 document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => elegir(b.dataset.w)));
-$('reintentar').addEventListener('click', cargar);
+window.rabbitListo = true; $('aviso').hidden = true; $('reintentar').onclick = cargar;
 [['Juego', JUEGO], ['Pool de Uniswap', POOL], ['Router de Uniswap', ROUTER], ['RBT', RBT]].forEach(([n, a], i) => {
   const k = el('a', '', n); k.href = 'https://sepolia.etherscan.io/address/' + a; k.target = '_blank'; k.rel = 'noopener noreferrer';
   $('contratos').append(i ? ', ' : 'Contratos en Etherscan: ', k);

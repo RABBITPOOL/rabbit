@@ -107,6 +107,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <li><a href="#wallet">1. The wallet</a></li>
 <li><a href="#eth">2. Test ETH</a></li>
 <li><a href="#join">3. Join</a></li>
+<li><a href="#warnings">Wallet warnings</a></li>
 <li><a href="#claim">4. Claim</a></li>
 <li><a href="#leave">5. Leave</a></li>
 <li><a href="#problems">Problems</a></li>
@@ -122,6 +123,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 </ul>
 
 <h2 class="cartel" id="wallet">1. Install a wallet</h2>
+<p class="clave"><b>Before you start:</b> right now, MetaMask flags this site as unsafe. First read <a href="#warnings">what it means and when to stop</a>.</p>
 <p>The easiest way is a computer with Chrome, Firefox, Brave or Edge. Here we use MetaMask, which is free. Rabby works too.</p>
 <ol>
 <li>Go to <a href="https://metamask.io/download" target="_blank" rel="noopener noreferrer">metamask.io/download</a> and install the extension. Type the address yourself or use this link: search engines sometimes show fake copies.</li>
@@ -133,12 +135,13 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 
 <h2 class="cartel" id="eth">2. Get test ETH</h2>
 <p>You need a little Sepolia ETH to play and to pay the network fee. Some websites, called faucets, give it away.</p>
-<ol>
-<li>Copy your address from the wallet. It starts with <b>0x</b> and it’s public, so you can share it.</li>
-<li>Open the <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google faucet</a>. It asks for a Google account and usually gives 0.05 ETH, more than enough.</li>
-<li>Paste your address, request the ETH and wait a minute or two.</li>
-</ol>
-<p>If it doesn’t work, try the <a href="https://sepolia-faucet.pk910.de/" target="_blank" rel="noopener noreferrer">pk910 faucet</a>: it needs no account, but your computer has to work for a while with the page open.</p>
+<p>First, copy your address from the wallet. It starts with <b>0x</b> and it’s public, so you can share it. Then choose one of these two sites:</p>
+<ul>
+<li><b>The quick one: <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google faucet</a>.</b> It asks for a Google account. Paste your address, request the ETH and wait a minute or two. It usually gives 0.05 ETH, more than enough.</li>
+<li><b>No account: <a href="https://sepolia-faucet.pk910.de/" target="_blank" rel="noopener noreferrer">pk910 faucet</a>.</b> It only asks for your address and a check that you’re not a robot. In exchange, your device does calculations while the page is open. Once you reach 0.05 ETH you can stop and claim it. It takes quite a bit longer, and on a phone it uses battery.</li>
+</ul>
+<p class="clave"><b>Playing on your phone?</b> You can request the ETH from a computer: paste your phone wallet’s address there and it will arrive just the same.</p>
+<p>Neither of them needs you to connect your wallet, or your recovery phrase, or money. If a site asks for any of that, close it.</p>
 <p class="clave">Can’t see the ETH in MetaMask? Open the menu, go to networks and turn on the option to show test networks. Then choose Sepolia.</p>
 
 <h2 class="cartel" id="join">3. Join a team</h2>
@@ -154,6 +157,20 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 </ol>
 <p>You can keep the amount the page suggests. If you stop halfway, you’ll pick up where you left off when you come back.</p>
 <p class="clave">Points only start at <b>step 6</b>. If you stop earlier, you have a team but you aren’t playing.</p>
+
+<h2 class="cartel" id="warnings">If your wallet warns you about a risk</h2>
+<p>MetaMask and other wallets check sites and transactions, and warn you when they see a possible risk.</p>
+<p class="clave"><b>Right now, MetaMask flags this site as unsafe</b> (seen on 27 December 2026). We don’t know why, and we’ve asked for a review. MetaMask advises against continuing on sites it flags, so the safest choice is to wait. Rabbit has no external audit: don’t assume the warning is a mistake.</p>
+<p>When you sign, MetaMask may also show a <b>high-risk request</b> alert. MetaMask suggests you reject the request. Right now it may appear because the site is flagged, but there can be other reasons. Open the list of alerts to read the reason and, if in doubt, cancel.</p>
+<p>Whichever wallet you play with, make it a new one with no real money. Before you approve each step, check this:</p>
+<ul>
+<li><b>The page:</b> the address starts with <b>rabbitpool.github.io/rabbit</b>. Wallets usually show only rabbitpool.github.io.</li>
+<li><b>The network:</b> it says Sepolia.</li>
+<li><b>Who with:</b> the contract address is one of those listed under <a href="docs.html#contracts">Contracts</a>.</li>
+<li><b>The amount:</b> it’s the one the page has just explained. Permissions are for a specific amount, never unlimited.</li>
+</ul>
+<div class="clave"><p><b>Reject it and stop</b> if any of that doesn’t match, if you don’t understand what you’re about to approve, if the wallet says the page or the request is malicious, or if anyone asks for your recovery phrase. Rejecting costs nothing.</p>
+<p>If in doubt, take a screenshot of the warning and ask on <a href="https://discord.gg/XKu2xuDTCw" target="_blank" rel="noopener noreferrer">Discord</a> before going on. Your recovery phrase must never appear in the screenshot.</p></div>
 
 <h2 class="cartel" id="claim">4. Claim your prizes</h2>
 <p>When a round ends, come back to the page and connect your wallet. If you’ve won a prize, you’ll see the <b>Claim</b> button. You claim one round at a time, and prizes don’t expire while this game lasts.</p>
@@ -175,6 +192,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 
 <h2 class="cartel" id="problems">If something goes wrong</h2>
 <dl>
+<dt>The page doesn’t open or only partly loads</dt><dd>Reload it. If nothing changes, wait a minute: GitHub, where it’s hosted, sometimes fails. Your deposit doesn’t depend on this page: it’s stored on the network.</dd>
 <dt>“No wallet was found”</dt><dd>Reload the page after installing it. On a phone, open the page from inside the wallet app.</dd>
 <dt>“You don’t have enough Sepolia ETH”</dt><dd>Go back to step 2 or try a smaller amount.</dd>
 <dt>The wallet asks to change network</dt><dd>Accept only if it says Sepolia.</dd>
