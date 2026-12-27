@@ -170,7 +170,7 @@ input{flex:1 1 300px;font:600 16px/1.2 ui-monospace,Consolas,monospace;padding:0
 #conectar{margin:0}#conectar:empty{display:none}
 .zona .atajos{margin:0;width:100%}
 .zona{margin:4px;display:grid;grid-template-columns:1fr auto;gap:12px;justify-items:start;align-content:start}.zona>*{grid-column:1/-1}.zona>:first-child{grid-column:1}
-.faucet{display:grid;gap:10px;justify-items:start;padding-bottom:14px;border-bottom:4px dotted var(--line)}.faucet code{overflow-wrap:anywhere}.faucet .atajos{margin:0}.hola .caja p+p{margin-top:8px}.zona p{max-width:68ch}.zona .ojo{margin:0;padding:10px 14px;background:#a3271b;color:#fff;border:4px solid var(--ink)}
+.faucet{display:grid;gap:10px;justify-items:start;padding-bottom:14px;border-bottom:4px dotted var(--line)}.faucet code{overflow-wrap:anywhere}.faucet .atajos{margin:0}.hola .caja p+p{margin-top:8px}.ayuda{display:grid;gap:8px;justify-items:start;padding:12px 14px;background:var(--papel2);width:100%;box-sizing:border-box}.ayuda h4,.ayuda p{margin:0}.ayuda code{display:block;overflow-wrap:anywhere;font-size:15px}.zona p{max-width:68ch}.zona .ojo{margin:0;padding:10px 14px;background:#a3271b;color:#fff;border:4px solid var(--ink)}
 .zona input{width:100%;max-width:420px;font-size:18px}.zona h3{padding-right:4px}
 #errj{color:#a5190f;font-weight:700;margin-top:8px}#errj:empty{display:none}
 .ficha{display:grid;grid-template-columns:minmax(230px,.8fr) 2fr;margin-top:26px;padding:0}
@@ -1445,6 +1445,26 @@ function campo(id, texto, valor, alCambiar, todo) {
   c.append(i, bot('Todo', () => { alCambiar(aTexto(todo)); pintar(); }, 'sec'));
   return [l, c];
 }
+// Ayuda para quien no ha firmado nunca: que es esta firma y que tiene que salir en la wallet. Sale de la propia transaccion
+function enLaWallet(tx) {
+  if (tx.llamadas) return []; // varias de golpe: la wallet lo ensena de otra manera
+  const quien = x => [[JUEGO, 'el juego'], [POOL, 'la pool'], [RBT, 'la moneda RBT'], [ROUTER, 'Uniswap'], [MEDALLAS, 'las medallas']]
+    .find(([a]) => a && a.toLowerCase() === x.toLowerCase())?.[1];
+  const permiso = tx.data.startsWith('0x095ea7b3'), otro = permiso ? '0x' + tx.data.slice(34, 74) : '';
+  const linea = (texto, direccion) => { const x = el('p', '', texto); if (direccion) x.append(el('code', '', direccion)); return x; };
+  const c = el('div', 'ayuda');
+  c.append(el('h4', '', '¿Qué verás en tu wallet?'),
+    linea(permiso ? 'Es un permiso: dejas que un contrato use como máximo esa cantidad. Con esta firma todavía no se mueve ninguna moneda. La wallet suele llamarlo «Solicitud de límite de gasto».'
+      : 'Es una transacción: hace en la red lo que pone arriba. La wallet suele llamarlo «Solicitud de transacción».'));
+  if (permiso) {
+    const n = [...new Set([JUEGO, POOL, RBT, ROUTER, MEDALLAS])].find(a => a && a.toLowerCase() === otro); // con sus mayusculas
+    c.append(linea('El permiso es para ' + (quien(otro) || 'este contrato') + ': ', n || otro), linea('Y es sobre ' + (quien(tx.a) || 'este contrato') + ': ', tx.a));
+  } else c.append(linea('En «Interactuando con» tiene que estar ' + (quien(tx.a) || 'este contrato') + ': ', tx.a));
+  const guia = el('a', '', 'Si la wallet te avisa de algo, mira qué comprobar.');
+  guia.href = 'guia.html#avisos'; guia.target = '_blank'; guia.rel = 'noopener';
+  c.append(guia, el('p', 'nota', 'Firmar es decir que sí en tu wallet. No le das a nadie tu clave ni tu frase de recuperación.'));
+  return [c];
+}
 // Dibuja una zona solo si algo ha cambiado. La zona que tiene una transaccion en marcha muestra su estado
 function zona(id, datos, contenido) {
   const c = $(id), p = paso.zona === id ? paso : { fase: null };
@@ -1454,7 +1474,7 @@ function zona(id, datos, contenido) {
   if (clave === pintado[id]) return;
   pintado[id] = clave;
   const hijos = [];
-  if (p.fase === 'revisar') hijos.push(el('h3', '', 'Antes de enviar'), ...avisar(p.tx.aviso), el('p', '', p.tx.texto), el('p', '', p.msg),
+  if (p.fase === 'revisar') hijos.push(el('h3', '', 'Antes de enviar'), ...avisar(p.tx.aviso), el('p', '', p.tx.texto), el('p', '', p.msg), ...enLaWallet(p.tx),
     bot('Continuar en la wallet', enviar), bot('Cancelar', () => poner({ fase: null }), 'sec'));
   else if (p.fase === 'mirando') hijos.push(el('p', '', 'Comprobando la transacción sin enviarla…'));
   else if (p.fase === 'wallet') hijos.push(el('p', '', 'Revísala y apruébala en tu wallet. Si no quieres seguir, recházala allí.'));

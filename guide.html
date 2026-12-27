@@ -171,6 +171,15 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 </ul>
 <div class="clave"><p><b>Reject it and stop</b> if any of that doesn’t match, if you don’t understand what you’re about to approve, if the wallet says the page or the request is malicious, or if anyone asks for your recovery phrase. Rejecting costs nothing.</p>
 <p>If in doubt, take a screenshot of the warning and ask on <a href="https://discord.gg/XKu2xuDTCw" target="_blank" rel="noopener noreferrer">Discord</a> before going on. Your recovery phrase must never appear in the screenshot.</p></div>
+<h3 id="address">“Limited address signals”</h3>
+<p>When you join or deposit, MetaMask may say: <b>“Security partners don’t have enough reliable history to verify this address.”</b> It means they don’t know enough about that address yet, and the game contract is very new. The alert doesn’t say they found anything bad, but it doesn’t say it’s safe either.</p>
+<p>Before approving, check the address:</p>
+<ol>
+<li>In your wallet, tap the address shown under “Interacting with” to see all of it. It must be the same one Rabbit shows you under “What will your wallet show?”.</li>
+<li>Check that it is also listed under <a href="docs.html#contracts">Contracts</a>: the game’s is shown as <b>Current game</b>. All of it, not just the start and the end: some scams use look-alike addresses.</li>
+<li>If you like, open “See the code” there: it goes to Sourcify, an independent site. Readable code is not an audit.</li>
+</ol>
+<p>If it doesn’t match, reject it. If it matches and you’re still not sure, cancel and ask on Discord.</p>
 
 <h2 class="cartel" id="claim">4. Claim your prizes</h2>
 <p>When a round ends, come back to the page and connect your wallet. If you’ve won a prize, you’ll see the <b>Claim</b> button. With MetaMask, if you have several rounds pending, you’ll also see <b>Claim all</b>, with a single signature. The first time, the wallet will ask to turn your account into a “smart account”; if you’d rather not, claim round by round. Prizes don’t expire while this game lasts.</p>
