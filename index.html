@@ -471,6 +471,10 @@ function siguiente(m, t) {
 // Pasos para entrar a jugar. Cada uno sale de lo que hay ahora mismo en la red
 let aporte = '0.0002';
 const aWei = x => { x = x.trim(); if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(x)) x = x.replaceAll('.', ''); /* 1.500 = mil quinientos */ const k = /^(\d{1,9})(?:[.,](\d{1,18}))?$/.exec(x); return k ? BigInt(k[1]) * 10n ** 18n + BigInt((k[2] || '').padEnd(18, '0')) : 0n; };
+// Lo que se ve en pantalla esta redondeado. Si se escribe justo lo que se ve como maximo, es que se quiere todo:
+// se usa la cantidad exacta del contrato. d son los decimales con los que se ensena
+const exacta = (txt, max, d) => { const n = aWei(txt); return n && n % 10n ** BigInt(18 - d) === 0n && f(uds(n), d) === f(uds(max), d) ? max : n; };
+const aTexto = x => { const e = x.toString().padStart(19, '0'), d = e.slice(-18).replace(/0+$/, ''); return e.slice(0, -18) + (d ? ',' + d : ''); };
 const eth = x => (Number(x) / 1e18).toLocaleString('es-ES', { maximumSignificantDigits: 4 }) + ' ETH';
 function entrar() {
   if ((J.dep || J.enEspera) && !J.lp) return null;
@@ -508,11 +512,14 @@ const enMarco = window.top !== window.self;
 const mia = () => !enMarco && conectada && J && conectada.cuenta?.toLowerCase() === J.a.toLowerCase();
 const pintado = {};
 const bot = (txt, fn, cls) => { const b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; };
-function campo(id, texto, valor, alCambiar) {
+function campo(id, texto, valor, alCambiar, todo) {
   const l = el('label', '', texto), i = el('input');
   l.htmlFor = i.id = id; i.inputMode = 'decimal'; i.value = valor; i.autocomplete = 'off';
   i.addEventListener('change', () => { alCambiar(i.value); pintar(); });
-  return [l, i];
+  if (!todo) return [l, i];
+  const c = el('div', 'atajos');
+  c.append(i, bot('Todo', () => { alCambiar(aTexto(todo)); pintar(); }, 'sec'));
+  return [l, c];
 }
 // Dibuja una zona solo si algo ha cambiado. La zona que tiene una transaccion en marcha muestra su estado
 function zona(id, datos, contenido) {
@@ -553,23 +560,23 @@ function cobro(m, t) {
   const cb = mia() && J.bando && sig?.tipo !== 'cerrar' ? bandoSiguiente(m) : null;
   zona('bando', cb ? cb.texto + cb.opciones[0].boton : '', () => [el('h3', '', 'Tu bando para la temporada siguiente'), el('p', '', cb.texto), ...cb.opciones.map(o => bot(o.boton, () => revisar(o, 'bando'), 'sec'))]);
   const ret = mia() && J.bando ? retirar(!['cerrar', 'puntos'].includes(sig?.tipo)) : null;
-  zona('retiro', ret ? ret.texto + ret.opciones.map(o => o.boton) + retirada : '', () => [el('h3', '', 'Retirar del juego'), ...(ret.fijo ? [] : campo('retirada', 'LP que quieres retirar', retirada, v => { retirada = v; })),
+  zona('retiro', ret ? ret.texto + ret.opciones.map(o => o.boton) + retirada : '', () => [el('h3', '', 'Retirar del juego'), ...(ret.fijo ? [] : campo('retirada', 'LP que quieres retirar', retirada, v => { retirada = v; }, J.dep)),
     el('p', '', ret.texto), ...ret.opciones.map(o => bot(o.boton, () => revisar(o, 'retiro'), 'sec'))]);
   $('cambioN').hidden = !!mia();
   pon('cambioN', conectada ? 'Estás mirando otra dirección. Pulsa Desconectar y vuelve a conectar para usar la tuya.' : 'Conecta tu wallet para usar la pool de Uniswap.');
   const sal = mia() ? salir() : null;
   zona('salida', sal ? sal.texto + salida + sal.opciones.map(o => o.boton) : '', () => [el('h3', '', 'Sacar tu liquidez de la pool'),
-    ...campo('sacaLp', 'LP que quieres sacar (vacío = todos)', salida, v => { salida = v.trim(); }), el('p', '', sal.texto), ...sal.opciones.map(o => bot(o.boton, () => revisar(o, 'salida'), 'sec'))]);
+    ...campo('sacaLp', 'LP que quieres sacar (vacío = todos)', salida, v => { salida = v.trim(); }, J.lp), el('p', '', sal.texto), ...sal.opciones.map(o => bot(o.boton, () => revisar(o, 'salida'), 'sec'))]);
   const cam = mia() ? cambiar() : null;
   zona('cambio', cam ? compra + cantidad + cam.texto + cam.opciones.map(o => o.boton + o.texto) : '', () => [
-    ...campo('cantidad', compra ? 'ETH que quieres cambiar por RBT' : 'RBT que quieres cambiar por ETH', cantidad, v => { cantidad = v; }), el('p', '', cam.texto),
+    ...campo('cantidad', compra ? 'ETH que quieres cambiar por RBT' : 'RBT que quieres cambiar por ETH', cantidad, v => { cantidad = v; }, compra ? 0n : J.rbt), el('p', '', cam.texto),
     ...cam.opciones.map(o => bot(o.boton, () => revisar(o, 'cambio'))),
     bot(compra ? 'Prefiero cambiar RBT por ETH' : 'Prefiero cambiar ETH por RBT', () => { compra = !compra; cantidad = compra ? '0,0001' : '1000'; if (paso.zona === 'cambio' && ['fin', 'error'].includes(paso.fase)) paso = { fase: null }; pintar(); }, 'sec')]);
 }
 let salida = '';
 function salir() {
   if (!J.lp) return null;
-  const n = salida ? aWei(salida) : J.lp, lp = x => f(uds(x), 4) + ' LP'; // vacio = todos
+  const n = salida ? exacta(salida, J.lp, 4) : J.lp, lp = x => f(uds(x), 4) + ' LP'; // vacio = todos
   if (!n || n > J.lp) return { texto: 'Escribe una cantidad mayor que 0 y de ' + lp(J.lp) + ' como máximo, o deja el campo vacío para sacarlos todos.', opciones: [] };
   const daEth = n * J.poolEth / J.poolLp, daRbt = n * J.poolRbt / J.poolLp;
   const texto = 'Tienes ' + lp(J.lp) + ' en la wallet, fuera del juego. Por ' + lp(n) + ' recuperas unos ' + eth(daEth) + ' y ' + rbtTxt(daRbt) + '.';
@@ -581,7 +588,7 @@ function salir() {
 let compra = true, cantidad = '0,0001', retirada = '0,1';
 const rbtTxt = x => f(uds(x), 2) + ' RBT';
 function cambiar() {
-  const n = aWei(cantidad), [entra, sale] = compra ? [J.poolEth, J.poolRbt] : [J.poolRbt, J.poolEth], ver = compra ? eth : rbtTxt, ver2 = compra ? rbtTxt : eth;
+  const n = compra ? aWei(cantidad) : exacta(cantidad, J.rbt, 2), [entra, sale] = compra ? [J.poolEth, J.poolRbt] : [J.poolRbt, J.poolEth], ver = compra ? eth : rbtTxt, ver2 = compra ? rbtTxt : eth;
   if (!n) return { texto: 'Escribe una cantidad mayor que 0.', opciones: [] };
   if (!compra && n > J.rbt) return { texto: 'Solo tienes ' + rbtTxt(J.rbt) + '.', opciones: [] };
   if (n > entra) return { texto: 'Es demasiado para esta pool. El máximo aquí es ' + ver(entra) + '.', opciones: [] };
@@ -605,7 +612,7 @@ function retirar(puedePedir) {
     opciones.push({ data: '0x3ccfd60b', boton: 'Paso 2 de 2: recoger ' + lp(J.enEspera), hecho: 'Recogido. Los LP están en tu wallet.', texto: 'Mueve ' + lp(J.enEspera) + ' del juego a tu wallet. La espera ya ha terminado.' });
   } else if (hay) partes.push('Has pedido retirar ' + lp(J.enEspera) + '. Podrás recogerlos aquí a partir del ' + fecha(J.desde) + '.');
   if (!J.dep || !puedePedir) return partes.length ? { fijo: true, texto: partes.join(' '), opciones } : null;
-  const n = aWei(retirada);
+  const n = exacta(retirada, J.dep, 4);
   if (!n || n > J.dep) partes.push('Escribe una cantidad mayor que 0 y de ' + lp(J.dep) + ' como máximo.');
   else {
     partes.push('Tienes ' + lp(J.dep) + ' dentro. Lo que retires deja de sumar puntos al pedirlo y se recoge ' + espera() + ' después.');
