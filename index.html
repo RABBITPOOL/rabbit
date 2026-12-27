@@ -67,8 +67,8 @@ button.sec{background:var(--papel2)}button:disabled{opacity:.55;cursor:default}
 /* En el movil, arriba el nombre, la ayuda y el idioma, y abajo las paginas del juego en tres casillas iguales */
 @media(max-width:700px){.caja{padding:20px 18px}
 .cabecera .in{gap:6px;padding-block:6px 8px}.cabecera nav{display:contents}
-.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 30%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
-.cabecera nav a:nth-child(n+4){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
+.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 40%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
+.cabecera nav a:nth-child(n+5){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
 .pie nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:21px}.boton{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Propio del juego */
@@ -197,7 +197,7 @@ ol{list-style:none;margin:0;padding:0}
 .reglas .caja{padding:20px}.reglas h3{margin:10px 0 6px}.reglas p{font-size:16px}.reglas .boton{margin:22px 4px 0}
 .tras{margin-top:4px}
 .medallero{margin-top:18px}.medallero .dosm{display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center}.medallero .falta{filter:grayscale(1);opacity:.45}
-.medalla{width:120px;height:120px;image-rendering:pixelated}.medallero .pasos{margin:10px 0}.medallero ul{margin:18px 0 0;padding:18px 0 0;border-top:4px dotted var(--line);list-style:none;display:flex;flex-wrap:wrap;gap:16px;text-align:center}.medallero ul:empty{display:none}
+.medalla{width:120px;height:120px;image-rendering:pixelated}.medallero .pasos{margin:10px 0}.medallero ul{margin:18px 0 0;padding:18px 0 0;border-top:4px dotted var(--line);list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}.medallero ul:empty{display:none}.medallero li{padding:12px 8px;border:4px solid var(--ink);background:var(--papel)}.medallero li.vacia{border-style:dashed;border-color:var(--line);background:none}.medallero li.vacia canvas{filter:grayscale(1);opacity:.3}.medallero li small{display:block;font-size:15px;color:var(--mut)}#aPerfil{margin-top:18px}#aPerfil .boton{margin-top:12px}
 .medallero li span{display:block;font:400 22px/1.1 Pixel,ui-monospace,monospace}.medallero .zona{margin:18px 0 0}.medallero .zona::before{display:none}
 .expo{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}.expo .par{display:flex;gap:10px}.reglas .expo h3{margin:0 0 6px}
 .meds{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.meds:not(:empty){margin-top:6px}.meds canvas{width:40px;height:40px;image-rendering:auto}.meds span{font-size:15px;color:var(--mut)}
@@ -208,14 +208,14 @@ ol{list-style:none;margin:0;padding:0}
 .reglas .caja{display:grid;grid-template-columns:auto 1fr;gap:0 16px}.reglas .ic{grid-row:1/3}.reglas h3{margin-top:0}
 .suelo .caja{grid-template-columns:auto auto;justify-content:space-between}.suelo .caja>div{grid-column:1/-1;grid-row:2}
 .hud .in{grid-template-columns:1fr 1fr;gap:10px}.hola .caja{grid-template-columns:minmax(0,1fr);padding-block:16px 20px}.hola .atajos{grid-template-columns:1fr 1fr}.hola .boton{font-size:24px;padding-inline:8px}.reloj{grid-column:1/-1;grid-row:2;grid-template-columns:auto auto auto;gap:14px;align-items:center;justify-content:center;padding:8px 10px}.reloj .ic{width:32px;height:32px;margin:0}.eq{padding:10px;gap:0 8px}.eq h2{font-size:28px}.eq p[id^=dep]::after{content:none!important}.eq .cara{width:48px;height:42px}.eq p,.reloj b{font-size:14px}.reloj b{text-align:left}.campo{height:320px}
-.medallero .dosm{grid-template-columns:84px 1fr;gap:14px}.medallero .dosm .medalla{width:84px;height:84px}.reglas .expo{grid-template-columns:minmax(0,1fr);gap:12px}.reglas .expo .par{justify-content:center}
+.medallero .dosm{grid-template-columns:84px 1fr;gap:14px}.medallero ul{grid-template-columns:1fr 1fr;gap:12px}.medallero li .medalla{width:96px;height:96px}.medallero .dosm .medalla{width:84px;height:84px}.reglas .expo{grid-template-columns:minmax(0,1fr);gap:12px}.reglas .expo .par{justify-content:center}
 .apila{display:contents}[data-vista=intercambio] .hueco{order:-1}.filtros{gap:10px}.filtros .atajos{width:100%;gap:6px;flex-wrap:nowrap}.filtros button{flex:1 1 auto;text-align:center;font-size:21px;padding-inline:6px}.tabla .d{display:none}.tabla td{padding:10px 4px}.tabla th{padding-inline:4px}.quien{gap:8px}.quien canvas{width:40px;height:44px}.tabla td.p{font-size:25px}.quien code{font-size:13px}.tabla th:first-child,.tabla td:first-child{width:56px}.tabla .pu{min-width:44px;font-size:24px;padding-inline:4px}
 #hist li{grid-template-columns:auto auto}#hist li>div:last-child{grid-column:1/-1}#hist .q{justify-self:end}
 }
 </style>
 </head>
 <body>
-<header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Pages"><a href="#jugar">Play</a><a href="#intercambio">Swap</a><a href="#clasificacion">Ranking</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a id="idioma" class="idioma" href="es/index.html" lang="es" hreflang="es" aria-label="Versión en español">ES</a></nav></div></header>
+<header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Pages"><a href="#jugar">Play</a><a href="#intercambio">Swap</a><a href="#clasificacion">Ranking</a><a href="#perfil">My profile</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a id="idioma" class="idioma" href="es/index.html" lang="es" hreflang="es" aria-label="Versión en español">ES</a></nav></div></header>
 <div class="prueba"><p class="in"><b>This is a test on the Sepolia network, with no real money.</b> Neither its ETH nor RBT have any value, and playing gives you no rights to anything. Never send real money. The code is not audited.</p></div>
 <div id="aviso" role="alert" hidden><div class="in"><span id="avisoT"></span><button id="reintentar" type="button">Try again</button></div></div>
 <script>
@@ -261,16 +261,11 @@ setTimeout(() => {
       <form id="buscar"><input id="direccion" aria-label="Player address" placeholder="0x… public address" autocomplete="off" spellcheck="false"><button class="sec">See player</button></form>
       <p id="errj" role="alert"></p></div></div>
   </div>
-  <div class="ficha caja" id="ficha" hidden>
+  <div data-ficha="juego"><div class="ficha caja" id="ficha" hidden>
     <div class="bando"><canvas id="jCara" aria-hidden="true"></canvas><div><div class="num" id="jBando"></div><p id="jParte"></p></div><code id="jDir"></code></div>
     <dl class="datos" id="jDatos"></dl>
-  </div>
-  <div class="caja medallero" id="medallero" hidden>
-    <h3>Season medal</h3>
-    <div class="dosm"><canvas class="medalla" id="mDibujo" aria-hidden="true"></canvas><div><b id="mCuenta"></b><div class="pasos" id="mBarra" aria-hidden="true"></div><p id="mTexto"></p><p class="nota" id="mNota"></p></div></div>
-    <ul id="mTengo"></ul>
-    <div class="zona" id="medalla" aria-live="polite" hidden></div>
-  </div>
+  </div></div>
+  <div class="caja con" id="aPerfil" hidden><i class="ic i-copa"></i><div><h3 id="aPerfilT"></h3><p class="nota">The profile shows the medals, the position in the ranking and everything held in the game.</p><a class="boton sec" id="aPerfilB" href="#perfil">See my profile</a></div></div>
   <div class="zonas">
   <div class="zona caja" id="cobro" aria-live="polite" hidden></div>
   <div class="zona caja" id="entrada" aria-live="polite" hidden></div>
@@ -347,6 +342,22 @@ setTimeout(() => {
   </div>
 </div></section>
 </div>
+<div data-vista="perfil" hidden>
+<section class="band"><div class="in">
+  <h2 class="cartel" id="pTitulo">My profile</h2>
+  <div class="dos">
+    <div class="caja puesto"><div class="num" id="pPuesto"></div><div><h3>Position this round</h3><p class="nota" id="pTexto"></p><p class="nota" id="pTotal"></p></div></div>
+    <div class="hueco" data-hueco="perfil"></div>
+  </div>
+  <div data-ficha="perfil"></div>
+  <div class="caja medallero" id="medallero" hidden>
+    <h3>Medals</h3>
+    <div class="dosm"><canvas class="medalla" id="mDibujo" aria-hidden="true"></canvas><div><b id="mCuenta"></b><div class="pasos" id="mBarra" aria-hidden="true"></div><p id="mTexto"></p><p class="nota" id="mNota"></p></div></div>
+    <div class="zona" id="medalla" aria-live="polite" hidden></div>
+    <ul id="mTengo"></ul>
+  </div>
+</div></section>
+</div>
 </main>
 <dialog class="escena" id="escena" aria-labelledby="eTitulo">
   <canvas id="eCampo" role="img" aria-label="Meadow at the end of the round"></canvas>
@@ -355,7 +366,7 @@ setTimeout(() => {
     <p class="nota" id="eAviso" role="status"></p></div>
 </dialog>
 <footer class="pie"><div class="in">
-<nav aria-label="Footer"><a href="#jugar">Play</a><a href="#intercambio">Swap</a><a href="#clasificacion">Ranking</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a href="docs.html#tokenomics">Tokenomics</a><a href="docs.html#roadmap">Roadmap</a><a href="docs.html#contracts">Contracts</a><a href="docs.html#security">Security</a></nav>
+<nav aria-label="Footer"><a href="#jugar">Play</a><a href="#intercambio">Swap</a><a href="#clasificacion">Ranking</a><a href="#perfil">My profile</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a href="docs.html#tokenomics">Tokenomics</a><a href="docs.html#roadmap">Roadmap</a><a href="docs.html#contracts">Contracts</a><a href="docs.html#security">Security</a></nav>
 <p>Contact: <a href="mailto:rabbitpool@proton.me">rabbitpool@proton.me</a>. On X: <a href="https://x.com/RabbitpoolPlay" target="_blank" rel="noopener noreferrer">@RabbitpoolPlay</a>. Questions? <a href="https://discord.gg/XKu2xuDTCw" target="_blank" rel="noopener noreferrer">Rabbit Discord</a></p>
 <p>Sepolia test network, no real money. In this test each round lasts <span id="rD">1 day</span>.</p><p id="contratos"></p>
 </div></footer>
@@ -914,16 +925,24 @@ const nombreMedalla = x => 'Medal for season ' + (x.temporada + 1n) + ', ' + NOM
 const retratoMedalla = x => { const c = el('canvas', 'medalla'); Medallas.dibujar(c, x.b, x.oro, x.temporada + 1n); c.setAttribute('role', 'img'); c.setAttribute('aria-label', nombreMedalla(x)); c.title = nombreMedalla(x); return c; };
 let medallasPintadas = '';
 function medallero(m, t) {
-  $('medallero').hidden = !J?.bando;
+  $('medallero').hidden = $('aPerfil').hidden = !J?.bando;
   if (!J?.bando) return zona('medalla', '');
   const S = E.semanasTemporada, k = m.temporada, min = Medallas.MIN_SEMANAS, n = Medallas.jugadas(E, J, k, t), hoy = Medallas.cuenta(E, J, m.actual, t), luego = Medallas.cuenta(E, J, m.actual, m.fin);
   const quedan = Number((k + 1n) * S - 1n - m.actual), lista = med.mias?.a === J.a ? med.mias.lista : [], tiene = n >= min, llega = n + quedan + (hoy ? 0 : 1) >= min;
-  const clave = [J.a, J.bando, k, n, tiene, luego, lista.map(nombreMedalla)].join('|');
+  // Un hueco por temporada, de 4 en 4 (un año), con las 12 ultimas y las que ya tenga
+  const leidas = med.vale && med.mias?.a === J.a, tope = Math.ceil((Number(k) + 1) / 4) * 4;
+  const huecos = Array.from({ length: tope }, (_, i) => BigInt(i)).map(x => ({ x, tengo: lista.find(y => y.temporada === x) })).filter(h => h.tengo || Number(h.x) >= tope - 12)
+    .map(h => ({ ...h, pie: h.tengo ? (h.tengo.oro ? 'Champions' : NOMBRE[h.tengo.b]) : h.x > k ? 'Not started yet' : h.x === k ? (tiene ? 'Earned' : n + ' of ' + min + ' rounds') : !leidas ? 'No data' : Medallas.jugadas(E, J, h.x, t) >= min ? 'Ready to collect' : 'Not earned' }));
+  const clave = [J.a, J.bando, k, n, tiene, luego, ...huecos.map(h => h.pie + !!h.tengo)].join('|');
   if (clave !== medallasPintadas) {
     medallasPintadas = clave;
     Medallas.dibujar($('mDibujo'), J.bando, false, k + 1n); $('mDibujo').classList.toggle('falta', !tiene);
     $('mBarra').replaceChildren(...Array.from({ length: min }, (_, i) => el('i', i < n ? 'ya' : i === n && luego && !hoy ? 'hoy' : '')));
-    $('mTengo').replaceChildren(...lista.map(x => { const li = el('li'); li.append(retratoMedalla(x), el('span', '', x.oro ? 'Champions' : NOMBRE[x.b])); return li; }));
+    $('mTengo').replaceChildren(...huecos.map(h => {
+      const li = el('li', h.tengo ? '' : 'vacia'), c = h.tengo ? retratoMedalla(h.tengo) : el('canvas', 'medalla');
+      if (!h.tengo) { Medallas.dibujar(c, J.bandos.get(h.x) || J.bando, false, h.x + 1n); c.setAttribute('aria-hidden', 'true'); }
+      li.append(c, el('span', '', 'Season ' + (h.x + 1n)), el('small', '', h.pie)); return li;
+    }));
   }
   pon('mCuenta', 'Season ' + (k + 1n) + ': ' + Math.min(n, min) + ' of ' + min + ' rounds played');
   pon('mTexto', tiene ? 'You’ve earned it! You can collect it when the season ends, on ' + fecha(m.finTemporada) + '.'
@@ -939,9 +958,11 @@ function medallero(m, t) {
       // El contrato cierra 20 semanas como mucho en cada llamada. Si hay mas, el boton para cerrarlas sale en la zona de cobrar
       if (b && E.cerradas + TOPE >= (x + 1n) * S) op = { a: MEDALLAS, data: '0x379607f5' + num(x), boton: 'Collect the medal for season ' + (x + 1n), hecho: 'Medal collected. It’s in your wallet now.', b, oro, x,
         texto: 'Creates in your wallet the medal for season ' + (x + 1n) + ', for ' + (b === 1 ? 'the Rabbits' : 'the Hares') + (oro ? ', gold for being champions' : '') + '. It can’t be sold or moved to another wallet, and it gives no RBT. It doesn’t move your deposit or your tokens: you only pay the network fee.' };
-      else op = { texto: 'You have a medal to collect. First, some past rounds need closing, with the button further down.' };
+      else op = { texto: 'You have a medal to collect. First, some past rounds need closing, with the button on the Play page.' };
     }
   }
+  pon('aPerfilT', op ? 'You have a medal to collect' : $('mCuenta').textContent);
+  pon('aPerfilB', mia() ? 'See my profile' : 'See their profile');
   zona('medalla', op ? op.texto + (op.boton || '') : '', () => op.boton ? [retratoMedalla({ temporada: op.x, b: op.b, oro: op.oro }), bot(op.boton, () => revisar(op, 'medalla'))] : [el('p', '', op.texto)]);
 }
 // Las de cada jugador en la clasificacion: las 3 ultimas y cuantas mas tiene
@@ -997,7 +1018,7 @@ async function contar(e) {
     if (suma[0] || suma[1] !== m.depC || suma[2] !== m.depL) { eventos = []; hasta = BLOQUE_JUEGO - 1; throw new Error('the count does not add up'); }
     gente = [...g].filter(([, j]) => j.dep > 0n); falloGente = false;
     try { contarNovedades(e, m, vistos); } catch {}
-    if (vista === 'clasificacion') await leerClasificacion(e, g, m);
+    if (vista === 'clasificacion' || vista === 'perfil') await leerClasificacion(e, g, m);
   } catch { falloGente = true; }
   contando = false;
   if (E) { pintar(); try { cierreSolo(); } catch {} }
@@ -1024,6 +1045,30 @@ async function leerClasificacion(e, g, m) {
   } catch { falloClas = true; }
 }
 const orden = (a, b) => a.p < b.p ? 1 : a.p > b.p ? -1 : a.a < b.a ? -1 : 1;
+// Con los mismos puntos, el mismo puesto
+const numerar = l => { let n = 0; return l.map((j, i) => ({ ...j, n: i && l[i - 1].p === j.p ? n : n = i + 1 })); };
+const conPuntos = (m, t, semana) => clas.filas.map(j => ({ ...j, b: bandoDe(j.bandos, m.temporada), p: semana ? Juego.puntosJugador(E, j, m.actual, t) : j.puntos + (t > j.ult ? j.dep * (t - j.ult) : 0n) })).filter(j => j.b && j.p > 0n).sort(orden);
+const sitio = n => '#' + n;
+function puestoDe(todas, general, a) {
+  const yo = general.find(j => j.a === a);
+  if (!yo) return null;
+  const suyos = todas.filter(j => j.b === yo.b), enBando = numerar(suyos).find(j => j.a === a).n, delante = general.filter(j => j.p > yo.p).pop(), detras = general.find(j => j.p < yo.p);
+  return { sitio: sitio(yo.n), texto: 'Out of ' + f(general.length, 0) + (general.length === 1 ? ' wallet' : ' wallets') + ' with points. Among ' + (yo.b === 1 ? 'the Rabbits' : 'the Hares') + ', #' + enBando + ' of ' + f(suyos.length, 0) + '. '
+    + (delante ? 'Needs ' + f(pts(delante.p - yo.p)) + ' more points to reach position ' + delante.n + '.' : detras ? 'In the lead, ' + f(pts(yo.p - detras.p)) + ' points ahead.' : 'In the lead.') };
+}
+function perfil(m, t) {
+  if (vista !== 'perfil') return;
+  const mi = jugador.toLowerCase();
+  pon('pTitulo', mi && !mia() ? 'Player profile' : 'My profile');
+  if (!mi || !clas) {
+    pon('pPuesto', ''); pon('pTotal', '');
+    return pon('pTexto', !mi ? 'Connect your wallet to see your team, position, points and medals here.' : falloClas || falloGente ? 'The ranking can’t be read right now. The page tries again every few seconds.' : 'Finding the position…');
+  }
+  const [ya, todo] = [true, false].map(semana => { const l = conPuntos(m, t, semana); return puestoDe(l, numerar(l), mi); });
+  pon('pPuesto', ya ? ya.sitio : '');
+  pon('pTexto', ya ? ya.texto : 'No points this round yet. You earn them by depositing on the Play page.');
+  pon('pTotal', todo ? 'Counting from the start of the game: ' + todo.sitio : '');
+}
 function clasificacion(m, t) {
   if (vista !== 'clasificacion') return;
   const mi = jugador.toLowerCase(), semana = modo === 'semana', soy = mia() ? 'Your wallet' : 'The address you’re viewing';
@@ -1032,9 +1077,7 @@ function clasificacion(m, t) {
     pon('miPuesto', ''); pon('miTexto', mi ? 'Finding the position…' : 'Connect your wallet to see your position here.');
     return;
   }
-  const todas = clas.filas.map(j => ({ ...j, b: bandoDe(j.bandos, m.temporada), p: semana ? Juego.puntosJugador(E, j, m.actual, t) : j.puntos + (t > j.ult ? j.dep * (t - j.ult) : 0n) })).filter(j => j.b && j.p > 0n).sort(orden);
-  // Con los mismos puntos, el mismo puesto
-  const numerar = l => { let n = 0; return l.map((j, i) => ({ ...j, n: i && l[i - 1].p === j.p ? n : n = i + 1 })); };
+  const todas = conPuntos(m, t, semana);
   const general = numerar(todas), lista = verBando ? numerar(todas.filter(j => j.b === verBando)) : general;
   let ver = lista.slice(0, MAX_FILAS); const mio = lista.find(j => j.a === mi);
   if (mio && !ver.includes(mio)) ver = [...ver, mio];
@@ -1059,14 +1102,10 @@ function clasificacion(m, t) {
   pon('clasN', (!lista.length ? (semana ? 'Nobody has points this round yet.' : 'Nobody has points yet.') : (semana ? 'Round points go back to zero when the next round starts.' + ($('tabla').querySelector('th:last-child').offsetWidth ? ' The expected prize assumes nobody moves their deposit.' : '') : 'Adds up the points from every round of this game, even if the prizes have been claimed. The team shown is the current one.'))
     + (lista.length > MAX_FILAS ? ' Showing the first ' + MAX_FILAS + ' out of ' + f(lista.length, 0) + '.' : '') + (clas.todos > MAX_LEIDOS ? ' There are ' + f(clas.todos, 0) + ' wallets and only these are counted: the ' + MAX_LEIDOS + ' with the largest deposits.' : '')
     + ' Each row is a wallet, and one person can have several.' + (falloClas || falloGente ? ' It can’t be updated right now, so a recent change may be missing.' : ''));
-  const yo = general.find(j => j.a === mi);
+  const yo = puestoDe(todas, general, mi);
   pon('miTitulo', mi && !mia() ? 'The position you’re viewing' : 'Your position');
-  pon('miPuesto', yo ? '#' + yo.n : '');
-  if (!mi) return pon('miTexto', 'Connect your wallet to see your position here.');
-  if (!yo) return pon('miTexto', soy + (semana ? ' has no points this round.' : ' has no points in this game.') + ' You earn them by depositing on the Play page.');
-  const suyos = todas.filter(j => j.b === yo.b), enBando = numerar(suyos).find(j => j.a === mi).n, delante = general.filter(j => j.p > yo.p).pop(), detras = general.find(j => j.p < yo.p);
-  pon('miTexto', 'Out of ' + f(general.length, 0) + (general.length === 1 ? ' wallet' : ' wallets') + ' with points. Among ' + (yo.b === 1 ? 'the Rabbits' : 'the Hares') + ', #' + enBando + ' of ' + f(suyos.length, 0) + '. '
-    + (delante ? 'Needs ' + f(pts(delante.p - yo.p)) + ' more points to reach position ' + delante.n + '.' : detras ? 'In the lead, ' + f(pts(yo.p - detras.p)) + ' points ahead.' : 'In the lead.'));
+  pon('miPuesto', yo ? yo.sitio : '');
+  pon('miTexto', !mi ? 'Connect your wallet to see your position here.' : yo ? yo.texto : soy + (semana ? ' has no points this round.' : ' has no points in this game.') + ' You earn them by depositing on the Play page.');
 }
 const prado = Pradera.crear($('campo'));
 let pradoPintado = '';
@@ -1254,6 +1293,7 @@ function pintar() {
   try { animales(m); } catch {}
   try { medallero(m, t); } catch {}
   try { clasificacion(m, t); } catch {}
+  try { perfil(m, t); } catch {}
   try { tablon(t); } catch {}
 }
 function ficha(m, t) {
@@ -1643,18 +1683,19 @@ $('olvidar').addEventListener('click', () => {
 });
 
 // ---- Paginas: juego, intercambio y clasificacion. Es un solo archivo para no perder la wallet al pasar de una a otra ----
-const PAGINAS = new Map([['juego', 'Rabbit: Rabbits vs Hares'], ['intercambio', 'Swap ETH and RBT: Rabbit'], ['clasificacion', 'Ranking: Rabbit']]);
+const PAGINAS = new Map([['juego', 'Rabbit: Rabbits vs Hares'], ['intercambio', 'Swap ETH and RBT: Rabbit'], ['clasificacion', 'Ranking: Rabbit'], ['perfil', 'My profile: Rabbit']]);
 function irA() {
   const h = location.hash.slice(1), v = h !== 'juego' && PAGINAS.has(h) ? h : 'juego', cambia = v !== vista;
   vista = v; document.title = PAGINAS.get(v);
   document.querySelectorAll('[data-vista]').forEach(x => { x.hidden = !x.dataset.vista.split(' ').includes(v); });
   document.querySelector('[data-hueco=' + v + ']').append($('cajaWallet'));
+  document.querySelector('[data-ficha=' + v + ']')?.append($('ficha')); // la misma ficha sale en Jugar y en el perfil
   document.querySelectorAll('.cabecera nav a[href^="#"]').forEach(a => { if (a.hash === '#' + (v === 'juego' ? 'jugar' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('idioma').hash = location.hash; // al cambiar de idioma se sigue en la misma pagina
   if (v !== 'juego' || h === 'inicio') scrollTo(0, 0); else if (h === 'jugar') $('jugar').scrollIntoView(); else if (cambia) scrollTo(0, 0);
   if (!E) return;
   pintar();
-  if (cambia && v === 'clasificacion') cargar();
+  if (cambia && (v === 'clasificacion' || v === 'perfil')) cargar();
 }
 window.addEventListener('hashchange', irA);
 document.querySelectorAll('[data-modo],[data-bando]').forEach(b => b.addEventListener('click', () => {

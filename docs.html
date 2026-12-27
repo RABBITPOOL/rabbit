@@ -67,8 +67,8 @@ button.sec{background:var(--papel2)}
 /* En el movil, arriba el nombre, la ayuda y el idioma, y abajo las paginas del juego en tres casillas iguales */
 @media(max-width:700px){.caja{padding:20px 18px}
 .cabecera .in{gap:6px;padding-block:6px 8px}.cabecera nav{display:contents}
-.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 30%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
-.cabecera nav a:nth-child(n+4){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
+.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 40%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
+.cabecera nav a:nth-child(n+5){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
 .pie nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:21px}.boton{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Propio de la guia y los documentos */
@@ -97,7 +97,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 </style>
 </head>
 <body>
-<header class="cabecera"><div class="in"><a class="marca" href="index.html">Rabbit</a><nav aria-label="Pages"><a href="index.html">Play</a><a href="index.html#intercambio">Swap</a><a href="index.html#clasificacion">Ranking</a><a href="guide.html">Guide</a><a href="docs.html" aria-current="page">Documents</a><a id="idioma" class="idioma" href="es/documentos.html" lang="es" hreflang="es" aria-label="Versión en español">ES</a></nav></div></header>
+<header class="cabecera"><div class="in"><a class="marca" href="index.html">Rabbit</a><nav aria-label="Pages"><a href="index.html">Play</a><a href="index.html#intercambio">Swap</a><a href="index.html#clasificacion">Ranking</a><a href="index.html#perfil">My profile</a><a href="guide.html">Guide</a><a href="docs.html" aria-current="page">Documents</a><a id="idioma" class="idioma" href="es/documentos.html" lang="es" hreflang="es" aria-label="Versión en español">ES</a></nav></div></header>
 <div class="tira" aria-hidden="true"></div><div class="hierba" aria-hidden="true"></div>
 <main><h1 class="cartel">Rabbit documents</h1><div class="caja">
 <p style="margin-top:12px">This is how Rabbit works on the inside: the rules, the token, the plans, the contracts and who controls what. If you just want to play, start with the <a href="guide.html">guide</a>.</p>
@@ -226,7 +226,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <p class="clave">Rabbit will never ask for your recovery phrase, your password or real money. If someone does so in its name, it’s a scam.</p>
 </div></main>
 <footer class="pie"><div class="in">
-<nav aria-label="Footer"><a href="index.html">Play</a><a href="index.html#intercambio">Swap</a><a href="index.html#clasificacion">Ranking</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a href="docs.html#tokenomics">Tokenomics</a><a href="docs.html#roadmap">Roadmap</a><a href="docs.html#contracts">Contracts</a><a href="docs.html#security">Security</a></nav>
+<nav aria-label="Footer"><a href="index.html">Play</a><a href="index.html#intercambio">Swap</a><a href="index.html#clasificacion">Ranking</a><a href="index.html#perfil">My profile</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a href="docs.html#tokenomics">Tokenomics</a><a href="docs.html#roadmap">Roadmap</a><a href="docs.html#contracts">Contracts</a><a href="docs.html#security">Security</a></nav>
 <p>Contact: <a href="mailto:rabbitpool@proton.me">rabbitpool@proton.me</a>. On X: <a href="https://x.com/RabbitpoolPlay" target="_blank" rel="noopener noreferrer">@RabbitpoolPlay</a>. Questions? <a href="https://discord.gg/XKu2xuDTCw" target="_blank" rel="noopener noreferrer">Rabbit Discord</a></p>
 <p>Rabbit, a test on the Sepolia network. No real money. Data checked on 27 December 2026.</p>
 </div></footer>
