@@ -170,7 +170,7 @@ input{flex:1 1 300px;font:600 16px/1.2 ui-monospace,Consolas,monospace;padding:0
 #conectar{margin:0}#conectar:empty{display:none}
 .zona .atajos{margin:0;width:100%}
 .zona{margin:4px;display:grid;grid-template-columns:1fr auto;gap:12px;justify-items:start;align-content:start}.zona>*{grid-column:1/-1}.zona>:first-child{grid-column:1}
-.zona p{max-width:68ch}
+.zona p{max-width:68ch}.zona .ojo{margin:0;padding:10px 14px;background:#a3271b;color:#fff;border:4px solid var(--ink)}
 .zona input{width:100%;max-width:420px;font-size:18px}.zona h3{padding-right:4px}
 #errj{color:#a5190f;font-weight:700;margin-top:8px}#errj:empty{display:none}
 .ficha{display:grid;grid-template-columns:minmax(230px,.8fr) 2fr;margin-top:26px;padding:0}
@@ -687,6 +687,35 @@ const Juego = {
   }
 };
 </script>
+<script id="precio">
+// Avisa si el precio de la pool esta muy lejos de lo normal: quien entra justo entonces pierde cuando vuelve a su sitio
+const Precio = {
+  SYNC: '0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1', SWAP: '0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822',
+  FACTOR: 1.2, // desde un 20 % por encima o por debajo
+  // Mediana de los RBT por ETH de un tramo de bloques, segun cuanto ha durado cada precio: un cambio corto no la mueve.
+  // Sin movimientos en ese tramo no hay nada que comparar y devuelve null
+  normal(logs, rbtPrimero, desde, hasta) {
+    const l = logs.map(x => ({ t: x.topics[0], b: Number(x.blockNumber), i: Number(x.logIndex), v: x.data.slice(2).match(/.{64}/g).map(y => Number(BigInt('0x' + y))) })).sort((x, y) => x.b - y.b || x.i - y.i);
+    const rbt = v => rbtPrimero ? v[0] / v[1] : v[1] / v[0], k = l.findIndex(x => x.t === Precio.SYNC), tramos = [];
+    if (k < 0) return null;
+    // Antes del primer cambio, el precio era el de sus reservas menos lo que entro y mas lo que salio
+    const z = l[k + 1]?.t === Precio.SWAP && l[k + 1].b === l[k].b ? l[k + 1].v : [0, 0, 0, 0];
+    let p = rbt([l[k].v[0] - z[0] + z[2], l[k].v[1] - z[1] + z[3]]), b = desde;
+    for (const x of l) if (x.t === Precio.SYNC) { tramos.push([p, x.b - b]); p = rbt(x.v); b = x.b; }
+    tramos.push([p, hasta - b]);
+    const buenos = tramos.filter(x => x[1] > 0 && x[0] > 0 && x[0] < Infinity).sort((x, y) => x[0] - y[0]), total = buenos.reduce((n, x) => n + x[1], 0);
+    let n = 0;
+    for (const x of buenos) { n += x[1]; if (2 * n >= total) return x[0]; }
+    return null;
+  },
+  // Parte que se pierde si el precio vuelve a lo normal. k: cuantas veces lo normal cuesta ahora un RBT
+  perdida(que, k) {
+    if (k < Precio.FACTOR && k > 1 / Precio.FACTOR) return 0;
+    const x = que === 'compra' ? 1 - 1 / k : que === 'venta' ? 1 - k : que === 'entrar' ? 1 - 1 / Math.sqrt(k) : 1 - 2 * Math.sqrt(k) / (1 + k);
+    return x < .01 ? 0 : x; // por menos de un 1 % no se avisa
+  }
+};
+</script>
 <script id="medallas-dibujo">
 // Los mismos datos que guarda RabbitMedalArt.sol. Cada 4 letras son un tramo: 6 bits de fila, 6 de columna y 4 de largo menos uno.
 // Con la fila 63 no hay tramo: es el color de los siguientes. La de los campeones se dibuja encima de la normal
@@ -825,6 +854,27 @@ async function leerJugador(a, e) {
   }
   return j;
 }
+// ---- Precio normal de las ultimas 24 horas. El resto de la pagina no depende de esta lectura ----
+const DIA = 7200; // bloques, a uno cada 12 segundos
+let normal = null; // { v: RBT por ETH, bloque }
+async function leerPrecio(e) {
+  const hasta = Number(e.bloque), desde = hasta - DIA;
+  if (normal && hasta - normal.bloque < 50) return; // cada 10 minutos
+  const [logs] = await rpc([['eth_getLogs', [{ address: POOL, topics: [[Precio.SYNC, Precio.SWAP]], fromBlock: '0x' + desde.toString(16), toBlock: e.bloque }]]]);
+  // Sin movimientos en 24 horas, lo normal es el precio de esta misma lectura
+  normal = { v: Precio.normal(logs, e.rbtPrimero, desde, hasta) ?? Number(e.poolRbt) / Number(e.poolEth), bloque: hasta };
+}
+const sinPrecio = () => !normal || Number(E.bloque) - normal.bloque > 300;
+// que: compra, venta, entrar o aportar. Devuelve '' si no hay nada que avisar
+function precioRaro(que) {
+  if (sinPrecio() || !normal.v) return '';
+  const k = normal.v / (Number(E.poolRbt) / Number(E.poolEth)), x = Precio.perdida(que, k);
+  if (!(x > 0)) return '';
+  return (k > 1 ? 'Careful: RBT now costs ' + f((k - 1) * 100, 0) + '% more than its normal price over the last 24 hours. ' : 'Careful: RBT now costs ' + f((1 - k) * 100, 0) + '% less than its normal price over the last 24 hours. ')
+    + 'Someone may have moved the price on purpose. If it goes back, you’ll lose about ' + f(x * 100, 0) + '% of what you put in now. The safest choice is to wait.';
+}
+// Antes de enviar se dice tambien si no se ha podido comprobar
+const avisoPrecio = que => sinPrecio() ? 'We couldn’t check whether the current price is normal.' : precioRaro(que);
 // ---- Medallas: el resto de la pagina no depende de esta lectura ----
 const MAX_MEDALLAS = 1000n; // las ultimas que se leen para la clasificacion
 const med = { vale: false, mias: null, de: new Map(), leidas: 0n };
@@ -1152,6 +1202,7 @@ async function cargar() {
     desfase = Math.abs(d) < 90 ? 0 : d; // reloj del PC mal puesto: manda la red
     E = e; leido = Date.now();
     if (a === jugador) J = j;
+    leerPrecio(e).then(pintar, () => {});
     // Tras una transaccion se espera a las medallas, para no volver a ofrecer la que se acaba de recoger. Si falla, se deja de ofrecer
     const pm = leerMedallas(e, a).catch(() => { med.mias = null; });
     pm.then(() => leerMedallasDeTodos(e)).then(pintar, () => {});
@@ -1306,7 +1357,7 @@ function entrar() {
   if (!total || total > J.poolEth) return { ...base, texto: 'Enter an amount greater than 0 and up to ' + eth(J.poolEth) + ', which is what the pool holds.', opciones: [] };
   if (J.rbt < mitad * J.poolRbt / J.poolEth * 95n / 100n) {
     const conComision = mitad * 997n, sale = conComision * J.poolRbt / (J.poolEth * 1000n + conComision), min = sale * 99n / 100n, peor = 100 - pc(sale * J.poolEth, mitad * J.poolRbt);
-    return { ...base, titulo: 'Step 2 of 6: get RBT', texto: 'Half is swapped for RBT and the other half goes into the pool with that RBT. Between the fee and the effect on the price, the swap costs you ' + f(peor, 1) + '%' + (peor > 5 ? ': that’s a lot for this pool, try less.' : '.'), opciones: [{ a: ROUTER, valor: mitad,
+    return { ...base, titulo: 'Step 2 of 6: get RBT', texto: 'Half is swapped for RBT and the other half goes into the pool with that RBT. Between the fee and the effect on the price, the swap costs you ' + f(peor, 1) + '%' + (peor > 5 ? ': that’s a lot for this pool, try less.' : '.'), aviso: precioRaro('entrar'), opciones: [{ a: ROUTER, valor: mitad, aviso: avisoPrecio('entrar'),
       data: () => comprarRbt(min), boton: 'Swap ' + eth(mitad) + ' for RBT', hecho: 'You have RBT now. Go on to step 3.',
       texto: 'Sends ' + eth(mitad) + ' to the Uniswap pool and you get about ' + f(uds(sale), 0) + ' RBT, at least ' + f(uds(min), 0) + '. If that isn’t met, or 20 minutes go by, it cancels itself.' }] };
   }
@@ -1318,7 +1369,7 @@ function entrar() {
     boton: 'Give Uniswap permission', hecho: 'Permission given.', texto: 'Lets Uniswap collect at most ' + f(uds(tope), 0) + ' RBT from your wallet. It doesn’t move anything yet.' }] };
   if (tope > J.permisoPool) tope = J.permisoPool;
   const lpEsperado = pone * J.poolLp / J.poolEth;
-  return { ...base, titulo: 'Step 4 of 6: add to the pool', texto: 'In return you get LP, which is what you deposit in the game.', opciones: [{ a: ROUTER, valor: pone, data: () => aportar(tope, necesita * 99n / 100n, pone * 99n / 100n),
+  return { ...base, titulo: 'Step 4 of 6: add to the pool', texto: 'In return you get LP, which is what you deposit in the game.', aviso: precioRaro('aportar'), opciones: [{ a: ROUTER, valor: pone, aviso: avisoPrecio('aportar'), data: () => aportar(tope, necesita * 99n / 100n, pone * 99n / 100n),
     boton: 'Add ' + eth(pone) + ' and RBT', hecho: 'You have your LP now. Go on to step 5.',
     texto: 'Sends ' + eth(pone) + ' and about ' + f(uds(necesita), 0) + ' RBT (at most ' + f(uds(tope), 0) + ') to the pool, and you get about ' + f(uds(lpEsperado), 4) + ' LP. If the price moves more than 1% or 20 minutes go by, it cancels itself. You can get them back by withdrawing, although the ratio of ETH to RBT changes with the price.' }] };
 }
@@ -1327,6 +1378,7 @@ const enMarco = window.top !== window.self;
 const mia = () => !enMarco && conectada && J && conectada.cuenta?.toLowerCase() === J.a.toLowerCase();
 const pintado = {};
 const bot = (txt, fn, cls) => { const b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; };
+const avisar = x => x ? [el('p', 'ojo', x)] : [];
 function campo(id, texto, valor, alCambiar, todo) {
   const l = el('label', '', texto), i = el('input');
   l.htmlFor = i.id = id; i.inputMode = 'decimal'; i.value = valor; i.autocomplete = 'off';
@@ -1345,7 +1397,7 @@ function zona(id, datos, contenido) {
   if (clave === pintado[id]) return;
   pintado[id] = clave;
   const hijos = [];
-  if (p.fase === 'revisar') hijos.push(el('h3', '', 'Before you send'), el('p', '', p.tx.texto), el('p', '', p.msg),
+  if (p.fase === 'revisar') hijos.push(el('h3', '', 'Before you send'), ...avisar(p.tx.aviso), el('p', '', p.tx.texto), el('p', '', p.msg),
     bot('Continue in your wallet', enviar), bot('Cancel', () => poner({ fase: null }), 'sec'));
   else if (p.fase === 'mirando') hijos.push(el('p', '', 'Checking the transaction without sending it…'));
   else if (p.fase === 'wallet') hijos.push(el('p', '', 'Review it and approve it in your wallet. If you don’t want to go on, reject it there.'));
@@ -1382,9 +1434,9 @@ function bandoSiguiente(m) {
 function cobro(m, t) {
   const sig = mia() && J.bando ? siguiente(m, t) : null, ent = mia() && !['cerrar', 'puntos'].includes(sig?.tipo) ? entrar() : null; // el contrato no deja depositar sin ponerse al dia
   zona('cobro', sig ? sig.data + sig.texto : '', () => [bot(sig.boton, () => revisar(sig, 'cobro'))]);
-  zona('entrada', ent ? ent.titulo + ent.texto + ent.opciones.map(o => o.boton + o.texto) + aporte : '', () =>
+  zona('entrada', ent ? ent.titulo + ent.texto + (ent.aviso || '') + ent.opciones.map(o => o.boton + o.texto + (o.aviso || '')) + aporte : '', () =>
     [el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'Total Sepolia ETH you want to put in', aporte, v => { aporte = v; }) : []),
-      ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada')))]);
+      ...avisar(ent.aviso), ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada')))]);
   const cb = mia() && J.bando && sig?.tipo !== 'cerrar' ? bandoSiguiente(m) : null;
   zona('bando', cb ? cb.texto + cb.opciones[0].boton : '', () => [el('h3', '', 'Your team for next season'), el('p', '', cb.texto), ...cb.opciones.map(o => bot(o.boton, () => revisar(o, 'bando'), 'sec'))]);
   const ret = mia() && J.bando ? retirar(!['cerrar', 'puntos'].includes(sig?.tipo)) : null;
@@ -1423,7 +1475,7 @@ function cambiar() {
   if (n > tengo) return { ...q, texto: 'You only have ' + ver(tengo) + '.' };
   if (!compra && mio.permisoPool < n) return { ...q, nota: 'It takes 2 steps: first the permission, then the swap.', opcion: { a: RBT, data: '0x095ea7b3' + dir(ROUTER) + num(n), boton: 'Step 1 of 2: give permission for ' + ver(n), hecho: 'Permission given. You haven’t swapped anything yet: step 2 is left.',
     texto: 'Lets Uniswap collect at most ' + ver(n) + ' from your wallet. It doesn’t move anything yet.' } };
-  return { ...q, opcion: { a: ROUTER, valor: compra ? n : 0n, data: () => compra ? comprarRbt(min) : venderRbt(n, min), boton: (compra ? 'Swap ' : 'Step 2 of 2: swap ') + ver(n), hecho: 'Swap done.',
+  return { ...q, opcion: { a: ROUTER, valor: compra ? n : 0n, aviso: avisoPrecio(compra ? 'compra' : 'venta'), data: () => compra ? comprarRbt(min) : venderRbt(n, min), boton: (compra ? 'Swap ' : 'Step 2 of 2: swap ') + ver(n), hecho: 'Swap done.',
     texto: 'Sends ' + ver(n) + ' to the Uniswap pool and you get about ' + ver2(da) + ', at least ' + ver2(min) + '. If that isn’t met, or 20 minutes go by, it cancels itself.' } };
 }
 function intercambio() {
@@ -1442,7 +1494,7 @@ function intercambio() {
   pon('cambioN', enMarco ? 'To swap, open Rabbit directly in your browser.' : conectada && jugador.toLowerCase() !== conectada.cuenta.toLowerCase() ? 'You’re viewing another address. Press Disconnect and connect again to use yours.' : conectada ? 'Reading your wallet…' : 'Connect your wallet to swap.');
   // La cantidad exacta va en la clave: dos cantidades distintas pueden verse igual al redondear
   const o = yo && q.opcion;
-  zona('cambio', o ? [compra, cantidad, yo.rbt, q.min, o.boton, o.texto].join('|') : '', () => [...(q.nota ? [el('p', '', q.nota)] : []), bot(o.boton, () => revisar(o, 'cambio'))]);
+  zona('cambio', o ? [compra, cantidad, yo.rbt, q.min, o.boton, o.texto, o.aviso].join('|') : '', () => [...(q.nota ? [el('p', '', q.nota)] : []), ...avisar(precioRaro(compra ? 'compra' : 'venta')), bot(o.boton, () => revisar(o, 'cambio'))]);
 }
 function tocarCambio() { if (paso.zona === 'cambio' && ['fin', 'error'].includes(paso.fase)) paso = { fase: null }; pintar(); }
 $('cantidad').addEventListener('input', () => { cantidad = $('cantidad').value; tocarCambio(); });
@@ -1472,6 +1524,12 @@ function retirar(puedePedir) {
 // Al cambiar de direccion o perder la cuenta se deja lo que aun no se ha pedido a la wallet. Lo ya pedido sigue su curso
 const soltar = () => { if (['mirando', 'revisar', 'fin', 'error'].includes(paso.fase)) paso = { fase: null }; };
 const poner = p => { paso = { ...p, zona: p.zona || paso.zona }; pintar(); };
+// Lo que contestan los contratos, dicho con otras palabras
+const MOTIVOS = { 'Aun en espera': 'the wait isn’t over yet.', 'Nada que recoger': 'there’s nothing to collect.', 'Elige bando primero': 'you need to pick a team first.', 'Ya tienes bando': 'this wallet already has a team.', 'Ya es tu bando': 'you’re already on that team.',
+  'Ya cobrado': 'that prize has already been claimed.', 'No points': 'you earned no points that round.', 'Semana abierta': 'that round isn’t over yet.', 'Semanas pendientes': 'some past rounds need closing first.', 'Pon al dia los puntos': 'the points need updating first.',
+  'Sin permiso o sin cupo': 'the game can’t create that RBT right now.', 'Temporada sin terminar': 'the season isn’t over yet.', 'Faltan semanas jugadas': 'you haven’t played enough rounds for that medal.', 'Ya la tienes': 'you already have that medal.',
+  'INSUFFICIENT': 'the price has moved more than 1%. Try again.', 'insufficient funds': 'you don’t have enough Sepolia ETH. It’s free: the guide explains how to get it' };
+const motivo = x => { const k = Object.keys(MOTIVOS).find(m => x.includes(m)); return k ? MOTIVOS[k] : x; };
 async function revisar(tx, z) {
   if (paso.fase && !['revisar', 'fin', 'error'].includes(paso.fase)) return;
   const de = conectada.cuenta;
@@ -1486,7 +1544,7 @@ async function revisar(tx, z) {
     if (paso !== este) return;
     if (BigInt(saldo) < coste + tx.valor) throw new Error('you don’t have enough Sepolia ETH. It’s free: the guide explains how to get it');
     poner({ fase: 'revisar', tx, de, msg: 'Simulated, and it works. Approximate network fee: ' + (Number(coste) / 1e18).toLocaleString('en-GB', { maximumSignificantDigits: 2 }) + ' Sepolia ETH, with no real value. Once confirmed, it can’t be undone.' });
-  } catch (err) { if (paso === este) poner({ fase: 'error', msg: 'Nothing was sent. The check failed: ' + err.message }); }
+  } catch (err) { if (paso === este) poner({ fase: 'error', msg: 'Nothing was sent. The check failed: ' + motivo(err.message) }); }
 }
 async function enviar() {
   if (paso.fase !== 'revisar') return;
