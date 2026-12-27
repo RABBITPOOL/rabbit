@@ -1361,6 +1361,17 @@ const venderRbt = (n, min) => '0x18cbafe5' + num(n) + num(min) + num(160n) + dir
 const aportar = (rbt, minRbt, minEth) => '0xf305d719' + dir(RBT) + num(rbt) + num(minRbt) + num(minEth) + dir(J.a) + plazo();
 const sacar = (lp, minRbt, minEth) => '0x02751cec' + dir(RBT) + num(lp) + num(minRbt) + num(minEth) + dir(J.a) + plazo();
 const TOPE = 20n; // MAX_EPOCHS_PER_CALL del contrato
+// Algunas wallets juntan varias llamadas en una transaccion (EIP-5792). Se cobran 10 semanas por firma como mucho
+const JUNTAS = 10;
+let lotes = null; // { cuenta, estado }: 'supported', o 'ready' si antes la wallet tiene que cambiar el tipo de cuenta
+async function mirarLotes(w, a) {
+  lotes = null;
+  try {
+    const c = await w.p.request({ method: 'wallet_getCapabilities', params: [a, ['0xaa36a7']] });
+    const estado = (c?.['0xaa36a7'] || c?.['0x0'])?.atomic?.status;
+    if (conectada === w && w.cuenta === a && ['supported', 'ready'].includes(estado)) { lotes = { cuenta: a, estado }; pintar(); }
+  } catch {} // la wallet no sabe hacerlo: se cobra semana a semana, como siempre
+}
 function siguiente(m, t) {
   // Con muchas semanas atrasadas el contrato obliga a ponerse al dia antes de cobrar
   if (BigInt(m.pendientes.length) > TOPE) return { tipo: 'cerrar', data: '0x11da60b4', boton: 'Close overdue rounds',
@@ -1370,9 +1381,15 @@ function siguiente(m, t) {
   const lista = [...resultados.values(), ...m.pendientes].filter(r => !J.semanas.get(r.n)?.cobrado)
     .map(r => ({ n: r.n, premio: Juego.premio(E, Juego.bandoEn(E, J, r.n), r, Juego.puntosJugador(E, J, r.n, t)) })).filter(r => r.premio).sort((a, b) => a.n < b.n ? -1 : 1);
   if (!lista.length) return null;
-  const { n, premio } = lista[0], q = f(uds(premio)) + ' RBT';
-  return { tipo: 'cobrar', data: '0x379607f5' + num(n), boton: 'Claim round ' + (n + 1n) + ': ' + q,
+  const { n, premio } = lista[0], q = f(uds(premio)) + ' RBT', puede = lista.length > 1 && lotes?.cuenta === conectada?.cuenta;
+  return { tipo: 'cobrar', data: '0x379607f5' + num(n), boton: 'Claim round ' + (n + 1n) + ': ' + q, todo: puede ? cobrarTodo(lista.slice(0, JUNTAS), lista.length) : null,
     texto: 'Claims your prize for round ' + (n + 1n) + ': the contract creates ' + q + ' and sends them to your wallet. Your deposit stays in the game.' + (lista.length > 1 ? ' Each round is claimed separately, with its own signature. Left to sign: ' + lista.length + '.' : '') };
+}
+function cobrarTodo(l, total) {
+  const q = f(uds(l.reduce((x, r) => x + r.premio, 0n))) + ' RBT', faltan = total - l.length;
+  return { tipo: 'cobrar', llamadas: l.map(r => '0x379607f5' + num(r.n)), boton: (faltan ? 'Claim ' + l.length + ' rounds together: ' : 'Claim all: ') + q,
+    aviso: lotes.estado === 'ready' ? 'To claim them together, your wallet will first ask to turn your account into a “smart account” on Sepolia. This is a feature of the wallet, not of Rabbit: you keep the same address and the same funds. If you’d rather not, cancel and claim round by round.' : '',
+    texto: 'Claims your prizes for ' + l.length + ' rounds together with a single signature: the contract creates ' + q + ' and sends them to your wallet. Either all of them are claimed or none. Your deposit stays in the game.' + (faltan ? ' After that you’ll have ' + faltan + ' left to claim.' : '') };
 }
 // Pasos para entrar a jugar. Cada uno sale de lo que hay ahora mismo en la red
 let aporte = '0.0002';
@@ -1486,7 +1503,7 @@ function pideEth() {
 }
 function cobro(m, t) {
   const sig = mia() && J.bando ? siguiente(m, t) : null, ent = mia() && !['cerrar', 'puntos'].includes(sig?.tipo) ? entrar() : null; // el contrato no deja depositar sin ponerse al dia
-  zona('cobro', sig ? sig.data + sig.texto : '', () => [bot(sig.boton, () => revisar(sig, 'cobro'))]);
+  zona('cobro', sig ? sig.data + sig.texto + (sig.todo ? sig.todo.texto + sig.todo.aviso : '') : '', () => [...(sig.todo ? [bot(sig.todo.boton, () => revisar(sig.todo, 'cobro'))] : []), bot(sig.boton, () => revisar(sig, 'cobro'), sig.todo ? 'sec' : '')]);
   zona('entrada', ent ? ent.titulo + ent.texto + (ent.aviso || '') + ent.opciones.map(o => o.boton + o.texto + (o.aviso || '')) + aporte + (J.eth < POCO_ETH ? eth(J.eth) + J.a : '') : '', () =>
     [...pideEth(), el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'Total Sepolia ETH you want to put in', aporte, v => { aporte = v; }) : []),
       ...avisar(ent.aviso), ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada')))]);
@@ -1594,13 +1611,38 @@ async function revisar(tx, z) {
   try {
     // Se fijan aqui destino, datos y valor: lo que se simula es lo que se envia
     tx = { ...tx, a: tx.a || JUEGO, valor: tx.valor || 0n, data: typeof tx.data === 'function' ? tx.data() : tx.data };
-    const ll = { from: de, to: tx.a, data: tx.data, value: '0x' + tx.valor.toString(16) };
-    const [, gas, precio, saldo] = await rpc([['eth_call', [ll, 'latest']], ['eth_estimateGas', [ll]], ['eth_gasPrice', []], ['eth_getBalance', [de, 'latest']]]);
-    const coste = BigInt(gas) * BigInt(precio);
+    const lls = (tx.llamadas || [tx.data]).map(data => ({ from: de, to: tx.a, data, value: '0x' + tx.valor.toString(16) }));
+    const [precio, saldo, ...res] = await rpc([['eth_gasPrice', []], ['eth_getBalance', [de, 'latest']], ...lls.flatMap(ll => [['eth_call', [ll, 'latest']], ['eth_estimateGas', [ll]]])]);
+    const coste = lls.reduce((x, _, i) => x + BigInt(res[2 * i + 1]), 0n) * BigInt(precio);
     if (paso !== este) return;
     if (BigInt(saldo) < coste + tx.valor) throw new Error('you don’t have enough Sepolia ETH. It’s free: the guide explains how to get it');
     poner({ fase: 'revisar', tx, de, msg: 'Simulated, and it works. Approximate network fee: ' + (Number(coste) / 1e18).toLocaleString('en-GB', { maximumSignificantDigits: 2 }) + ' Sepolia ETH, with no real value. Once confirmed, it can’t be undone.' });
-  } catch (err) { if (paso === este) poner({ fase: 'error', msg: 'Nothing was sent. The check failed: ' + motivo(err.message) }); }
+  } catch (err) {
+    if (paso !== este) return;
+    poner({ fase: 'error', msg: 'Nothing was sent. The check failed: ' + motivo(err.message) });
+    if (tx.tipo === 'cobrar') cargar(); // puede que ya se hubiera cobrado desde otro sitio
+  }
+}
+// Pide a la wallet una sola transaccion con todas las llamadas: o salen todas o ninguna. Devuelve la transaccion ya
+// confirmada segun la wallet, y despues se comprueba en la red como cualquier otra
+async function enviarJuntas(w, de, tx) {
+  const falla = msg => Object.assign(new Error(msg), { mio: true });
+  const r = await w.p.request({ method: 'wallet_sendCalls', params: [{ version: '2.0.0', from: de, chainId: '0xaa36a7', atomicRequired: true,
+    calls: tx.llamadas.map(data => ({ to: tx.a, data, value: '0x0' })) }] });
+  const id = typeof r === 'string' ? r : r?.id;
+  if (typeof id !== 'string' || !id) throw new Error('unexpected response');
+  poner({ fase: 'espera' });
+  for (let i = 0; i < 80; i++) {
+    await new Promise(k => setTimeout(k, 3000));
+    let e = null;
+    try { e = await w.p.request({ method: 'wallet_getCallsStatus', params: [id] }); } catch {}
+    const c = Number(e?.status);
+    if (c >= 200 && c < 300 && e.receipts?.length) return e.receipts[e.receipts.length - 1].transactionHash;
+    if (c >= 400 && c < 500) throw falla('The wallet couldn’t send it. Nothing has been claimed.');
+    if (c >= 600) throw falla('It didn’t go as expected. Check in your wallet what happened before trying again.');
+    if (c >= 500) throw falla('The transaction failed on the network. Only the fee was spent.');
+  }
+  throw falla('It’s taking longer than usual. Check in your wallet whether it was confirmed before trying again.');
 }
 async function enviar() {
   if (paso.fase !== 'revisar') return;
@@ -1619,9 +1661,12 @@ async function enviar() {
       }
       if (BigInt(await w.p.request({ method: 'eth_chainId' })) !== 11155111n) throw new Error('the wallet is not on Sepolia');
     }
-    hash = await w.p.request({ method: 'eth_sendTransaction', params: [{ from: de, to: tx.a, data: tx.data, value: '0x' + tx.valor.toString(16), chainId: '0xaa36a7' }] });
+    hash = tx.llamadas ? await enviarJuntas(w, de, tx) : await w.p.request({ method: 'eth_sendTransaction', params: [{ from: de, to: tx.a, data: tx.data, value: '0x' + tx.valor.toString(16), chainId: '0xaa36a7' }] });
     if (!/^0x[0-9a-fA-F]{64}$/.test(hash)) throw new Error('unexpected response');
   } catch (err) {
+    if (err?.mio) { poner({ fase: 'error', msg: err.message }); cargar(); return; } // se vuelve a leer, por si alguna ya estaba cobrada
+    // Codigos con los que una wallet dice que no puede juntarlas, o que no se ha querido cambiar el tipo de cuenta
+    if (tx.llamadas && [4200, -32601, -32602, 5700, 5710, 5740, 5750, 5760].includes(err?.code)) return poner({ fase: 'error', msg: 'Your wallet didn’t combine the claims. Nothing has been sent. You can claim round by round with the other button.' });
     return poner({ fase: 'error', msg: err?.code === 4001 ? 'You rejected it in your wallet. Nothing was sent.' : 'The wallet returned an error: ' + (err?.message || 'unknown') + '. Check in it whether it was sent before trying again.' });
   }
   poner({ fase: 'espera', hash });
@@ -1670,7 +1715,7 @@ function botones() {
 function usar(w, cuentas) {
   const a = cuentas?.[0];
   if (!a) { conectada = null; soltar(); recordar(null); botones(); pintar(); return; }
-  conectada = w; w.cuenta = a; recordar(w.id); botones();
+  conectada = w; w.cuenta = a; recordar(w.id); botones(); mirarLotes(w, a);
   soltar();
   pon('wEstado', 'Connected with ' + w.nombre + ': ' + a.slice(0, 8) + '…' + a.slice(-6));
   elegir(a);

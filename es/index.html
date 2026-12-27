@@ -1361,6 +1361,17 @@ const venderRbt = (n, min) => '0x18cbafe5' + num(n) + num(min) + num(160n) + dir
 const aportar = (rbt, minRbt, minEth) => '0xf305d719' + dir(RBT) + num(rbt) + num(minRbt) + num(minEth) + dir(J.a) + plazo();
 const sacar = (lp, minRbt, minEth) => '0x02751cec' + dir(RBT) + num(lp) + num(minRbt) + num(minEth) + dir(J.a) + plazo();
 const TOPE = 20n; // MAX_EPOCHS_PER_CALL del contrato
+// Algunas wallets juntan varias llamadas en una transaccion (EIP-5792). Se cobran 10 semanas por firma como mucho
+const JUNTAS = 10;
+let lotes = null; // { cuenta, estado }: 'supported', o 'ready' si antes la wallet tiene que cambiar el tipo de cuenta
+async function mirarLotes(w, a) {
+  lotes = null;
+  try {
+    const c = await w.p.request({ method: 'wallet_getCapabilities', params: [a, ['0xaa36a7']] });
+    const estado = (c?.['0xaa36a7'] || c?.['0x0'])?.atomic?.status;
+    if (conectada === w && w.cuenta === a && ['supported', 'ready'].includes(estado)) { lotes = { cuenta: a, estado }; pintar(); }
+  } catch {} // la wallet no sabe hacerlo: se cobra semana a semana, como siempre
+}
 function siguiente(m, t) {
   // Con muchas semanas atrasadas el contrato obliga a ponerse al dia antes de cobrar
   if (BigInt(m.pendientes.length) > TOPE) return { tipo: 'cerrar', data: '0x11da60b4', boton: 'Cerrar semanas atrasadas',
@@ -1370,9 +1381,15 @@ function siguiente(m, t) {
   const lista = [...resultados.values(), ...m.pendientes].filter(r => !J.semanas.get(r.n)?.cobrado)
     .map(r => ({ n: r.n, premio: Juego.premio(E, Juego.bandoEn(E, J, r.n), r, Juego.puntosJugador(E, J, r.n, t)) })).filter(r => r.premio).sort((a, b) => a.n < b.n ? -1 : 1);
   if (!lista.length) return null;
-  const { n, premio } = lista[0], q = f(uds(premio)) + ' RBT';
-  return { tipo: 'cobrar', data: '0x379607f5' + num(n), boton: 'Cobrar semana ' + (n + 1n) + ': ' + q,
+  const { n, premio } = lista[0], q = f(uds(premio)) + ' RBT', puede = lista.length > 1 && lotes?.cuenta === conectada?.cuenta;
+  return { tipo: 'cobrar', data: '0x379607f5' + num(n), boton: 'Cobrar semana ' + (n + 1n) + ': ' + q, todo: puede ? cobrarTodo(lista.slice(0, JUNTAS), lista.length) : null,
     texto: 'Cobra tu premio de la semana ' + (n + 1n) + ': el contrato crea ' + q + ' y los envía a tu wallet. Tu depósito sigue en el juego.' + (lista.length > 1 ? ' Cada semana se cobra aparte, con su propia firma: te quedan ' + lista.length + ' por firmar.' : '') };
+}
+function cobrarTodo(l, total) {
+  const q = f(uds(l.reduce((x, r) => x + r.premio, 0n))) + ' RBT', faltan = total - l.length;
+  return { tipo: 'cobrar', llamadas: l.map(r => '0x379607f5' + num(r.n)), boton: (faltan ? 'Cobrar ' + l.length + ' semanas juntas: ' : 'Cobrar todo: ') + q,
+    aviso: lotes.estado === 'ready' ? 'Para juntarlos, tu wallet te pedirá antes convertir tu cuenta en una «cuenta inteligente» en Sepolia. Es una función de la wallet, no de Rabbit: conservas la misma dirección y los mismos fondos. Si no quieres, cancela y cobra semana a semana.' : '',
+    texto: 'Cobra juntos tus premios de ' + l.length + ' semanas con una sola firma: el contrato crea ' + q + ' y los envía a tu wallet. O se cobran todos o ninguno. Tu depósito sigue en el juego.' + (faltan ? ' Después te quedarán ' + faltan + ' por cobrar.' : '') };
 }
 // Pasos para entrar a jugar. Cada uno sale de lo que hay ahora mismo en la red
 let aporte = '0.0002';
@@ -1486,7 +1503,7 @@ function pideEth() {
 }
 function cobro(m, t) {
   const sig = mia() && J.bando ? siguiente(m, t) : null, ent = mia() && !['cerrar', 'puntos'].includes(sig?.tipo) ? entrar() : null; // el contrato no deja depositar sin ponerse al dia
-  zona('cobro', sig ? sig.data + sig.texto : '', () => [bot(sig.boton, () => revisar(sig, 'cobro'))]);
+  zona('cobro', sig ? sig.data + sig.texto + (sig.todo ? sig.todo.texto + sig.todo.aviso : '') : '', () => [...(sig.todo ? [bot(sig.todo.boton, () => revisar(sig.todo, 'cobro'))] : []), bot(sig.boton, () => revisar(sig, 'cobro'), sig.todo ? 'sec' : '')]);
   zona('entrada', ent ? ent.titulo + ent.texto + (ent.aviso || '') + ent.opciones.map(o => o.boton + o.texto + (o.aviso || '')) + aporte + (J.eth < POCO_ETH ? eth(J.eth) + J.a : '') : '', () =>
     [...pideEth(), el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'ETH de Sepolia que quieres poner en total', aporte, v => { aporte = v; }) : []),
       ...avisar(ent.aviso), ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada')))]);
@@ -1594,13 +1611,38 @@ async function revisar(tx, z) {
   try {
     // Se fijan aqui destino, datos y valor: lo que se simula es lo que se envia
     tx = { ...tx, a: tx.a || JUEGO, valor: tx.valor || 0n, data: typeof tx.data === 'function' ? tx.data() : tx.data };
-    const ll = { from: de, to: tx.a, data: tx.data, value: '0x' + tx.valor.toString(16) };
-    const [, gas, precio, saldo] = await rpc([['eth_call', [ll, 'latest']], ['eth_estimateGas', [ll]], ['eth_gasPrice', []], ['eth_getBalance', [de, 'latest']]]);
-    const coste = BigInt(gas) * BigInt(precio);
+    const lls = (tx.llamadas || [tx.data]).map(data => ({ from: de, to: tx.a, data, value: '0x' + tx.valor.toString(16) }));
+    const [precio, saldo, ...res] = await rpc([['eth_gasPrice', []], ['eth_getBalance', [de, 'latest']], ...lls.flatMap(ll => [['eth_call', [ll, 'latest']], ['eth_estimateGas', [ll]]])]);
+    const coste = lls.reduce((x, _, i) => x + BigInt(res[2 * i + 1]), 0n) * BigInt(precio);
     if (paso !== este) return;
     if (BigInt(saldo) < coste + tx.valor) throw new Error('no tienes ETH de Sepolia suficiente. Es gratis: la guía explica cómo conseguirlo');
     poner({ fase: 'revisar', tx, de, msg: 'Simulada y funciona. Comisión de red aproximada: ' + (Number(coste) / 1e18).toLocaleString('es-ES', { maximumSignificantDigits: 2 }) + ' ETH de Sepolia, sin valor real. Una vez confirmada no se puede deshacer.' });
-  } catch (err) { if (paso === este) poner({ fase: 'error', msg: 'No se ha enviado nada. La comprobación ha fallado: ' + motivo(err.message) }); }
+  } catch (err) {
+    if (paso !== este) return;
+    poner({ fase: 'error', msg: 'No se ha enviado nada. La comprobación ha fallado: ' + motivo(err.message) });
+    if (tx.tipo === 'cobrar') cargar(); // puede que ya se hubiera cobrado desde otro sitio
+  }
+}
+// Pide a la wallet una sola transaccion con todas las llamadas: o salen todas o ninguna. Devuelve la transaccion ya
+// confirmada segun la wallet, y despues se comprueba en la red como cualquier otra
+async function enviarJuntas(w, de, tx) {
+  const falla = msg => Object.assign(new Error(msg), { mio: true });
+  const r = await w.p.request({ method: 'wallet_sendCalls', params: [{ version: '2.0.0', from: de, chainId: '0xaa36a7', atomicRequired: true,
+    calls: tx.llamadas.map(data => ({ to: tx.a, data, value: '0x0' })) }] });
+  const id = typeof r === 'string' ? r : r?.id;
+  if (typeof id !== 'string' || !id) throw new Error('respuesta inesperada');
+  poner({ fase: 'espera' });
+  for (let i = 0; i < 80; i++) {
+    await new Promise(k => setTimeout(k, 3000));
+    let e = null;
+    try { e = await w.p.request({ method: 'wallet_getCallsStatus', params: [id] }); } catch {}
+    const c = Number(e?.status);
+    if (c >= 200 && c < 300 && e.receipts?.length) return e.receipts[e.receipts.length - 1].transactionHash;
+    if (c >= 400 && c < 500) throw falla('La wallet no ha podido enviarla. No se ha cobrado nada.');
+    if (c >= 600) throw falla('No ha salido como se esperaba. Mira en tu wallet qué ha pasado antes de repetir.');
+    if (c >= 500) throw falla('La transacción ha fallado en la red. Solo se ha gastado la comisión.');
+  }
+  throw falla('Está tardando más de lo normal. Mira en tu wallet si se ha confirmado antes de repetir.');
 }
 async function enviar() {
   if (paso.fase !== 'revisar') return;
@@ -1619,9 +1661,12 @@ async function enviar() {
       }
       if (BigInt(await w.p.request({ method: 'eth_chainId' })) !== 11155111n) throw new Error('la wallet no está en Sepolia');
     }
-    hash = await w.p.request({ method: 'eth_sendTransaction', params: [{ from: de, to: tx.a, data: tx.data, value: '0x' + tx.valor.toString(16), chainId: '0xaa36a7' }] });
+    hash = tx.llamadas ? await enviarJuntas(w, de, tx) : await w.p.request({ method: 'eth_sendTransaction', params: [{ from: de, to: tx.a, data: tx.data, value: '0x' + tx.valor.toString(16), chainId: '0xaa36a7' }] });
     if (!/^0x[0-9a-fA-F]{64}$/.test(hash)) throw new Error('respuesta inesperada');
   } catch (err) {
+    if (err?.mio) { poner({ fase: 'error', msg: err.message }); cargar(); return; } // se vuelve a leer, por si alguna ya estaba cobrada
+    // Codigos con los que una wallet dice que no puede juntarlas, o que no se ha querido cambiar el tipo de cuenta
+    if (tx.llamadas && [4200, -32601, -32602, 5700, 5710, 5740, 5750, 5760].includes(err?.code)) return poner({ fase: 'error', msg: 'Tu wallet no ha juntado los cobros. No se ha enviado nada. Puedes cobrar semana a semana con el otro botón.' });
     return poner({ fase: 'error', msg: err?.code === 4001 ? 'La has rechazado en la wallet. No se ha enviado nada.' : 'La wallet ha devuelto un error: ' + (err?.message || 'desconocido') + '. Mira en ella si llegó a enviarse antes de repetir.' });
   }
   poner({ fase: 'espera', hash });
@@ -1670,7 +1715,7 @@ function botones() {
 function usar(w, cuentas) {
   const a = cuentas?.[0];
   if (!a) { conectada = null; soltar(); recordar(null); botones(); pintar(); return; }
-  conectada = w; w.cuenta = a; recordar(w.id); botones();
+  conectada = w; w.cuenta = a; recordar(w.id); botones(); mirarLotes(w, a);
   soltar();
   pon('wEstado', 'Conectado con ' + w.nombre + ': ' + a.slice(0, 8) + '…' + a.slice(-6));
   elegir(a);
