@@ -170,7 +170,7 @@ input{flex:1 1 300px;font:600 16px/1.2 ui-monospace,Consolas,monospace;padding:0
 #conectar{margin:0}#conectar:empty{display:none}
 .zona .atajos{margin:0;width:100%}
 .zona{margin:4px;display:grid;grid-template-columns:1fr auto;gap:12px;justify-items:start;align-content:start}.zona>*{grid-column:1/-1}.zona>:first-child{grid-column:1}
-.faucet{display:grid;gap:10px;justify-items:start;padding-bottom:14px;border-bottom:4px dotted var(--line)}.faucet code{overflow-wrap:anywhere}.faucet .atajos{margin:0}.hola .caja p+p{margin-top:8px}.ayuda{display:grid;gap:8px;justify-items:start;padding:12px 14px;background:var(--papel2);width:100%;box-sizing:border-box}.ayuda h4,.ayuda p{margin:0}.ayuda code{display:block;overflow-wrap:anywhere;font-size:15px}.zona p{max-width:68ch}.zona .ojo{margin:0;padding:10px 14px;background:#a3271b;color:#fff;border:4px solid var(--ink)}
+.faucet{display:grid;gap:10px;justify-items:start;padding-bottom:14px;border-bottom:4px dotted var(--line)}.faucet code{overflow-wrap:anywhere}.faucet .atajos{margin:0}.hola .caja p+p{margin-top:8px}.ayuda{display:grid;gap:8px;justify-items:start;padding:12px 14px;background:var(--papel2);width:100%;box-sizing:border-box}.ayuda h4,.ayuda p{margin:0}.ayuda code{display:block;overflow-wrap:anywhere;font-size:15px}.zona p{max-width:68ch}.orden{list-style:decimal;padding-left:26px;max-width:66ch;display:grid;gap:6px}.zona .ojo{margin:0;padding:10px 14px;background:#a3271b;color:#fff;border:4px solid var(--ink)}
 .zona input{width:100%;max-width:420px;font-size:18px}.zona h3{padding-right:4px}
 #errj{color:#a5190f;font-weight:700;margin-top:8px}#errj:empty{display:none}
 .ficha{display:grid;grid-template-columns:minmax(230px,.8fr) 2fr;margin-top:26px;padding:0}
@@ -1410,6 +1410,65 @@ function entrar() {
     return { titulo: J.dep ? 'Depositar más' : 'Paso 6 de 6: depositar', texto: J.dep ? 'Estos LP empezarán a sumar puntos.' : 'Con esto empiezas a sumar puntos.', opciones: [{ data: '0xa694fc3a' + num(J.lp), boton: 'Depositar ' + f(uds(J.lp), 4) + ' LP',
       hecho: 'Has terminado: tu depósito ya está sumando puntos.', texto: 'Mueve ' + f(uds(J.lp), 4) + ' LP de tu wallet al juego. Suman puntos para tu bando y siguen siendo tuyos: para sacarlos se pide la retirada y se recogen ' + espera() + ' después.' }] };
   }
+  return conseguirLp();
+}
+// Los mismos pasos que en entrar(), con las mismas cantidades y margenes, en una sola firma: o salen todos o ninguno.
+// Solo si la wallet sabe juntarlos. Devuelve null si no se puede o si solo falta un paso
+let porPasos = false; // la persona ha preferido ir paso a paso, o su wallet no ha querido juntarlos
+const puedeJuntar = () => !!conectada && lotes?.cuenta === conectada.cuenta;
+// Al juntarlos quedan unos pocos LP de margen en la wallet. Se ofrece depositarlos como algo opcional, y si son menos de
+// 0,02 LP no se pide otra firma por tan poco: se pueden sacar de la pool
+const sobras = () => J.dep && J.lp * 50n < J.dep;
+function depositarSobras() {
+  if (J.lp < 2n * 10n ** 16n) return null;
+  return { ...(entrarJunto() || entrar()), titulo: 'Tienes ' + f(uds(J.lp), 4) + ' LP fuera del juego', texto: 'Si quieres, deposítalos también para que sumen puntos. Es opcional: los que ya están dentro siguen sumando.', opcional: true };
+}
+function entrarJunto(aunqueNo) {
+  if ((porPasos && !aunqueNo) || !puedeJuntar() || ((J.dep || J.enEspera) && !J.lp)) return null;
+  const pasosDe = [], lp = x => f(uds(x), 4) + ' LP', pon1 = (a, data, texto, valor = 0n) => pasosDe.push({ a, data, texto, valor });
+  let deposita = J.lp, aviso = '', avisa = '', texto = 'Tienes ' + lp(J.lp) + ' en la wallet, tu parte de la pool.';
+  if (!J.lp) {
+    const total = aWei(aporte), mitad = total / 2n;
+    if (!mitad || total > J.poolEth) return conseguirLp(); // pide otra cantidad
+    let { poolEth, poolRbt, rbt } = J;
+    const compraAntes = rbt < mitad * poolRbt / poolEth * 95n / 100n;
+    texto = 'Tu wallet puede juntar todos los pasos. Una parte de tu ETH se aporta a la pool con RBT, y lo que recibes a cambio se deposita en el juego.';
+    if (compraAntes) {
+      const conComision = mitad * 997n, sale = conComision * poolRbt / (poolEth * 1000n + conComision), min = sale * 99n / 100n, peor = 100 - pc(sale * poolEth, mitad * poolRbt);
+      if (!min) return conseguirLp();
+      texto = 'Tu wallet puede juntar todos los pasos. Una mitad se cambia por RBT, la otra se aporta a la pool junto a esos RBT, y lo que recibes a cambio se deposita en el juego. En el cambio pierdes un ' + f(peor, 1) + ' %' + (peor > 5 ? ': es mucho para esta pool, prueba con menos.' : '.');
+      pon1(ROUTER, () => comprarRbt(min), 'Cambias ' + eth(mitad) + ' por unos ' + f(uds(sale), 0) + ' RBT, como mínimo ' + f(uds(min), 0) + '.', mitad);
+      // Lo que sigue se calcula con la pool como queda despues del cambio, y contando solo con el minimo garantizado
+      poolEth += mitad; poolRbt -= sale; rbt += min;
+    }
+    let pone = rbt * 99n / 100n * poolEth / poolRbt; if (pone > mitad) pone = mitad;
+    const necesita = (pone * poolRbt + poolEth - 1n) / poolEth;
+    let tope = necesita * 101n / 100n; if (tope > rbt) tope = rbt;
+    if (J.permisoPool < necesita) pon1(RBT, '0x095ea7b3' + dir(ROUTER) + num(tope), 'Permites que Uniswap recoja como máximo ' + f(uds(tope), 0) + ' RBT.');
+    else if (tope > J.permisoPool) tope = J.permisoPool;
+    const recibe = pone * J.poolLp / poolEth;
+    deposita = recibe * 99n / 100n; // la cantidad se firma antes de saber la exacta: con este margen no falla si el precio se mueve un poco
+    if (!deposita) return conseguirLp();
+    pon1(ROUTER, () => aportar(tope, necesita * 99n / 100n, pone * 99n / 100n), 'Aportas ' + eth(pone) + ' y unos ' + f(uds(necesita), 0) + ' RBT a la pool, y recibes unos ' + lp(recibe) + '.', pone);
+    aviso = precioRaro(compraAntes ? 'entrar' : 'aportar'); avisa = avisoPrecio(compraAntes ? 'entrar' : 'aportar');
+  }
+  if (J.permisoJuego < deposita) pon1(POOL, '0x095ea7b3' + dir(JUEGO) + num(deposita), 'Permites que el juego recoja exactamente ' + lp(deposita) + '.');
+  pon1(JUEGO, '0xa694fc3a' + num(deposita), 'Depositas ' + lp(deposita) + ' en el juego y empiezas a sumar puntos.');
+  if (J.bando && pasosDe.length < 2) return null;
+  const nuevo = !J.lp, opcion = b => {
+    const l = b ? [{ a: JUEGO, data: '0xcb3e9b84' + num(b), valor: 0n, texto: 'Te unes a ' + (b === 1 ? 'los Conejos' : 'las Liebres') + '. No podrás cambiar de bando hasta la temporada siguiente.' }, ...pasosDe] : pasosDe;
+    return { tipo: 'entrar', seguidas: l, lista: l.map(x => x.texto), boton: b ? 'Entrar con ' + (b === 1 ? 'los Conejos' : 'las Liebres') : 'Depositar todo con una firma',
+      hecho: 'Has terminado: tu depósito ya está sumando puntos.',
+      aviso: [avisa, lotes.estado === 'ready' ? 'Para juntarlos, tu wallet te pedirá antes convertir tu cuenta en una «cuenta inteligente» en Sepolia. Es una función de la wallet, no de Rabbit: conservas la misma dirección y los mismos fondos. Si no quieres, cancela y ve paso a paso.' : ''].filter(Boolean).join(' '),
+      texto: 'Con una sola firma, y en este orden:',
+      despues: 'O salen todos los pasos o ninguno.' + (nuevo ? ' Si el precio se mueve más de un 1 % o pasan 20 minutos, se cancela sola. Te quedarán en la wallet unos pocos RBT y LP de margen.' : '')
+        + ' Lo depositado sigue siendo tuyo: para sacarlo se pide la retirada y se recoge ' + espera() + ' después.' };
+  };
+  return { titulo: J.dep ? 'Depositar más' : 'Entra con una sola firma', cantidad: nuevo, texto: texto + (J.bando ? '' : ' Elige tu bando: te quedas en él hasta que termine la temporada.'), aviso,
+    opciones: J.bando ? [opcion(0)] : [opcion(1), opcion(2)] };
+}
+// Pasos 2 a 4: de ETH a LP
+function conseguirLp() {
   const total = aWei(aporte), mitad = total / 2n, base = { cantidad: true, titulo: 'Consigue tu parte de la pool' };
   if (!total || total > J.poolEth) return { ...base, texto: 'Escribe una cantidad mayor que 0 y de ' + eth(J.poolEth) + ' como máximo, que es lo que hay en la pool.', opciones: [] };
   if (J.rbt < mitad * J.poolRbt / J.poolEth * 95n / 100n) {
@@ -1436,6 +1495,11 @@ const mia = () => !enMarco && conectada && J && conectada.cuenta?.toLowerCase() 
 const pintado = {};
 const bot = (txt, fn, cls) => { const b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; };
 const avisar = x => x ? [el('p', 'ojo', x)] : [];
+function enLista(tx) {
+  if (!tx.lista) return [];
+  const o = el('ol', 'orden'); o.append(...tx.lista.map(x => el('li', '', x)));
+  return [o, el('p', '', tx.despues)];
+}
 function campo(id, texto, valor, alCambiar, todo) {
   const l = el('label', '', texto), i = el('input');
   l.htmlFor = i.id = id; i.inputMode = 'decimal'; i.value = valor; i.autocomplete = 'off';
@@ -1447,19 +1511,26 @@ function campo(id, texto, valor, alCambiar, todo) {
 }
 // Ayuda para quien no ha firmado nunca: que es esta firma y que tiene que salir en la wallet. Sale de la propia transaccion
 function enLaWallet(tx) {
-  if (tx.llamadas) return []; // varias de golpe: la wallet lo ensena de otra manera
+  if (tx.llamadas && !tx.seguidas) return []; // varios cobros de golpe: la wallet lo ensena de otra manera
   const quien = x => [[JUEGO, 'el juego'], [POOL, 'la pool'], [RBT, 'la moneda RBT'], [ROUTER, 'Uniswap'], [MEDALLAS, 'las medallas']]
     .find(([a]) => a && a.toLowerCase() === x.toLowerCase())?.[1];
-  const permiso = tx.data.startsWith('0x095ea7b3'), otro = permiso ? '0x' + tx.data.slice(34, 74) : '';
+  const permiso = !tx.seguidas && tx.data.startsWith('0x095ea7b3'), otro = permiso ? '0x' + tx.data.slice(34, 74) : '';
   const linea = (texto, direccion) => { const x = el('p', '', texto); if (direccion) x.append(el('code', '', direccion)); return x; };
   const c = el('div', 'ayuda');
-  c.append(el('h4', '', '¿Qué verás en tu wallet?'),
-    linea(permiso ? 'Es un permiso: dejas que un contrato use como máximo esa cantidad. Con esta firma todavía no se mueve ninguna moneda. La wallet suele llamarlo «Solicitud de límite de gasto».'
-      : 'Es una transacción: hace en la red lo que pone arriba. La wallet suele llamarlo «Solicitud de transacción».'));
-  if (permiso) {
-    const n = [...new Set([JUEGO, POOL, RBT, ROUTER, MEDALLAS])].find(a => a && a.toLowerCase() === otro); // con sus mayusculas
-    c.append(linea('El permiso es para ' + (quien(otro) || 'este contrato') + ': ', n || otro), linea('Y es sobre ' + (quien(tx.a) || 'este contrato') + ': ', tx.a));
-  } else c.append(linea('En «Interactuando con» tiene que estar ' + (quien(tx.a) || 'este contrato') + ': ', tx.a));
+  if (tx.seguidas) {
+    // Cada wallet ensena un lote a su manera: se dicen los contratos que tienen que salir, y ninguno mas
+    const ds = [...new Set(tx.llamadas.map(x => x.a))];
+    c.append(el('h4', '', '¿Qué verás en tu wallet?'), linea('Una sola petición con ' + tx.llamadas.length + ' pasos dentro. Cada wallet la enseña a su manera. Si abres los detalles, los pasos solo pueden ir a estos contratos:'),
+      ...ds.map(a => linea((quien(a) || 'este contrato') + ': ', a)));
+  } else {
+    c.append(el('h4', '', '¿Qué verás en tu wallet?'),
+      linea(permiso ? 'Es un permiso: dejas que un contrato use como máximo esa cantidad. Con esta firma todavía no se mueve ninguna moneda. La wallet suele llamarlo «Solicitud de límite de gasto».'
+        : 'Es una transacción: hace en la red lo que pone arriba. La wallet suele llamarlo «Solicitud de transacción».'));
+    if (permiso) {
+      const n = [...new Set([JUEGO, POOL, RBT, ROUTER, MEDALLAS])].find(a => a && a.toLowerCase() === otro); // con sus mayusculas
+      c.append(linea('El permiso es para ' + (quien(otro) || 'este contrato') + ': ', n || otro), linea('Y es sobre ' + (quien(tx.a) || 'este contrato') + ': ', tx.a));
+    } else c.append(linea('En «Interactuando con» tiene que estar ' + (quien(tx.a) || 'este contrato') + ': ', tx.a));
+  }
   const guia = el('a', '', 'Si la wallet te avisa de algo, mira qué comprobar.');
   guia.href = 'guia.html#avisos'; guia.target = '_blank'; guia.rel = 'noopener';
   c.append(guia, el('p', 'nota', 'Firmar es decir que sí en tu wallet. No le das a nadie tu clave ni tu frase de recuperación.'));
@@ -1474,7 +1545,7 @@ function zona(id, datos, contenido) {
   if (clave === pintado[id]) return;
   pintado[id] = clave;
   const hijos = [];
-  if (p.fase === 'revisar') hijos.push(el('h3', '', 'Antes de enviar'), ...avisar(p.tx.aviso), el('p', '', p.tx.texto), el('p', '', p.msg), ...enLaWallet(p.tx),
+  if (p.fase === 'revisar') hijos.push(el('h3', '', 'Antes de enviar'), ...avisar(p.tx.aviso), el('p', '', p.tx.texto), ...enLista(p.tx), el('p', '', p.msg), ...enLaWallet(p.tx),
     bot('Continuar en la wallet', enviar), bot('Cancelar', () => poner({ fase: null }), 'sec'));
   else if (p.fase === 'mirando') hijos.push(el('p', '', 'Comprobando la transacción sin enviarla…'));
   else if (p.fase === 'wallet') hijos.push(el('p', '', 'Revísala y apruébala en tu wallet. Si no quieres seguir, recházala allí.'));
@@ -1522,11 +1593,12 @@ function pideEth() {
   return [c];
 }
 function cobro(m, t) {
-  const sig = mia() && J.bando ? siguiente(m, t) : null, ent = mia() && !['cerrar', 'puntos'].includes(sig?.tipo) ? entrar() : null; // el contrato no deja depositar sin ponerse al dia
+  const sig = mia() && J.bando ? siguiente(m, t) : null, ent = mia() && !['cerrar', 'puntos'].includes(sig?.tipo) ? (sobras() ? depositarSobras() : entrarJunto() || entrar()) : null; // el contrato no deja depositar sin ponerse al dia
   zona('cobro', sig ? sig.data + sig.texto + (sig.todo ? sig.todo.texto + sig.todo.aviso : '') : '', () => [...(sig.todo ? [bot(sig.todo.boton, () => revisar(sig.todo, 'cobro'))] : []), bot(sig.boton, () => revisar(sig, 'cobro'), sig.todo ? 'sec' : '')]);
-  zona('entrada', ent ? ent.titulo + ent.texto + (ent.aviso || '') + ent.opciones.map(o => o.boton + o.texto + (o.aviso || '')) + aporte + (J.eth < POCO_ETH ? eth(J.eth) + J.a : '') : '', () =>
+  zona('entrada', ent ? ent.titulo + ent.texto + (ent.aviso || '') + ent.opciones.map(o => o.boton + o.texto + (o.aviso || '')) + ent.opciones.map(o => o.lista || '') + aporte + porPasos + puedeJuntar() + (J.eth < POCO_ETH ? eth(J.eth) + J.a : '') : '', () =>
     [...pideEth(), el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'ETH de Sepolia que quieres poner en total', aporte, v => { aporte = v; }) : []),
-      ...avisar(ent.aviso), ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada')))]);
+      ...avisar(ent.aviso), ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada'), ent.opcional ? 'sec' : '')),
+      ...(porPasos && entrarJunto(true)?.opciones[0]?.seguidas ? [bot('Hacerlo con una sola firma', () => { porPasos = false; pintar(); }, 'sec')] : ent.opciones[0]?.seguidas ? [bot('Prefiero ir paso a paso', () => { porPasos = true; pintar(); }, 'sec')] : [])]);
   const cb = mia() && J.bando && sig?.tipo !== 'cerrar' ? bandoSiguiente(m) : null;
   zona('bando', cb ? cb.texto + cb.opciones[0].boton : '', () => [el('h3', '', 'Tu bando para la temporada siguiente'), el('p', '', cb.texto), ...cb.opciones.map(o => bot(o.boton, () => revisar(o, 'bando'), 'sec'))]);
   const ret = mia() && J.bando ? retirar(!['cerrar', 'puntos'].includes(sig?.tipo)) : null;
@@ -1623,6 +1695,13 @@ const MOTIVOS = { 'Aun en espera': 'la espera aún no ha terminado.', 'Nada que 
   'Sin permiso o sin cupo': 'el juego no puede crear esos RBT ahora.', 'Temporada sin terminar': 'la temporada aún no ha terminado.', 'Faltan semanas jugadas': 'faltan semanas jugadas para esa medalla.', 'Ya la tienes': 'ya tienes esa medalla.',
   'INSUFFICIENT': 'el precio se ha movido más de un 1 %. Prueba otra vez.', 'insufficient funds': 'no tienes ETH de Sepolia suficiente. Es gratis: la guía explica cómo conseguirlo' };
 const motivo = x => { const k = Object.keys(MOTIVOS).find(m => x.includes(m)); return k ? MOTIVOS[k] : x; };
+// El motivo de un fallo viene codificado como texto dentro de returnData
+function razon(x) {
+  const h = x.returnData || '0x';
+  if (!h.startsWith('0x08c379a0')) return x.error?.message || 'Sin datos';
+  const n = Number(BigInt('0x' + h.slice(74, 138)));
+  return new TextDecoder().decode(new Uint8Array((h.slice(138, 138 + 2 * n).match(/../g) || []).map(b => parseInt(b, 16))));
+}
 async function revisar(tx, z) {
   if (paso.fase && !['revisar', 'fin', 'error'].includes(paso.fase)) return;
   const de = conectada.cuenta;
@@ -1631,16 +1710,33 @@ async function revisar(tx, z) {
   try {
     // Se fijan aqui destino, datos y valor: lo que se simula es lo que se envia
     tx = { ...tx, a: tx.a || JUEGO, valor: tx.valor || 0n, data: typeof tx.data === 'function' ? tx.data() : tx.data };
-    const lls = (tx.llamadas || [tx.data]).map(data => ({ from: de, to: tx.a, data, value: '0x' + tx.valor.toString(16) }));
+    if (tx.seguidas) {
+      tx.llamadas = tx.seguidas.map(x => ({ a: x.a, valor: x.valor, data: typeof x.data === 'function' ? x.data() : x.data }));
+      tx.valor = tx.llamadas.reduce((n, x) => n + x.valor, 0n);
+    } else if (tx.llamadas) tx.llamadas = tx.llamadas.map(data => ({ a: tx.a, valor: 0n, data }));
+    const lls = (tx.llamadas || [tx]).map(x => ({ from: de, to: x.a, data: x.data, value: '0x' + x.valor.toString(16) }));
+    if (tx.seguidas) {
+      // Cada paso depende del anterior: se prueban seguidos, en el mismo bloque, sin enviar nada
+      const [precio, saldo] = await rpc([['eth_gasPrice', []], ['eth_getBalance', [de, 'latest']]]);
+      if (BigInt(saldo) < tx.valor) throw new Error('insufficient funds');
+      const [[r]] = await rpc([['eth_simulateV1', [{ blockStateCalls: [{ calls: lls }] }, 'latest']]]);
+      if (r?.calls?.length !== lls.length) throw new Error('Respuesta incompleta');
+      const mal = r.calls.find(x => BigInt(x.status) !== 1n);
+      if (mal) throw new Error(razon(mal));
+      return lista(r.calls.reduce((n, x) => n + BigInt(x.gasUsed), 60000n) * BigInt(precio), BigInt(saldo));
+    }
     const [precio, saldo, ...res] = await rpc([['eth_gasPrice', []], ['eth_getBalance', [de, 'latest']], ...lls.flatMap(ll => [['eth_call', [ll, 'latest']], ['eth_estimateGas', [ll]]])]);
     const coste = lls.reduce((x, _, i) => x + BigInt(res[2 * i + 1]), 0n) * BigInt(precio);
-    if (paso !== este) return;
-    if (BigInt(saldo) < coste + tx.valor) throw new Error('no tienes ETH de Sepolia suficiente. Es gratis: la guía explica cómo conseguirlo');
-    poner({ fase: 'revisar', tx, de, msg: 'Simulada y funciona. Comisión de red aproximada: ' + (Number(coste) / 1e18).toLocaleString('es-ES', { maximumSignificantDigits: 2 }) + ' ETH de Sepolia, sin valor real. Una vez confirmada no se puede deshacer.' });
+    lista(coste, BigInt(saldo));
   } catch (err) {
     if (paso !== este) return;
     poner({ fase: 'error', msg: 'No se ha enviado nada. La comprobación ha fallado: ' + motivo(err.message) });
     if (tx.tipo === 'cobrar') cargar(); // puede que ya se hubiera cobrado desde otro sitio
+  }
+  function lista(coste, saldo) {
+    if (paso !== este) return;
+    if (saldo < coste + tx.valor) throw new Error('no tienes ETH de Sepolia suficiente. Es gratis: la guía explica cómo conseguirlo');
+    poner({ fase: 'revisar', tx, de, msg: 'Simulada y funciona. Comisión de red aproximada: ' + (Number(coste) / 1e18).toLocaleString('es-ES', { maximumSignificantDigits: 2 }) + ' ETH de Sepolia, sin valor real. Una vez confirmada no se puede deshacer.' });
   }
 }
 // Pide a la wallet una sola transaccion con todas las llamadas: o salen todas o ninguna. Devuelve la transaccion ya
@@ -1648,7 +1744,7 @@ async function revisar(tx, z) {
 async function enviarJuntas(w, de, tx) {
   const falla = msg => Object.assign(new Error(msg), { mio: true });
   const r = await w.p.request({ method: 'wallet_sendCalls', params: [{ version: '2.0.0', from: de, chainId: '0xaa36a7', atomicRequired: true,
-    calls: tx.llamadas.map(data => ({ to: tx.a, data, value: '0x0' })) }] });
+    calls: tx.llamadas.map(x => ({ to: x.a, data: x.data, value: '0x' + x.valor.toString(16) })) }] });
   const id = typeof r === 'string' ? r : r?.id;
   if (typeof id !== 'string' || !id) throw new Error('respuesta inesperada');
   poner({ fase: 'espera' });
@@ -1658,7 +1754,7 @@ async function enviarJuntas(w, de, tx) {
     try { e = await w.p.request({ method: 'wallet_getCallsStatus', params: [id] }); } catch {}
     const c = Number(e?.status);
     if (c >= 200 && c < 300 && e.receipts?.length) return e.receipts[e.receipts.length - 1].transactionHash;
-    if (c >= 400 && c < 500) throw falla('La wallet no ha podido enviarla. No se ha cobrado nada.');
+    if (c >= 400 && c < 500) throw falla('La wallet no ha podido enviarla. No se ha movido nada.');
     if (c >= 600) throw falla('No ha salido como se esperaba. Mira en tu wallet qué ha pasado antes de repetir.');
     if (c >= 500) throw falla('La transacción ha fallado en la red. Solo se ha gastado la comisión.');
   }
@@ -1686,7 +1782,10 @@ async function enviar() {
   } catch (err) {
     if (err?.mio) { poner({ fase: 'error', msg: err.message }); cargar(); return; } // se vuelve a leer, por si alguna ya estaba cobrada
     // Codigos con los que una wallet dice que no puede juntarlas, o que no se ha querido cambiar el tipo de cuenta
-    if (tx.llamadas && [4200, -32601, -32602, 5700, 5710, 5740, 5750, 5760].includes(err?.code)) return poner({ fase: 'error', msg: 'Tu wallet no ha juntado los cobros. No se ha enviado nada. Puedes cobrar semana a semana con el otro botón.' });
+    if (tx.llamadas && [4200, -32601, -32602, 5700, 5710, 5740, 5750, 5760].includes(err?.code)) {
+      if (tx.seguidas) porPasos = true;
+      return poner({ fase: 'error', msg: tx.seguidas ? 'Tu wallet no ha juntado los pasos. No se ha enviado nada. Puedes entrar paso a paso, con una firma en cada uno.' : 'Tu wallet no ha juntado los cobros. No se ha enviado nada. Puedes cobrar semana a semana con el otro botón.' });
+    }
     return poner({ fase: 'error', msg: err?.code === 4001 ? 'La has rechazado en la wallet. No se ha enviado nada.' : 'La wallet ha devuelto un error: ' + (err?.message || 'desconocido') + '. Mira en ella si llegó a enviarse antes de repetir.' });
   }
   poner({ fase: 'espera', hash });
