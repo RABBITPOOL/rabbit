@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rabbit: Conejos contra Liebres</title>
-<meta name="description" content="Elige bando, suma puntos y gana la semana. Un juego pixel art de dos bandos, gratis y sin dinero real, en la red de pruebas Sepolia.">
+<title>Rabbit: Rabbits vs Hares</title>
+<meta name="description" content="Pick a team, earn points and win the round. A free pixel art game with two teams and no real money, on the Sepolia test network.">
 <meta name="theme-color" content="#2a1410">
-<link rel="alternate" hreflang="es" href="https://rabbitpool.github.io/rabbit/">
-<link rel="alternate" hreflang="en" href="https://rabbitpool.github.io/rabbit/en/">
+<link rel="alternate" hreflang="es" href="https://rabbitpool.github.io/rabbit/es/">
+<link rel="alternate" hreflang="en" href="https://rabbitpool.github.io/rabbit/">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAALCAYAAABGbhwYAAAAdElEQVR4nGNggAItEYH/WiIC/3Hx4YL//379///v1/8wBch8BgYGBiYUHQtWMODioyrEA4hWiOFGdAxzI6OWiMD/qy+f4jVIW1wau9Xa4tIYbOLdiMtt//9+/f8gyB/uTsb/f79CQj9XDrv7Vv1luPbmAyMAXoFoUzEoRZQAAAAASUVORK5CYII=">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Rabbit: Conejos contra Liebres">
-<meta property="og:description" content="Elige bando, suma puntos y gana la semana. Un juego pixel art de dos bandos, gratis y sin dinero real, en la red de pruebas Sepolia.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Rabbit: Rabbits vs Hares">
+<meta property="og:description" content="Pick a team, earn points and win the round. A free pixel art game with two teams and no real money, on the Sepolia test network.">
 <meta property="og:url" content="https://rabbitpool.github.io/rabbit/">
-<meta property="og:image" content="https://rabbitpool.github.io/rabbit/portada.png">
-<meta property="og:image:alt" content="Una pradera en pixel art con conejos a un lado y liebres al otro">
+<meta property="og:image" content="https://rabbitpool.github.io/rabbit/cover.png">
+<meta property="og:image:alt" content="A pixel art meadow with rabbits on one side and hares on the other">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://ethereum-sepolia-rpc.publicnode.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <style>
@@ -73,7 +73,7 @@ button.sec{background:var(--papel2)}button:disabled{opacity:.55;cursor:default}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Propio del juego */
 section .cartel{font-size:clamp(14px,2.4vw,26px);scroll-margin-top:12px}
-.hola{background:var(--tierra2);padding:18px 0 8px}.caja a.boton{color:inherit}.eq p[id^=dep]:not(:empty)::after{content:" en juego"}.hola .caja{display:grid;grid-template-columns:1fr auto;gap:14px 30px;align-items:center}
+.hola{background:var(--tierra2);padding:18px 0 8px}.caja a.boton{color:inherit}.eq p[id^=dep]:not(:empty)::after{content:" in play"}.hola .caja{display:grid;grid-template-columns:1fr auto;gap:14px 30px;align-items:center}
 .eq p:empty{min-height:1.55em}.hola h2{font:400 clamp(30px,4vw,46px)/1 Pixel,ui-monospace,monospace;margin-bottom:8px}.hola p{max-width:62ch}
 .hola .atajos{margin:0;display:grid}.hola .boton{text-align:center}.boton.sec{background:var(--papel2)}
 /* Quien ya juega no necesita la bienvenida */
@@ -215,50 +215,50 @@ ol{list-style:none;margin:0;padding:0}
 </style>
 </head>
 <body>
-<header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Páginas"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a id="idioma" class="idioma" href="en/index.html" lang="en" hreflang="en" aria-label="English version">EN</a></nav></div></header>
-<div class="prueba"><p class="in"><b>Es una prueba en la red Sepolia, sin dinero real.</b> Ni su ETH ni los RBT tienen valor, y jugar no da derecho a nada. No envíes nunca dinero de verdad. El código no está auditado.</p></div>
-<div id="aviso" role="alert" hidden><div class="in"><span id="avisoT"></span><button id="reintentar" type="button">Reintentar</button></div></div>
+<header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Pages"><a href="#jugar">Play</a><a href="#intercambio">Swap</a><a href="#clasificacion">Ranking</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a id="idioma" class="idioma" href="es/index.html" lang="es" hreflang="es" aria-label="Versión en español">ES</a></nav></div></header>
+<div class="prueba"><p class="in"><b>This is a test on the Sepolia network, with no real money.</b> Neither its ETH nor RBT have any value, and playing gives you no rights to anything. Never send real money. The code is not audited.</p></div>
+<div id="aviso" role="alert" hidden><div class="in"><span id="avisoT"></span><button id="reintentar" type="button">Try again</button></div></div>
 <script>
 // Si la pagina llega a medias, el programa de abajo no arranca: se avisa y el boton la vuelve a cargar
 setTimeout(() => {
   if (window.rabbitListo) return;
-  document.getElementById('avisoT').textContent = 'La página está tardando o se ha cargado a medias. Vuelve a cargarla. Si sigue igual, actualiza el navegador o la app de tu wallet.';
+  document.getElementById('avisoT').textContent = 'The page is slow or only partly loaded. Reload it. If nothing changes, update your browser or your wallet app.';
   document.getElementById('reintentar').onclick = () => location.reload();
   document.getElementById('aviso').hidden = false;
 }, 8000);
 </script>
 
 <main>
-<section class="hola" data-vista="juego" aria-label="Qué es Rabbit"><div class="in"><div class="caja">
-  <div><h2>¿Conejos o Liebres?</h2><p>Elige bando, haz un depósito y suma puntos para los tuyos. El bando que gana la semana se lleva la mayor parte del premio en RBT, la moneda del juego. Aquí cada semana dura <span id="rH">1 día</span>.</p></div>
-  <div class="atajos"><a class="boton" href="#jugar">Quiero jugar</a><a class="boton sec" href="guia.html">Ver la guía</a></div>
+<section class="hola" data-vista="juego" aria-label="What Rabbit is"><div class="in"><div class="caja">
+  <div><h2>Rabbits or Hares?</h2><p>Pick a team, make a deposit and earn points for your side. The team that wins the round takes most of the prize in RBT, the game’s token. Each round lasts <span id="rH">1 day</span>.</p></div>
+  <div class="atajos"><a class="boton" href="#jugar">Play now</a><a class="boton sec" href="guide.html">Read guide</a></div>
 </div></div></section>
-<section class="hud" data-vista="juego clasificacion" aria-label="Marcador de la semana"><div class="in">
-  <div class="eq c"><i class="cara"></i><div><h2>Conejos</h2><div class="num" id="ptsC">–</div><p>puntos</p><p id="depC"></p></div></div>
-  <div class="reloj"><i class="ic"></i><b id="semana">Semana</b><div class="num" id="queda">--:--</div></div>
-  <div class="eq l"><div><h2>Liebres</h2><div class="num" id="ptsL">–</div><p>puntos</p><p id="depL"></p></div><i class="cara"></i></div>
+<section class="hud" data-vista="juego clasificacion" aria-label="Round scoreboard"><div class="in">
+  <div class="eq c"><i class="cara"></i><div><h2>Rabbits</h2><div class="num" id="ptsC">–</div><p>points</p><p id="depC"></p></div></div>
+  <div class="reloj"><i class="ic"></i><b id="semana">Round</b><div class="num" id="queda">--:--</div></div>
+  <div class="eq l"><div><h2>Hares</h2><div class="num" id="ptsL">–</div><p>points</p><p id="depL"></p></div><i class="cara"></i></div>
   <div class="barra" aria-hidden="true"><i class="c" id="ladoC" style="width:50%"></i><i class="l" id="ladoL" style="width:50%"></i></div>
 </div></section>
 <div data-vista="juego">
-<div class="campo"><canvas id="campo" role="img" aria-label="Pradera con un animal por cada jugador"></canvas><p class="suceso caja" id="suceso" role="status" hidden></p></div>
+<div class="campo"><canvas id="campo" role="img" aria-label="Meadow with one animal per player"></canvas><p class="suceso caja" id="suceso" role="status" hidden></p></div>
 <div class="hierba" aria-hidden="true"></div>
-<div class="suelo"><div class="in"><div class="caja"><b id="nC"></b><div><p id="leyenda">Contando los jugadores…</p><p id="estado" role="status">Leyendo Sepolia…</p></div><b id="nL"></b></div></div></div>
+<div class="suelo"><div class="in"><div class="caja"><b id="nC"></b><div><p id="leyenda">Counting players…</p><p id="estado" role="status">Reading Sepolia…</p></div><b id="nL"></b></div></div></div>
 
-<section class="band veredicto"><div class="in"><div class="caja"><i class="ic"></i><h2 id="veredicto">Cargando el marcador…</h2><div class="datosv"><p id="temporada"></p><p id="prevision"></p><p id="bonus"></p></div></div></div></section>
+<section class="band veredicto"><div class="in"><div class="caja"><i class="ic"></i><h2 id="veredicto">Loading the scoreboard…</h2><div class="datosv"><p id="temporada"></p><p id="prevision"></p><p id="bonus"></p></div></div></div></section>
 
 <section class="band"><div class="in">
-  <h2 class="cartel">Qué está pasando</h2>
-  <div class="caja"><ol id="tablon"></ol><button class="sec" id="masTablon" type="button" hidden>Ver más</button><p class="nota" id="tablonN">Leyendo lo que ha pasado…</p></div>
+  <h2 class="cartel">What’s happening</h2>
+  <div class="caja"><ol id="tablon"></ol><button class="sec" id="masTablon" type="button" hidden>See more</button><p class="nota" id="tablonN">Reading what has happened…</p></div>
 </div></section>
 
 <section class="band" id="jugar"><div class="in">
-  <h2 class="cartel">Juega</h2>
+  <h2 class="cartel">Play</h2>
   <div class="dos">
-    <div class="hueco" data-hueco="juego"><div class="caja con" id="cajaWallet"><i class="ic i-wallet"></i><div><h3>Tu wallet</h3><p class="nota">Conéctala y la página te lleva paso a paso. Si no tienes, empieza por la <a href="guia.html">guía</a>.</p>
-      <div class="atajos"><span id="conectar" class="atajos"></span><button class="sec" id="olvidar" type="button" hidden>Desconectar</button></div>
+    <div class="hueco" data-hueco="juego"><div class="caja con" id="cajaWallet"><i class="ic i-wallet"></i><div><h3>Your wallet</h3><p class="nota">Connect it and the page takes you step by step. If you don’t have one, start with the <a href="guide.html">guide</a>.</p>
+      <div class="atajos"><span id="conectar" class="atajos"></span><button class="sec" id="olvidar" type="button" hidden>Disconnect</button></div>
       <p class="nota" id="wEstado"></p></div></div></div>
-    <div class="caja con"><i class="ic i-lupa"></i><div><h3>Mira a un jugador</h3><p class="nota">Pega su dirección pública y verás cómo le va.</p>
-      <form id="buscar"><input id="direccion" aria-label="Dirección del jugador" placeholder="0x… dirección pública" autocomplete="off" spellcheck="false"><button class="sec">Ver jugador</button></form>
+    <div class="caja con"><i class="ic i-lupa"></i><div><h3>Look up a player</h3><p class="nota">Paste their public address to see how they’re doing.</p>
+      <form id="buscar"><input id="direccion" aria-label="Player address" placeholder="0x… public address" autocomplete="off" spellcheck="false"><button class="sec">See player</button></form>
       <p id="errj" role="alert"></p></div></div>
   </div>
   <div class="ficha caja" id="ficha" hidden>
@@ -266,7 +266,7 @@ setTimeout(() => {
     <dl class="datos" id="jDatos"></dl>
   </div>
   <div class="caja medallero" id="medallero" hidden>
-    <h3>Medalla de la temporada</h3>
+    <h3>Season medal</h3>
     <div class="dosm"><canvas class="medalla" id="mDibujo" aria-hidden="true"></canvas><div><b id="mCuenta"></b><div class="pasos" id="mBarra" aria-hidden="true"></div><p id="mTexto"></p><p class="nota" id="mNota"></p></div></div>
     <ul id="mTengo"></ul>
     <div class="zona" id="medalla" aria-live="polite" hidden></div>
@@ -278,53 +278,53 @@ setTimeout(() => {
   <div class="zona caja" id="retiro" aria-live="polite" hidden></div>
   <div class="zona caja" id="salida" aria-live="polite" hidden></div>
   </div>
-  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>Tú tienes el control.</b> Conectar la wallet solo le enseña a la página tu dirección pública, la que empieza por 0x. Cada transacción la apruebas tú. Rabbit nunca te pedirá claves ni tu frase de recuperación. Si la wallet te enseña un aviso, mira <a href="guia.html#avisos">qué comprobar</a>.</p></div>
+  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>You’re in control.</b> Connecting your wallet only shows the page your public address, the one that starts with 0x. You approve every transaction. Rabbit will never ask for your keys or your recovery phrase. If your wallet shows a warning, see <a href="guide.html#warnings">what to check</a>.</p></div>
 </div></section>
 
-<section class="band reglas"><div class="in"><h2 class="cartel">Cómo se juega</h2><ul>
-  <li class="caja"><i class="ic i-bandera"></i><h3>1. Elige bando</h3><p>Conejos o Liebres. Te quedas en él toda la temporada, que dura <span id="rS">13</span> semanas de juego. Para la siguiente puedes pedir el otro.</p></li>
-  <li class="caja"><i class="ic i-zanahoria"></i><h3>2. Suma puntos</h3><p>Deposita en el juego tu parte de la pool, que se mide en LP. Cada LP da 1 punto por hora. Al pedir la retirada deja de sumar, y lo recoges <span id="rE">1 día</span> después.</p></li>
-  <li class="caja"><i class="ic i-copa"></i><h3>3. Gana la semana</h3><p>Gana el bando con más puntos. El que lleva <span id="rN">2</span> derrotas seguidas o más cuenta un <span id="rB">10</span> % más, solo para decidir quién gana. El bando que gana más semanas es campeón de la temporada.</p></li>
-  <li class="caja"><i class="ic i-moneda"></i><h3>4. Cobra tu parte</h3><p>Se reparten hasta <span id="rR">100.000</span> RBT por semana: el <span id="rG">70</span> % para el bando ganador. El otro cobra según sus puntos, hasta un <span id="rT">30</span> %. Si empatan, mitad y mitad.</p></li>
+<section class="band reglas"><div class="in"><h2 class="cartel">How to play</h2><ul>
+  <li class="caja"><i class="ic i-bandera"></i><h3>1. Pick a team</h3><p>Rabbits or Hares. You stay on it for the whole season, which lasts <span id="rS">13</span> rounds. You can ask to switch for the next one.</p></li>
+  <li class="caja"><i class="ic i-zanahoria"></i><h3>2. Earn points</h3><p>Deposit your share of the pool, measured in LP, into the game. Each LP earns 1 point per hour. It stops earning when you request a withdrawal, and you collect it <span id="rE">1 day</span> later.</p></li>
+  <li class="caja"><i class="ic i-copa"></i><h3>3. Win the round</h3><p>The team with the most points wins. A team with <span id="rN">2</span> or more defeats in a row counts <span id="rB">10</span>% more, only to decide who wins. The team that wins the most rounds is the season champion.</p></li>
+  <li class="caja"><i class="ic i-moneda"></i><h3>4. Claim your share</h3><p>Up to <span id="rR">100,000</span> RBT are shared out per round: <span id="rG">70</span>% for the winning team. The other is paid according to its points, up to <span id="rT">30</span>%. If it’s a draw, half and half.</p></li>
 </ul>
-<div class="caja expo"><div class="par"><canvas class="medalla" id="xPlata" role="img" aria-label="Medalla de plata de los Conejos"></canvas><canvas class="medalla" id="xOro" role="img" aria-label="Medalla de oro de las Liebres campeonas"></canvas></div>
-<div><h3>Medallas de temporada</h3><p>Juega <span id="rM">7</span> semanas de la temporada, seguidas o no, y al acabar recoges una medalla de recuerdo. Es de plata, o de oro si tu bando es campeón. No se puede vender ni pasar a otra wallet, y no da RBT ni ventajas.</p></div></div>
-<a class="boton sec" href="documentos.html#reglas">Ver todas las reglas</a></div></section>
+<div class="caja expo"><div class="par"><canvas class="medalla" id="xPlata" role="img" aria-label="Silver medal of the Rabbits"></canvas><canvas class="medalla" id="xOro" role="img" aria-label="Gold medal of the champion Hares"></canvas></div>
+<div><h3>Season medals</h3><p>Play <span id="rM">7</span> rounds of the season, in a row or not, and collect a keepsake medal when it ends. It’s silver, or gold if your team is the champion. It can’t be sold or moved to another wallet, and it gives no RBT and no advantage.</p></div></div>
+<a class="boton sec" href="docs.html#rules">See all the rules</a></div></section>
 
 <section class="band"><div class="in">
-  <h2 class="cartel">Semanas anteriores</h2><div class="caja tras"><ol id="hist"></ol><p class="nota" id="histN"></p></div>
-  <div id="campeones" hidden><h2 class="cartel" style="margin-top:44px">Campeones de temporada</h2><div class="caja tras"><ol id="campL"></ol></div></div>
+  <h2 class="cartel">Previous rounds</h2><div class="caja tras"><ol id="hist"></ol><p class="nota" id="histN"></p></div>
+  <div id="campeones" hidden><h2 class="cartel" style="margin-top:44px">Season champions</h2><div class="caja tras"><ol id="campL"></ol></div></div>
 </div></section>
 </div>
 
 <div data-vista="intercambio" hidden>
 <section class="band"><div class="in">
-  <h2 class="cartel">Intercambio</h2>
+  <h2 class="cartel">Swap</h2>
   <div class="dos">
     <div class="caja">
-      <div class="lado"><label for="cantidad">Das</label>
-        <div class="fila"><input id="cantidad" inputmode="decimal" autocomplete="off" value="0,0001"><b id="monedaDa">ETH</b></div>
-        <div class="pies"><span id="saldoDa"></span><button class="sec" id="todoRbt" type="button" hidden>Todo</button></div></div>
-      <button class="girar" id="girar" type="button">Dar la vuelta</button>
-      <div class="lado"><span class="t">Recibes, más o menos</span>
+      <div class="lado"><label for="cantidad">You give</label>
+        <div class="fila"><input id="cantidad" inputmode="decimal" autocomplete="off" value="0.0001"><b id="monedaDa">ETH</b></div>
+        <div class="pies"><span id="saldoDa"></span><button class="sec" id="todoRbt" type="button" hidden>All</button></div></div>
+      <button class="girar" id="girar" type="button">Switch direction</button>
+      <div class="lado"><span class="t">You get, roughly</span>
         <div class="fila"><output id="recibes" for="cantidad">–</output><b id="monedaRe">RBT</b></div>
         <div class="pies"><span id="saldoRe"></span></div></div>
       <p id="cambioT" role="status"></p>
       <dl class="cuentas" id="cuentas" hidden>
-        <div><dt>Mínimo que aceptas</dt><dd id="cMin"></dd></div>
-        <div><dt>Comisión de la pool, 0,3 %</dt><dd id="cCom"></dd></div>
-        <div><dt>Diferencia con el precio actual</dt><dd id="cPeor"></dd></div>
+        <div><dt>Minimum you accept</dt><dd id="cMin"></dd></div>
+        <div><dt>Pool fee, 0.3%</dt><dd id="cCom"></dd></div>
+        <div><dt>Difference from current price</dt><dd id="cPeor"></dd></div>
       </dl>
       <div class="zona" id="cambio" aria-live="polite" hidden></div>
-      <p class="nota" id="cambioN">Conecta tu wallet para poder cambiar.</p>
+      <p class="nota" id="cambioN">Connect your wallet to swap.</p>
     </div>
     <div class="apila">
       <div class="hueco" data-hueco="intercambio"></div>
-      <div class="caja"><h3>Cómo está la pool</h3><dl class="cuentas">
-        <div><dt>Precio</dt><dd id="pPrecio">–</dd></div>
-        <div><dt>ETH en la pool</dt><dd id="pEth">–</dd></div>
-        <div><dt>RBT en la pool</dt><dd id="pRbt">–</dd></div>
-      </dl><p class="nota">La pool es el fondo común con el que se cambia una moneda por otra. Cuanto más cambias de una vez, peor precio te toca.</p></div>
+      <div class="caja"><h3>The pool right now</h3><dl class="cuentas">
+        <div><dt>Price</dt><dd id="pPrecio">–</dd></div>
+        <div><dt>ETH in the pool</dt><dd id="pEth">–</dd></div>
+        <div><dt>RBT in the pool</dt><dd id="pRbt">–</dd></div>
+      </dl><p class="nota">The pool is the shared fund used to swap one token for the other. The more you swap at once, the worse the price you get.</p></div>
     </div>
   </div>
 </div></section>
@@ -332,32 +332,32 @@ setTimeout(() => {
 
 <div data-vista="clasificacion" hidden>
 <section class="band"><div class="in">
-  <h2 class="cartel">Clasificación</h2>
+  <h2 class="cartel">Ranking</h2>
   <div class="dos">
-    <div class="caja puesto"><div class="num" id="miPuesto"></div><div><h3 id="miTitulo">Tu puesto</h3><p class="nota" id="miTexto"></p></div></div>
+    <div class="caja puesto"><div class="num" id="miPuesto"></div><div><h3 id="miTitulo">Your position</h3><p class="nota" id="miTexto"></p></div></div>
     <div class="hueco" data-hueco="clasificacion"></div>
   </div>
   <div class="caja" style="margin-top:26px">
     <div class="filtros">
-      <div class="atajos" role="group" aria-label="Qué puntos se cuentan"><button type="button" data-modo="semana" aria-pressed="true">Esta semana</button><button type="button" data-modo="total" aria-pressed="false">Desde el principio</button></div>
-      <div class="atajos" role="group" aria-label="Qué bando se ve"><button type="button" data-bando="0" aria-pressed="true">Todos</button><button type="button" data-bando="1" aria-pressed="false">Conejos</button><button type="button" data-bando="2" aria-pressed="false">Liebres</button></div>
+      <div class="atajos" role="group" aria-label="Which points count"><button type="button" data-modo="semana" aria-pressed="true">This round</button><button type="button" data-modo="total" aria-pressed="false">Since the start</button></div>
+      <div class="atajos" role="group" aria-label="Which team is shown"><button type="button" data-bando="0" aria-pressed="true">All</button><button type="button" data-bando="1" aria-pressed="false">Rabbits</button><button type="button" data-bando="2" aria-pressed="false">Hares</button></div>
     </div>
-    <table class="tabla" id="tabla" hidden><thead><tr><th scope="col">Puesto</th><th scope="col">Jugador</th><th scope="col">Puntos</th><th scope="col" class="d">Depósito</th><th scope="col" class="d">Premio previsto</th></tr></thead><tbody id="filas"></tbody></table>
-    <p class="nota" id="clasN" role="status">Contando los jugadores…</p>
+    <table class="tabla" id="tabla" hidden><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th><th scope="col" class="d">Deposit</th><th scope="col" class="d">Expected prize</th></tr></thead><tbody id="filas"></tbody></table>
+    <p class="nota" id="clasN" role="status">Counting players…</p>
   </div>
 </div></section>
 </div>
 </main>
 <dialog class="escena" id="escena" aria-labelledby="eTitulo">
-  <canvas id="eCampo" role="img" aria-label="Pradera al cerrar la semana"></canvas>
+  <canvas id="eCampo" role="img" aria-label="Meadow at the end of the round"></canvas>
   <div class="txt"><h2 id="eTitulo"></h2><p id="ePuntos"></p><p id="eTuyo"></p><p class="nota" id="eMas"></p>
-    <div class="atajos"><button id="eImagen" type="button">Guardar imagen</button><a class="boton sec" id="eX" target="_blank" rel="noopener noreferrer">Escribir en X</a><button class="sec" id="eCerrar" type="button">Cerrar</button></div>
+    <div class="atajos"><button id="eImagen" type="button">Save image</button><a class="boton sec" id="eX" target="_blank" rel="noopener noreferrer">Post on X</a><button class="sec" id="eCerrar" type="button">Close</button></div>
     <p class="nota" id="eAviso" role="status"></p></div>
 </dialog>
 <footer class="pie"><div class="in">
-<nav aria-label="Pie de página"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a href="documentos.html#tokenomics">Tokenomics</a><a href="documentos.html#ruta">Hoja de ruta</a><a href="documentos.html#contratos">Contratos</a><a href="documentos.html#seguridad">Seguridad</a></nav>
-<p>Contacto: <a href="mailto:rabbitpool@proton.me">rabbitpool@proton.me</a>. En X: <a href="https://x.com/RabbitpoolPlay" target="_blank" rel="noopener noreferrer">@RabbitpoolPlay</a>. Para preguntar: <a href="https://discord.gg/XKu2xuDTCw" target="_blank" rel="noopener noreferrer">Discord de Rabbit</a></p>
-<p>Red de pruebas Sepolia, sin dinero real. En esta prueba cada semana dura <span id="rD">1 día</span>.</p><p id="contratos"></p>
+<nav aria-label="Footer"><a href="#jugar">Play</a><a href="#intercambio">Swap</a><a href="#clasificacion">Ranking</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a href="docs.html#tokenomics">Tokenomics</a><a href="docs.html#roadmap">Roadmap</a><a href="docs.html#contracts">Contracts</a><a href="docs.html#security">Security</a></nav>
+<p>Contact: <a href="mailto:rabbitpool@proton.me">rabbitpool@proton.me</a>. On X: <a href="https://x.com/RabbitpoolPlay" target="_blank" rel="noopener noreferrer">@RabbitpoolPlay</a>. Questions? <a href="https://discord.gg/XKu2xuDTCw" target="_blank" rel="noopener noreferrer">Rabbit Discord</a></p>
+<p>Sepolia test network, no real money. In this test each round lasts <span id="rD">1 day</span>.</p><p id="contratos"></p>
 </div></footer>
 
 <script id="pradera">
@@ -419,7 +419,7 @@ const Pradera = (() => {
     memo.set(k, c); return c;
   }
   // Letras minimas para el cartel del bando vacio
-  const VEN = ['X.X XXX X.X X', 'X.X X.. XXX X', 'X.X XX. XXX X', 'X.X X.. XXX .', '.X. XXX X.X X'];
+  const VEN = ['..X XXX XXX X.X', '..X X.X .X. XXX', '..X X.X .X. XXX', 'X.X X.X .X. X.X', 'XXX XXX XXX X.X']; // JOIN
   const azar = s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, ((s ^ s >>> 13) >>> 0) / 4294967296);
   const PASO_X = 14, PASO_Y = 8, REDONDOS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 5000, 10000];
 
@@ -537,7 +537,7 @@ const Pradera = (() => {
       if (puesto) for (const b of [0, 1]) if (!n[b]) {
         const x = Math.round(W * (b ? .75 : .25)) - 11, y = hz + Math.max(4, Math.round((H - hz) * .5) - 16), q = (c, u, v, a, h) => { g.fillStyle = c; g.fillRect(x + u, y + v, a, h); };
         q(b ? '#1d5c34' : '#4c9128', 5, 24, 12, 2); q('#2a1410', 8, 13, 6, 12); q('#a56c36', 9, 13, 4, 11); q('#2a1410', -1, 0, 25, 13); q('#e8b777', 0, 1, 23, 11); q('#c98b4e', 0, 11, 23, 1);
-        VEN.forEach((f, j) => [...f].forEach((c, i) => { if (c === 'X') q('#2a1410', 5 + i, 4 + j, 1, 1); }));
+        VEN.forEach((f, j) => [...f].forEach((c, i) => { if (c === 'X') q('#2a1410', 4 + i, 4 + j, 1, 1); }));
       }
       // Mariposas de dia y luciernagas de noche
       if (!quieto.matches) for (let i = 0; i < 3; i++) {
@@ -736,14 +736,14 @@ const RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
 const MAX_SEMANAS = 200n, SEL_CATCHUP = '7503a52c';
 
 const $ = id => document.getElementById(id);
-const NOMBRE = ['Empate', 'Conejos', 'Liebres'], CLASE = ['', 'c', 'l'];
+const NOMBRE = ['Draw', 'Rabbits', 'Hares'], CLASE = ['', 'c', 'l'];
 const pon = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
 const el = (tag, cls, txt) => { const x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; };
-const f = (n, d = 2) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+const f = (n, d = 2) => n.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
 const uds = x => Number(x) / 1e18;
 const pts = x => Number(x) / 3.6e21; // el contrato guarda LP x segundo
 const pc = (a, b) => b ? Number(a * 10000n / b) / 100 : 0;
-const dur = s => s % 86400 === 0 ? (s === 86400 ? '1 día' : s / 86400 + ' días') : s % 3600 === 0 ? (s === 3600 ? '1 hora' : s / 3600 + ' horas') : Math.round(s / 60) + ' minutos';
+const dur = s => s % 86400 === 0 ? (s === 86400 ? '1 day' : s / 86400 + ' days') : s % 3600 === 0 ? (s === 3600 ? '1 hour' : s / 3600 + ' hours') : Math.round(s / 60) + ' minutes';
 
 // ---- Lectura de la red ----
 const num = n => n.toString(16).padStart(64, '0'), dir = a => a.slice(2).toLowerCase().padStart(64, '0');
@@ -752,13 +752,13 @@ async function rpc(lista, admiteNulo) {
     body: JSON.stringify(lista.map(([method, params], id) => ({ jsonrpc: '2.0', id, method, params }))) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const js = await r.json();
-  if (!Array.isArray(js)) throw new Error('Respuesta inesperada');
+  if (!Array.isArray(js)) throw new Error('Unexpected response');
   const out = Array(lista.length);
-  for (const x of js) { if (x.error || (x.result == null && !admiteNulo)) throw new Error(x.error?.message || 'Sin datos'); out[x.id] = x.result; }
-  if (js.length !== lista.length) throw new Error('Respuesta incompleta');
+  for (const x of js) { if (x.error || (x.result == null && !admiteNulo)) throw new Error(x.error?.message || 'No data'); out[x.id] = x.result; }
+  if (js.length !== lista.length) throw new Error('Incomplete response');
   return out;
 }
-const palabras = h => { if (h.length < 66) throw new Error('El contrato no responde'); return h.slice(2).match(/.{64}/g).map(x => BigInt('0x' + x)); };
+const palabras = h => { if (h.length < 66) throw new Error('The contract is not responding'); return h.slice(2).match(/.{64}/g).map(x => BigInt('0x' + x)); };
 async function leer(llamadas, bloque) {
   const out = [];
   for (let i = 0; i < llamadas.length; i += 90)
@@ -774,18 +774,18 @@ let fijas = { a: '', semanas: new Map() }; // semanas de un jugador que ya no pu
 const ahora = () => BigInt(Math.floor(Date.now() / 1000) + desfase);
 
 async function leerJuego() {
-  if (![RBT, POOL, JUEGO].every(a => /^0x[0-9a-fA-F]{40}$/.test(a))) throw new Error('faltan las direcciones del despliegue nuevo');
+  if (![RBT, POOL, JUEGO].every(a => /^0x[0-9a-fA-F]{40}$/.test(a))) throw new Error('the addresses of the new deployment are missing');
   const [red, b] = await rpc([['eth_chainId', []], ['eth_getBlockByNumber', ['latest', false]]]);
-  if (BigInt(red) !== 11155111n) throw new Error('La red no es Sepolia');
+  if (BigInt(red) !== 11155111n) throw new Error('The network is not Sepolia');
   const g = d => [JUEGO, d];
   const r = await leer([g('0x78e97925'), g('0x57d775f8'), g('0xda0adedf'), g('0x204552ff'), g('0xfc60e8ce'), g('0xad470a60'),
     g('0xc7205973' + num(1)), g('0xc7205973' + num(2)), g('0x3b345b12' + num(1)), g('0x3b345b12' + num(2)),
     g('0xb6425fcb'), g('0x6b3ba233'), g('0xf920a94d'), g('0xc9e0706c'), g('0x8dd8e06f'), g('0x313c06a0'), g('0x18f7d862'), g('0x2cf5c0f4')], b.number);
   const par = await leer([[POOL, '0x0dfe1681'], [POOL, '0xd21220a7'], [ROUTER, '0xad5c4648'], [POOL, '0x0902f1ac']], b.number);
-  if (par[3].length < 2) throw new Error('la pool no ha dado sus reservas');
+  if (par[3].length < 2) throw new Error('the pool did not return its reserves');
   const rbtPrimero = par[0][0] === BigInt(RBT), weth = par[2][0]; // Uniswap ordena los dos tokens por direccion
-  if (par[rbtPrimero ? 1 : 0][0] !== weth || par[rbtPrimero ? 0 : 1][0] !== BigInt(RBT)) throw new Error('la pool no es la de ETH y RBT de Uniswap');
-  if (r[15][0] !== BigInt(POOL) || r[16][0] !== BigInt(RBT)) throw new Error('las tres direcciones no son del mismo despliegue');
+  if (par[rbtPrimero ? 1 : 0][0] !== weth || par[rbtPrimero ? 0 : 1][0] !== BigInt(RBT)) throw new Error('this is not the Uniswap ETH/RBT pool');
+  if (r[15][0] !== BigInt(POOL) || r[16][0] !== BigInt(RBT)) throw new Error('the three addresses are not from the same deployment');
   const eq = ([dep, puntos, ult]) => ({ dep, puntos, ult });
   const e = { bloque: b.number, hora: Number(BigInt(b.timestamp)), inicio: r[0][0], duracion: r[1][0], semanal: r[2][0], cerradas: r[3][0],
     perdedor: Number(r[4][0]), racha: r[5][0], c: eq(r[6]), l: eq(r[7]), fotoC: r[8][0], fotoL: r[9][0],
@@ -834,7 +834,7 @@ async function leerMedallas(e, a) {
   const g = d => [MEDALLAS, d];
   if (!med.vale) {
     const [[juego], [semanas], [lp]] = await leer([g('0xc3fe3e28'), g('0x26b0916e'), g('0xcb1c2b5c')], e.bloque);
-    if (juego !== BigInt(JUEGO) || Number(semanas) !== Medallas.MIN_SEMANAS || lp !== Medallas.MIN_LP) throw new Error('las medallas no son de este juego');
+    if (juego !== BigInt(JUEGO) || Number(semanas) !== Medallas.MIN_SEMANAS || lp !== Medallas.MIN_LP) throw new Error('the medals are not from this game');
     med.vale = true;
   }
   if (a) {
@@ -860,7 +860,7 @@ async function leerMedallasDeTodos(e) {
     n = med.leidas = ns.at(-1);
   }
 }
-const nombreMedalla = x => 'Medalla de la temporada ' + (x.temporada + 1n) + ', ' + NOMBRE[x.b] + (x.oro ? ', campeones' : '');
+const nombreMedalla = x => 'Medal for season ' + (x.temporada + 1n) + ', ' + NOMBRE[x.b] + (x.oro ? ', champions' : '');
 const retratoMedalla = x => { const c = el('canvas', 'medalla'); Medallas.dibujar(c, x.b, x.oro, x.temporada + 1n); c.setAttribute('role', 'img'); c.setAttribute('aria-label', nombreMedalla(x)); c.title = nombreMedalla(x); return c; };
 let medallasPintadas = '';
 function medallero(m, t) {
@@ -873,13 +873,13 @@ function medallero(m, t) {
     medallasPintadas = clave;
     Medallas.dibujar($('mDibujo'), J.bando, false, k + 1n); $('mDibujo').classList.toggle('falta', !tiene);
     $('mBarra').replaceChildren(...Array.from({ length: min }, (_, i) => el('i', i < n ? 'ya' : i === n && luego && !hoy ? 'hoy' : '')));
-    $('mTengo').replaceChildren(...lista.map(x => { const li = el('li'); li.append(retratoMedalla(x), el('span', '', x.oro ? 'Campeones' : NOMBRE[x.b])); return li; }));
+    $('mTengo').replaceChildren(...lista.map(x => { const li = el('li'); li.append(retratoMedalla(x), el('span', '', x.oro ? 'Champions' : NOMBRE[x.b])); return li; }));
   }
-  pon('mCuenta', 'Temporada ' + (k + 1n) + ': ' + Math.min(n, min) + ' de ' + min + ' semanas jugadas');
-  pon('mTexto', tiene ? '¡Conseguida! Se podrá recoger cuando acabe la temporada, el ' + fecha(m.finTemporada) + '.'
-    : !llega ? 'Esta temporada ya no da tiempo a conseguirla. La siguiente empieza el ' + fecha(m.finTemporada) + '.'
-    : (n === min - 1 ? 'Falta 1 semana.' : 'Faltan ' + (min - n) + ' semanas.') + (hoy ? ' La de ahora ya cuenta.' : luego ? ' La de ahora contará si el depósito sigue dentro.' : ' La de ahora no llega al mínimo con este depósito.'));
-  pon('mNota', 'Una semana cuenta con ' + f(pts(Medallas.MIN_LP * E.duracion)) + ' puntos: lo que dan ' + f(uds(Medallas.MIN_LP)) + ' LP durante la semana entera. Si el bando es campeón, la medalla es de oro.');
+  pon('mCuenta', 'Season ' + (k + 1n) + ': ' + Math.min(n, min) + ' of ' + min + ' rounds played');
+  pon('mTexto', tiene ? 'You’ve earned it! You can collect it when the season ends, on ' + fecha(m.finTemporada) + '.'
+    : !llega ? 'There’s no time left to earn it this season. The next one starts on ' + fecha(m.finTemporada) + '.'
+    : (n === min - 1 ? '1 round to go.' : (min - n) + ' rounds to go.') + (hoy ? ' The current one already counts.' : luego ? ' The current one will count if the deposit stays in.' : ' The current one won’t reach the minimum with this deposit.'));
+  pon('mNota', 'A round counts with ' + f(pts(Medallas.MIN_LP * E.duracion)) + ' points: what you get from ' + f(uds(Medallas.MIN_LP)) + ' LP over the whole round. If the team is the champion, the medal is gold.');
   // Recoger: solo de temporadas acabadas, con el contrato leido despues del ultimo cambio
   let op = null;
   if (med.vale && med.mias?.a === J.a && mia()) {
@@ -887,9 +887,9 @@ function medallero(m, t) {
     if (ts.length) {
       const x = ts[0], b = J.bandos.get(x) || 0, oro = m.temporadas.get(x).campeon === b;
       // El contrato cierra 20 semanas como mucho en cada llamada. Si hay mas, el boton para cerrarlas sale en la zona de cobrar
-      if (b && E.cerradas + TOPE >= (x + 1n) * S) op = { a: MEDALLAS, data: '0x379607f5' + num(x), boton: 'Recoger la medalla de la temporada ' + (x + 1n), hecho: 'Medalla recogida. Ya está en tu wallet.', b, oro, x,
-        texto: 'Crea en tu wallet la medalla de la temporada ' + (x + 1n) + ', de ' + (b === 1 ? 'los Conejos' : 'las Liebres') + (oro ? ', de oro por ser campeones' : '') + '. No se puede vender ni pasar a otra wallet, y no da RBT. No mueve tu depósito ni tus tokens: solo pagas la comisión de la red.' };
-      else op = { texto: 'Tienes una medalla por recoger. Antes hay que cerrar semanas atrasadas, con el botón de más abajo.' };
+      if (b && E.cerradas + TOPE >= (x + 1n) * S) op = { a: MEDALLAS, data: '0x379607f5' + num(x), boton: 'Collect the medal for season ' + (x + 1n), hecho: 'Medal collected. It’s in your wallet now.', b, oro, x,
+        texto: 'Creates in your wallet the medal for season ' + (x + 1n) + ', for ' + (b === 1 ? 'the Rabbits' : 'the Hares') + (oro ? ', gold for being champions' : '') + '. It can’t be sold or moved to another wallet, and it gives no RBT. It doesn’t move your deposit or your tokens: you only pay the network fee.' };
+      else op = { texto: 'You have a medal to collect. First, some past rounds need closing, with the button further down.' };
     }
   }
   zona('medalla', op ? op.texto + (op.boton || '') : '', () => op.boton ? [retratoMedalla({ temporada: op.x, b: op.b, oro: op.oro }), bot(op.boton, () => revisar(op, 'medalla'))] : [el('p', '', op.texto)]);
@@ -944,7 +944,7 @@ async function contar(e) {
     const vistos = eventos.filter(x => x.b <= fin);
     hasta = Math.max(BLOQUE_JUEGO - 1, fin - REPASO); eventos = eventos.filter(x => x.b <= hasta);
     // Si algun bando no cuadra con sus depositos en el contrato, faltan eventos: se empieza de cero en vez de ensenar un numero falso
-    if (suma[0] || suma[1] !== m.depC || suma[2] !== m.depL) { eventos = []; hasta = BLOQUE_JUEGO - 1; throw new Error('el recuento no cuadra'); }
+    if (suma[0] || suma[1] !== m.depC || suma[2] !== m.depL) { eventos = []; hasta = BLOQUE_JUEGO - 1; throw new Error('the count does not add up'); }
     gente = [...g].filter(([, j]) => j.dep > 0n); falloGente = false;
     try { contarNovedades(e, m, vistos); } catch {}
     if (vista === 'clasificacion') await leerClasificacion(e, g, m);
@@ -969,17 +969,17 @@ async function leerClasificacion(e, g, m) {
     // La suma de los jugadores tiene que dar justo los puntos de cada bando en el contrato. Si no, no se ensena
     const suma = [0n, 0n, 0n];
     for (const j of filas) suma[bandoDe(j.bandos, m.temporada)] += Juego.puntosJugador(e, j, m.actual, t);
-    if (todos <= MAX_LEIDOS && (suma[1] !== m.c || suma[2] !== m.l)) { puntosDe.clear(); throw new Error('los puntos no cuadran'); }
+    if (todos <= MAX_LEIDOS && (suma[1] !== m.c || suma[2] !== m.l)) { puntosDe.clear(); throw new Error('the points do not add up'); }
     clas = { filas, todos }; falloClas = false;
   } catch { falloClas = true; }
 }
 const orden = (a, b) => a.p < b.p ? 1 : a.p > b.p ? -1 : a.a < b.a ? -1 : 1;
 function clasificacion(m, t) {
   if (vista !== 'clasificacion') return;
-  const mi = jugador.toLowerCase(), semana = modo === 'semana', soy = mia() ? 'Tu wallet' : 'La dirección que miras';
+  const mi = jugador.toLowerCase(), semana = modo === 'semana', soy = mia() ? 'Your wallet' : 'The address you’re viewing';
   if (!clas) {
-    pon('clasN', falloClas || falloGente ? 'Ahora mismo no se puede leer la clasificación. Se vuelve a intentar sola cada pocos segundos.' : 'Contando los jugadores…');
-    pon('miPuesto', ''); pon('miTexto', mi ? 'Buscando el puesto…' : 'Conecta tu wallet y aquí verás en qué puesto vas.');
+    pon('clasN', falloClas || falloGente ? 'The ranking can’t be read right now. The page tries again every few seconds.' : 'Counting players…');
+    pon('miPuesto', ''); pon('miTexto', mi ? 'Finding the position…' : 'Connect your wallet to see your position here.');
     return;
   }
   const todas = clas.filas.map(j => ({ ...j, b: bandoDe(j.bandos, m.temporada), p: semana ? Juego.puntosJugador(E, j, m.actual, t) : j.puntos + (t > j.ult ? j.dep * (t - j.ult) : 0n) })).filter(j => j.b && j.p > 0n).sort(orden);
@@ -995,7 +995,7 @@ function clasificacion(m, t) {
     $('filas').replaceChildren(...ver.map(j => {
       const tr = el('tr', j.a === mi ? 'yo' : ''), quien = el('div', 'quien'), cara = el('canvas'), txt = el('div'), code = el('code', '', j.a.slice(0, 6) + '…' + j.a.slice(-4)), c = [el('td'), el('td'), el('td', 'p'), el('td', 'd'), el('td', 'd')];
       cara.setAttribute('aria-hidden', 'true'); Pradera.retrato(cara, j.b - 1); code.title = j.a;
-      txt.append(code, el('span', 'q ' + CLASE[j.b], j.a === mi && mia() ? NOMBRE[j.b] + ', eres tú' : NOMBRE[j.b])); txt.append(filaMedallas(j.a)); quien.append(cara, txt);
+      txt.append(code, el('span', 'q ' + CLASE[j.b], j.a === mi && mia() ? NOMBRE[j.b] + ', that’s you' : NOMBRE[j.b])); txt.append(filaMedallas(j.a)); quien.append(cara, txt);
       c[0].append(el('span', 'pu')); c[1].append(quien); c[4].hidden = !semana; tr.append(...c); return tr;
     }));
   }
@@ -1006,22 +1006,22 @@ function clasificacion(m, t) {
     if (semana) poner(c[4], f(uds(Juego.premio(E, j.b, { n: m.actual, c: m.finalC, l: m.finalL, gana: m.ganaFinal }, Juego.puntosJugador(E, j, m.actual, m.fin)))) + ' RBT');
   });
   $('tabla').hidden = !ver.length;
-  pon('clasN', (!lista.length ? (semana ? 'Todavía no hay nadie con puntos esta semana.' : 'Todavía no hay nadie con puntos.') : (semana ? 'Los puntos de la semana vuelven a cero cuando empieza la siguiente.' + ($('tabla').querySelector('th:last-child').offsetWidth ? ' El premio previsto cuenta con que nadie mueva su depósito.' : '') : 'Suma los puntos de todas las semanas de este juego, aunque ya se hayan cobrado los premios. El bando es el de ahora.'))
-    + (lista.length > MAX_FILAS ? ' Se ven los ' + MAX_FILAS + ' primeros de ' + f(lista.length, 0) + '.' : '') + (clas.todos > MAX_LEIDOS ? ' Hay ' + f(clas.todos, 0) + ' wallets y solo se cuentan las ' + MAX_LEIDOS + ' con más depósito.' : '')
-    + ' Cada fila es una wallet, y una persona puede tener varias.' + (falloClas || falloGente ? ' Ahora mismo no se puede actualizar, así que puede faltar algún cambio reciente.' : ''));
+  pon('clasN', (!lista.length ? (semana ? 'Nobody has points this round yet.' : 'Nobody has points yet.') : (semana ? 'Round points go back to zero when the next round starts.' + ($('tabla').querySelector('th:last-child').offsetWidth ? ' The expected prize assumes nobody moves their deposit.' : '') : 'Adds up the points from every round of this game, even if the prizes have been claimed. The team shown is the current one.'))
+    + (lista.length > MAX_FILAS ? ' Showing the first ' + MAX_FILAS + ' out of ' + f(lista.length, 0) + '.' : '') + (clas.todos > MAX_LEIDOS ? ' There are ' + f(clas.todos, 0) + ' wallets and only these are counted: the ' + MAX_LEIDOS + ' with the largest deposits.' : '')
+    + ' Each row is a wallet, and one person can have several.' + (falloClas || falloGente ? ' It can’t be updated right now, so a recent change may be missing.' : ''));
   const yo = general.find(j => j.a === mi);
-  pon('miTitulo', mi && !mia() ? 'El puesto que miras' : 'Tu puesto');
-  pon('miPuesto', yo ? yo.n + '.º' : '');
-  if (!mi) return pon('miTexto', 'Conecta tu wallet y aquí verás en qué puesto vas.');
-  if (!yo) return pon('miTexto', soy + (semana ? ' no tiene puntos esta semana.' : ' no tiene puntos en este juego.') + ' Se consiguen depositando en la página Jugar.');
+  pon('miTitulo', mi && !mia() ? 'The position you’re viewing' : 'Your position');
+  pon('miPuesto', yo ? '#' + yo.n : '');
+  if (!mi) return pon('miTexto', 'Connect your wallet to see your position here.');
+  if (!yo) return pon('miTexto', soy + (semana ? ' has no points this round.' : ' has no points in this game.') + ' You earn them by depositing on the Play page.');
   const suyos = todas.filter(j => j.b === yo.b), enBando = numerar(suyos).find(j => j.a === mi).n, delante = general.filter(j => j.p > yo.p).pop(), detras = general.find(j => j.p < yo.p);
-  pon('miTexto', 'De ' + f(general.length, 0) + (general.length === 1 ? ' wallet' : ' wallets') + ' con puntos. En ' + (yo.b === 1 ? 'los Conejos' : 'las Liebres') + ', ' + enBando + '.º de ' + f(suyos.length, 0) + '. '
-    + (delante ? 'Faltan ' + f(pts(delante.p - yo.p)) + ' puntos para alcanzar el puesto ' + delante.n + '.' : detras ? 'Va en cabeza, con ' + f(pts(yo.p - detras.p)) + ' puntos de ventaja.' : 'Va en cabeza.'));
+  pon('miTexto', 'Out of ' + f(general.length, 0) + (general.length === 1 ? ' wallet' : ' wallets') + ' with points. Among ' + (yo.b === 1 ? 'the Rabbits' : 'the Hares') + ', #' + enBando + ' of ' + f(suyos.length, 0) + '. '
+    + (delante ? 'Needs ' + f(pts(delante.p - yo.p)) + ' more points to reach position ' + delante.n + '.' : detras ? 'In the lead, ' + f(pts(yo.p - detras.p)) + ' points ahead.' : 'In the lead.'));
 }
 const prado = Pradera.crear($('campo'));
 let pradoPintado = '';
 function animales(m) {
-  if (!gente) { if (falloGente) pon('leyenda', 'Ahora mismo no se puede contar a los jugadores. El marcador de puntos sí está al día.'); return; }
+  if (!gente) { if (falloGente) pon('leyenda', 'Players can’t be counted right now. The points scoreboard is up to date.'); return; }
   const n = [0, 0], mi = mia() ? '0x' + dir(J.a) : ''; let yo = -1;
   for (const [quien, j] of gente) {
     const b = bandoDe(j, m.temporada);
@@ -1030,27 +1030,27 @@ function animales(m) {
   }
   const clave = n + '|' + yo;
   if (clave !== pradoPintado) { pradoPintado = clave; prado.poner(n[0], n[1], yo); }
-  pon('nC', f(n[0], 0) + (n[0] === 1 ? ' conejo' : ' conejos')); pon('nL', f(n[1], 0) + (n[1] === 1 ? ' liebre' : ' liebres'));
-  pon('leyenda', (prado.cada > 1 ? 'Cada animal son unas ' + f(prado.cada, 0) + ' wallets' : 'Cada animal es una wallet') + ' con depósito en el juego' + (yo >= 0 ? ', y el de la flecha eres tú' : '') + '. Gana el bando con más puntos, no el que tiene más animales.' + (falloGente ? ' Ahora mismo no se puede actualizar el recuento, así que puede estar atrasado.' : ''));
-  const d = 'Pradera con ' + $('nC').textContent + ' a la izquierda y ' + $('nL').textContent + ' a la derecha';
+  pon('nC', f(n[0], 0) + (n[0] === 1 ? ' rabbit' : ' rabbits')); pon('nL', f(n[1], 0) + (n[1] === 1 ? ' hare' : ' hares'));
+  pon('leyenda', (prado.cada > 1 ? 'Each animal stands for about ' + f(prado.cada, 0) + ' wallets' : 'Each animal is a wallet') + ' with a deposit in the game' + (yo >= 0 ? ', and the one with the arrow is you' : '') + '. The team with the most points wins, not the one with the most animals.' + (falloGente ? ' The count can’t be updated right now, so it may be out of date.' : ''));
+  const d = 'Meadow with ' + $('nC').textContent + ' on the left and ' + $('nL').textContent + ' on the right';
   if ($('campo').getAttribute('aria-label') !== d) $('campo').setAttribute('aria-label', d);
 }
 // ---- Tablon y escena de cierre: solo lectura, todo sale de los eventos del contrato ----
 let registro = null, noticias = null, sabidas = null, masNoticias = false, cola = [], letrero = 0, tablonPintado = '';
 const clave = x => [x.t, x.quien, x.b, x.s ?? '', x.v ?? '', x.t === 'adelanta' ? x.h / 60n : x.h].join('.');
-const LOS = ['', 'los Conejos', 'las Liebres'], UNO = ['Un jugador', 'Un conejo', 'Una liebre'], mayus = x => x[0].toUpperCase() + x.slice(1);
+const LOS = ['', 'the Rabbits', 'the Hares'], UNO = ['A player', 'A rabbit', 'A hare'], mayus = x => x[0].toUpperCase() + x.slice(1);
 function frase(x) {
-  const yo = mia() && x.quien === '0x' + dir(J.a), q = yo ? '' : UNO[x.b], ha = yo ? 'Has ' : ' ha ', lp = x.v != null ? f(uds(x.v)) + ' LP' : '';
-  return x.t === 'llega' ? (yo ? 'Has entrado en la pradera con ' + lp + '.' : (x.b === 1 ? 'Un conejo nuevo' : 'Una liebre nueva') + ' ha entrado con ' + lp + '.')
-    : x.t === 'vuelve' ? q + ha + 'vuelto con ' + lp + '.' : x.t === 'suma' ? q + ha + 'añadido ' + lp + '.'
-    : x.t === 'baja' ? q + ha + 'pedido retirar ' + lp + '.' : x.t === 'sale' ? q + ha + 'pedido retirar todo, ' + lp + '.'
-    : x.t === 'elige' ? (yo ? 'Has' : 'Alguien ha') + ' elegido ' + LOS[x.b] + ', pero aún no ha' + (yo ? 's' : '') + ' depositado.'
-    : x.t === 'pide' ? q + ha + 'pedido pasar a ' + LOS[3 - x.b] + ' en la temporada ' + (x.s + 1n) + '.' : x.t === 'sigue' ? q + ha + 'decidido seguir con ' + LOS[x.b] + '.'
-    : x.t === 'cobra' ? q + ha + 'cobrado ' + f(uds(x.v)) + ' RBT de la semana ' + (x.s + 1n) + '.'
-    : x.t === 'adelanta' ? mayus(LOS[x.b]) + ' se ponen por delante.'
-    : 'Acaba la semana ' + (x.s + 1n) + (x.b ? ': ganan ' + LOS[x.b] + '.' : ' en empate.');
+  const yo = mia() && x.quien === '0x' + dir(J.a), q = yo ? '' : UNO[x.b], ha = yo ? 'You have ' : ' has ', lp = x.v != null ? f(uds(x.v)) + ' LP' : '';
+  return x.t === 'llega' ? (yo ? 'You have joined the meadow with ' + lp + '.' : (x.b === 1 ? 'A new rabbit' : 'A new hare') + ' has joined with ' + lp + '.')
+    : x.t === 'vuelve' ? q + ha + 'returned with ' + lp + '.' : x.t === 'suma' ? q + ha + 'added ' + lp + '.'
+    : x.t === 'baja' ? q + ha + 'asked to withdraw ' + lp + '.' : x.t === 'sale' ? q + ha + 'asked to withdraw everything, ' + lp + '.'
+    : x.t === 'elige' ? (yo ? 'You have' : 'Someone has') + ' picked ' + LOS[x.b] + ' but not deposited yet.'
+    : x.t === 'pide' ? q + ha + 'asked to move to ' + LOS[3 - x.b] + ' in season ' + (x.s + 1n) + '.' : x.t === 'sigue' ? q + ha + 'decided to stay with ' + LOS[x.b] + '.'
+    : x.t === 'cobra' ? q + ha + 'claimed ' + f(uds(x.v)) + ' RBT from round ' + (x.s + 1n) + '.'
+    : x.t === 'adelanta' ? mayus(LOS[x.b]) + ' take the lead.'
+    : 'Round ' + (x.s + 1n) + ' is over' + (x.b ? ': ' + LOS[x.b] + ' win.' : ', and it’s a draw.');
 }
-const hace = s => s < 60 ? 'ahora mismo' : s < 3600 ? 'hace ' + Math.floor(s / 60) + ' min' : s < 86400 ? 'hace ' + Math.floor(s / 3600) + ' h' : 'hace ' + (s < 172800 ? '1 día' : Math.floor(s / 86400) + ' días');
+const hace = s => s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago' : (s < 172800 ? '1 day' : Math.floor(s / 86400) + ' days') + ' ago';
 function contarNovedades(e, m, eventos) {
   registro = eventos;
   noticias = Cronica.lista(e, m, eventos, [...resultados.values(), ...m.pendientes], BigInt(e.hora));
@@ -1061,7 +1061,7 @@ function contarNovedades(e, m, eventos) {
 }
 function tablon(t) {
   if (vista !== 'juego') return;
-  if (!noticias) { pon('tablonN', registro || falloGente ? 'Ahora mismo no se puede leer lo que ha pasado. Se vuelve a intentar sola cada pocos segundos.' : 'Leyendo lo que ha pasado…'); return; }
+  if (!noticias) { pon('tablonN', registro || falloGente ? 'The latest activity can’t be read right now. The page tries again every few seconds.' : 'Reading what has happened…'); return; }
   const ver = noticias.slice(0, masNoticias ? 30 : 5), filas = ver.map(x => [x.b, frase(x), hace(Number(t > x.h ? t - x.h : 0n)), x.h]), k = JSON.stringify(filas.map(x => x.slice(0, 3)));
   if (k !== tablonPintado) {
     tablonPintado = k;
@@ -1071,9 +1071,9 @@ function tablon(t) {
       li.append(c, el('span', '', txt), w); return li;
     }));
   }
-  $('masTablon').hidden = noticias.length <= 5; pon('masTablon', masNoticias ? 'Ver menos' : 'Ver más');
+  $('masTablon').hidden = noticias.length <= 5; pon('masTablon', masNoticias ? 'See less' : 'See more');
   const hoy = noticias.some(x => x.t !== 'cierre' && x.h > E.inicio + Juego.calcular(E, t).actual * E.duracion);
-  pon('tablonN', !noticias.length ? 'Todavía no ha pasado nada en este juego.' : (hoy ? '' : 'Esta semana todavía no se ha movido nadie. ') + 'Sale todo de lo que queda apuntado en Sepolia.' + (falloGente ? ' Ahora mismo no se puede actualizar, así que puede faltar lo último.' : ''));
+  pon('tablonN', !noticias.length ? 'Nothing has happened in this game yet.' : (hoy ? '' : 'Nobody has made a move this round yet. ') + 'All of this comes from what is recorded on Sepolia.' + (falloGente ? ' It can’t be updated right now, so the latest may be missing.' : ''));
   // Lo nuevo sale en un letrero sobre la pradera, de uno en uno, y su bando lo celebra
   if (Date.now() < letrero) return;
   const x = cola.shift();
@@ -1088,22 +1088,22 @@ function abrirCierre(n) {
   const m = Juego.calcular(E, ahora()), r = semanaDe(m, n);
   if (!r || !(r.c + r.l) || $('escena').open) return;
   const bono = r.gana && (r.gana === 1 ? r.c < r.l : r.l < r.c), temp = m.temporadas.get(n / E.semanasTemporada), ultima = (n + 1n) % E.semanasTemporada === 0n;
-  const puntos = 'Conejos ' + f(pts(r.c)) + ' puntos, Liebres ' + f(pts(r.l)) + ' puntos';
-  cierre = { n, gana: r.gana, puntos, titulo: r.gana ? '¡Ganan ' + LOS[r.gana] + '!' : '¡Empate!' };
-  pon('eTitulo', 'Semana ' + (n + 1n) + ': ' + cierre.titulo); pon('ePuntos', puntos + (bono ? '. Ganan gracias al bonus.' : '.'));
-  pon('eMas', ultima && temp ? (temp.campeon ? mayus(LOS[temp.campeon]) + ' son campeones de la temporada ' + (n / E.semanasTemporada + 1n) + '.' : 'La temporada ' + (n / E.semanasTemporada + 1n) + ' acaba sin campeón.').replace('Liebres son campeones', 'Liebres son campeonas') : '');
+  const puntos = 'Rabbits ' + f(pts(r.c)) + ' points, Hares ' + f(pts(r.l)) + ' points';
+  cierre = { n, gana: r.gana, puntos, titulo: r.gana ? mayus(LOS[r.gana]) + ' win!' : 'It’s a draw!' };
+  pon('eTitulo', 'Round ' + (n + 1n) + ': ' + cierre.titulo); pon('ePuntos', puntos + (bono ? '. They win thanks to the bonus.' : '.'));
+  pon('eMas', ultima && temp ? (temp.campeon ? mayus(LOS[temp.campeon]) + ' are the champions of season ' + (n / E.semanasTemporada + 1n) + '.' : 'Season ' + (n / E.semanasTemporada + 1n) + ' ends without a champion.') : '');
   let tuyo = '';
   if (mia()) {
     const premio = Juego.premio(E, Juego.bandoEn(E, J, n), r, Juego.puntosJugador(E, J, n, ahora()));
-    if (premio) tuyo = J.semanas.get(n)?.cobrado ? 'Ya has cobrado tu premio de esta semana: ' + f(uds(premio)) + ' RBT.' : 'Te tocan ' + f(uds(premio)) + ' RBT. Cierra esta ventana y cóbralos en «Juega».';
+    if (premio) tuyo = J.semanas.get(n)?.cobrado ? 'You have already claimed your prize for this round: ' + f(uds(premio)) + ' RBT.' : 'You get ' + f(uds(premio)) + ' RBT. Close this window and claim them under “Play”.';
   }
   pon('eTuyo', tuyo); pon('eAviso', '');
-  $('eX').href = 'https://x.com/intent/post?' + new URLSearchParams({ text: 'Semana ' + (n + 1n) + ' en Rabbit: ' + cierre.titulo + ' ' + puntos + '. Es un juego en pruebas, sin dinero real.', url: PUBLICA });
+  $('eX').href = 'https://x.com/intent/post?' + new URLSearchParams({ text: 'Round ' + (n + 1n) + ' in Rabbit: ' + cierre.titulo + ' ' + puntos + '. It’s a test game, with no real money.', url: PUBLICA });
   escena ??= Pradera.crear($('eCampo'), [1200, 675]);
   $('escena').showModal(); $('escena').scrollTop = 0;
   const [c, l] = registro?.every(x => x.h != null) ? Cronica.animales(E, registro, n) : [r.c ? 1 : 0, r.l ? 1 : 0];
   escena.poner(c, l); escena.final(r.gana);
-  $('eCampo').setAttribute('aria-label', 'Pradera al cerrar la semana ' + (n + 1n) + (r.gana ? ': ' + LOS[r.gana] + ' celebran y ' + LOS[3 - r.gana] + ' están cabizbajos' : ', con empate'));
+  $('eCampo').setAttribute('aria-label', 'Meadow at the end of round ' + (n + 1n) + (r.gana ? ': ' + LOS[r.gana] + ' celebrate and ' + LOS[3 - r.gana] + ' hang their heads' : ', a draw'));
 }
 // Se abre sola una vez por semana de juego, y solo a quien ya habia estado antes. Nunca en medio de una transaccion ni mientras se escribe
 function cierreSolo() {
@@ -1126,18 +1126,18 @@ async function imagenCierre() {
   const caja = (x, y, w, h, color) => { g.fillStyle = '#2a1410'; g.fillRect(x - 6, y - 6, w + 12, h + 12); g.fillStyle = color; g.fillRect(x, y, w, h); };
   const txt = (t, y, letra, color) => { g.font = letra; g.fillStyle = color; g.fillText(t, 600, y); };
   g.textAlign = 'center'; g.fontKerning = 'none';
-  caja(400, 34, 400, 66, '#d29a5b'); txt('Semana ' + (cierre.n + 1n), 82, '32px Ocho, monospace', '#2a1410');
+  caja(400, 34, 400, 66, '#d29a5b'); txt('Round ' + (cierre.n + 1n), 82, '32px Ocho, monospace', '#2a1410');
   caja(170, 122, 860, 150, '#fff1cf'); txt(cierre.titulo, 198, '84px Pixel, monospace', '#2a1410'); txt(cierre.puntos, 248, '38px Pixel, monospace', '#6d4638');
-  g.fillStyle = '#2a1410'; g.fillRect(0, 621, 1200, 54); txt('Rabbit, juego en pruebas y sin dinero real: rabbitpool.github.io/rabbit', 657, '30px Pixel, monospace', '#ffd23e');
+  g.fillStyle = '#2a1410'; g.fillRect(0, 621, 1200, 54); txt('Rabbit, a test game with no real money: rabbitpool.github.io/rabbit', 657, '30px Pixel, monospace', '#ffd23e');
   return c;
 }
 $('eImagen').addEventListener('click', async () => {
   try {
-    const c = await imagenCierre(), nombre = 'rabbit-semana-' + (cierre.n + 1n) + '.png', b = await new Promise(k => c.toBlob(k, 'image/png')), file = new File([b], nombre, { type: 'image/png' });
+    const c = await imagenCierre(), nombre = 'rabbit-round-' + (cierre.n + 1n) + '.png', b = await new Promise(k => c.toBlob(k, 'image/png')), file = new File([b], nombre, { type: 'image/png' });
     if (movil && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }); return; }
     const a = el('a'); a.href = c.toDataURL('image/png'); a.download = nombre; a.click();
-    pon('eAviso', 'Imagen guardada en tus descargas. Para enseñarla en X, añádela tú a la publicación.');
-  } catch (err) { if (err?.name !== 'AbortError') pon('eAviso', 'No se ha podido crear la imagen en este navegador. Puedes hacer una captura de pantalla.'); }
+    pon('eAviso', 'Image saved to your downloads. To show it on X, attach it to your post yourself.');
+  } catch (err) { if (err?.name !== 'AbortError') pon('eAviso', 'The image couldn’t be created in this browser. You can take a screenshot instead.'); }
 });
 $('eCerrar').addEventListener('click', () => $('escena').close());
 $('escena').addEventListener('click', ev => { if (ev.target === $('escena')) $('escena').close(); });
@@ -1160,9 +1160,9 @@ async function cargar() {
     pintar(); historial();
     contar(e); // sin esperar: el marcador no depende de esto
   } catch (err) {
-    pon('avisoT', (E ? 'No se han podido actualizar los datos. Ves los últimos leídos.' : 'No se ha podido leer Sepolia. Comprueba tu conexión.') + ' (' + err.message + ')');
+    pon('avisoT', (E ? 'The data couldn’t be updated. You’re seeing the last data read.' : 'Sepolia couldn’t be read. Check your connection.') + ' (' + err.message + ')');
     $('aviso').hidden = false;
-    if (!E) { pon('estado', 'Sin conexión'); clearTimeout(insiste); insiste = setTimeout(cargar, 4000); } // la primera vez se insiste antes
+    if (!E) { pon('estado', 'No connection'); clearTimeout(insiste); insiste = setTimeout(cargar, 4000); } // la primera vez se insiste antes
   } finally {
     cargando = false;
     if (otra) { otra = false; cargar(); }
@@ -1177,7 +1177,7 @@ function pintar() {
   if (semanaPintada !== m.actual) { semanaPintada = m.actual; historial(); }
   if (J) J.bando = J.bandos.get(m.temporada) ?? J.bando; // puede cambiar solo al empezar temporada
   const s = Number(m.fin - t), h = Math.floor(s / 3600), dd = Math.floor(h / 24), z = x => String(x).padStart(2, '0');
-  pon('semana', 'La semana ' + (m.actual + 1n) + ' acaba en');
+  pon('semana', 'Round ' + (m.actual + 1n) + ' ends in');
   pon('queda', dd ? dd + ' d ' + (h % 24) + ' h' : (h ? h + ':' : '') + z(Math.floor(s / 60) % 60) + ':' + z(s % 60));
   const tot = m.c + m.l, parte = tot ? pc(m.c, tot) : 50;
   $('ladoC').style.width = parte + '%'; $('ladoL').style.width = 100 - parte + '%';
@@ -1186,17 +1186,17 @@ function pintar() {
 
   const [mas, menos] = m.c > m.l ? [m.c, m.l] : [m.l, m.c], lider = m.c > m.l ? 1 : 2;
   const porBono = m.gana && m.c !== m.l && m.gana !== lider;
-  pon('veredicto', !tot ? 'Todavía no hay puntos esta semana.' : !m.gana ? 'Van empatados.'
-    : porBono ? 'Van ganando ' + (m.gana === 1 ? 'los Conejos' : 'las Liebres') + ' gracias al bonus.'
-    : 'Van ganando ' + (m.gana === 1 ? 'los Conejos' : 'las Liebres') + ' por ' + f(pts(mas - menos)) + ' puntos' + (menos ? ', un ' + f(pc(mas - menos, menos), 1) + ' % más.' : '.'));
-  pon('prevision', !(m.finalC + m.finalL) ? '' : m.ganaFinal ? 'Si nadie mueve su depósito, esta semana la ' + (m.ganaFinal === 1 ? 'ganan los Conejos.' : 'ganan las Liebres.') : 'Si nadie mueve su depósito, la semana acaba en empate.');
-  const q = m.perdedor === 1 ? 'Los Conejos' : 'Las Liebres', b = Number(E.bonoBps) / 100;
-  pon('bonus', m.conBono ? q + ' llevan ' + m.racha + ' derrotas seguidas y esta semana cuentan un ' + b + ' % más.'
-    : m.racha ? q + ' llevan ' + m.racha + (m.racha === 1n ? ' derrota' : ' derrotas') + '. Con ' + E.minDerrotas + ' seguidas tendrán el bonus del ' + b + ' %.' : 'Nadie tiene bonus esta semana.');
+  pon('veredicto', !tot ? 'No points this round yet.' : !m.gana ? 'It’s a tie so far.'
+    : porBono ? (m.gana === 1 ? 'The Rabbits' : 'The Hares') + ' lead thanks to the bonus.'
+    : (m.gana === 1 ? 'The Rabbits' : 'The Hares') + ' lead by ' + f(pts(mas - menos)) + ' points' + (menos ? ', ' + f(pc(mas - menos, menos), 1) + '% more.' : '.'));
+  pon('prevision', !(m.finalC + m.finalL) ? '' : m.ganaFinal ? 'If nobody moves their deposit, this round goes to ' + (m.ganaFinal === 1 ? 'the Rabbits.' : 'the Hares.') : 'If nobody moves their deposit, the round ends in a draw.');
+  const q = m.perdedor === 1 ? 'The Rabbits' : 'The Hares', b = Number(E.bonoBps) / 100;
+  pon('bonus', m.conBono ? q + ' have lost ' + m.racha + ' rounds in a row, so this round they count ' + b + '% more.'
+    : m.racha ? q + ' have lost ' + m.racha + (m.racha === 1n ? ' round' : ' rounds') + '. After ' + E.minDerrotas + ' in a row they get the bonus of ' + b + '%.' : 'Nobody has a bonus this round.');
   const tt = m.temporadas.get(m.temporada) || { c: 0n, l: 0n };
-  pon('temporada', 'Temporada ' + (m.temporada + 1n) + ', semana ' + (m.actual % E.semanasTemporada + 1n) + ' de ' + E.semanasTemporada + '. Semanas ganadas: Conejos ' + tt.c + ', Liebres ' + tt.l + '. Termina el ' + fecha(m.finTemporada) + '.');
+  pon('temporada', 'Season ' + (m.temporada + 1n) + ', round ' + (m.actual % E.semanasTemporada + 1n) + ' of ' + E.semanasTemporada + '. Rounds won: Rabbits ' + tt.c + ', Hares ' + tt.l + '. It ends on ' + fecha(m.finTemporada) + '.');
   const seg = Math.round((Date.now() - leido) / 1000);
-  pon('estado', 'Sepolia, datos de hace ' + (seg < 60 ? seg + ' s' : Math.round(seg / 60) + ' min'));
+  pon('estado', 'Sepolia, updated ' + (seg < 60 ? seg + ' s' : Math.round(seg / 60) + ' min') + ' ago');
   ficha(m, t);
   cobro(m, t);
   // Ni el dibujo ni la clasificacion pueden parar lo demas
@@ -1209,12 +1209,12 @@ function ficha(m, t) {
   $('ficha').hidden = !J;
   if (!J) return;
   $('ficha').className = 'ficha caja ' + CLASE[J.bando];
-  pon('jBando', J.bando ? NOMBRE[J.bando] : 'Sin bando');
+  pon('jBando', J.bando ? NOMBRE[J.bando] : 'No team');
   $('jCara').hidden = !J.bando;
   if (J.bando) Pradera.retrato($('jCara'), J.bando - 1);
   pon('jDir', J.a.slice(0, 8) + '…' + J.a.slice(-6));
   const filas = [], eqDep = J.bando === 1 ? m.depC : m.depL;
-  pon('jParte', !J.bando ? 'Esta dirección no ha elegido bando.' : eqDep ? 'Tiene el ' + f(pc(J.dep, eqDep), 1) + ' % del depósito de su bando' : 'Su bando no tiene depósitos');
+  pon('jParte', !J.bando ? 'This address hasn’t picked a team.' : eqDep ? 'Holds ' + f(pc(J.dep, eqDep), 1) + '% of their team’s deposits' : 'Their team has no deposits');
   if (J.bando) {
     let total = 0n, n = 0, cobradas = 0;
     for (const r of [...resultados.values(), ...m.pendientes]) {
@@ -1224,13 +1224,13 @@ function ficha(m, t) {
     }
     const mios = Juego.puntosJugador(E, J, m.actual, t);
     const est = Juego.premio(E, J.bando, { n: m.actual, c: m.finalC, l: m.finalL, gana: m.ganaFinal }, Juego.puntosJugador(E, J, m.actual, m.fin));
-    filas.push(['Premios por cobrar', f(uds(total)) + ' RBT', n ? 'De ' + n + (n === 1 ? ' semana terminada' : ' semanas terminadas') : 'Aún no hay semanas con premio'],
-      ['Premio previsto esta semana', f(uds(est)) + ' RBT', 'Si nadie mueve su depósito'],
-      ['Puntos esta semana', f(pts(mios)), cobradas ? 'Semanas ya cobradas: ' + cobradas : 'Suben mientras siga el depósito'],
-      ['Depositado en el juego', f(uds(J.dep)) + ' LP', 'Suma puntos cada segundo']);
+    filas.push(['Prizes to claim', f(uds(total)) + ' RBT', n ? 'From ' + n + (n === 1 ? ' finished round' : ' finished rounds') : 'No rounds with a prize yet'],
+      ['Expected prize this round', f(uds(est)) + ' RBT', 'If nobody moves their deposit'],
+      ['Points this round', f(pts(mios)), cobradas ? 'Rounds already claimed: ' + cobradas : 'They grow while the deposit stays in'],
+      ['Deposited in the game', f(uds(J.dep)) + ' LP', 'Earns points every second']);
   }
-  if (J.enEspera) filas.push(['Esperando para recoger', f(uds(J.enEspera)) + ' LP', 'No suma puntos']);
-  filas.push(['LP en la wallet', f(uds(J.lp)), 'Fuera del juego, no suma puntos'], ['RBT en la wallet', f(uds(J.rbt)), 'Saldo del token']);
+  if (J.enEspera) filas.push(['Waiting to be collected', f(uds(J.enEspera)) + ' LP', 'Earns no points']);
+  filas.push(['LP in the wallet', f(uds(J.lp)), 'Outside the game, earns no points'], ['RBT in the wallet', f(uds(J.rbt)), 'Token balance']);
   const dl = $('jDatos');
   if (dl.children.length !== filas.length) dl.replaceChildren(...filas.map(() => { const d = el('div'); d.append(el('dt'), el('dd', 'num'), el('small')); return d; }));
   filas.forEach((x, i) => x.forEach((v, k) => { const o = dl.children[i].children[k]; if (o.textContent !== v) o.textContent = v; }));
@@ -1240,23 +1240,23 @@ function historial() {
   const m = Juego.calcular(E, ahora());
   const todo = [...resultados.values(), ...m.pendientes].sort((a, b) => a.n < b.n ? 1 : -1), ver = todo.slice(0, 24);
   $('hist').replaceChildren(...ver.map(r => {
-    const li = el('li'), a = el('div'), b = el('div', 'q ' + CLASE[r.gana], r.gana ? NOMBRE[r.gana] : r.c ? 'Empate' : 'Sin puntos'), c = el('div');
-    a.append(el('b', '', 'Semana ' + (r.n + 1n)));
-    if (r.pendiente) a.append(el('small', '', 'Sin cerrar'));
-    if (r.c + r.l) a.append(bot('Ver el final', () => abrirCierre(r.n), 'sec ver'));
-    if (r.gana && (r.gana === 1 ? r.c < r.l : r.l < r.c)) b.append(el('small', '', 'Gracias al bonus'));
+    const li = el('li'), a = el('div'), b = el('div', 'q ' + CLASE[r.gana], r.gana ? NOMBRE[r.gana] : r.c ? 'Draw' : 'No points'), c = el('div');
+    a.append(el('b', '', 'Round ' + (r.n + 1n)));
+    if (r.pendiente) a.append(el('small', '', 'Not closed'));
+    if (r.c + r.l) a.append(bot('See the ending', () => abrirCierre(r.n), 'sec ver'));
+    if (r.gana && (r.gana === 1 ? r.c < r.l : r.l < r.c)) b.append(el('small', '', 'Thanks to the bonus'));
     const ba = el('div', 'barra'), t = r.c + r.l, i1 = el('i', 'c'), i2 = el('i', 'l'), p = el('div', 'pies');
     i1.style.width = pc(r.c, t) + '%'; i2.style.width = pc(r.l, t) + '%'; ba.append(i1, i2);
-    p.append(el('span', '', 'Conejos ' + f(pts(r.c))), el('span', '', 'Liebres ' + f(pts(r.l)))); c.append(ba, p);
+    p.append(el('span', '', 'Rabbits ' + f(pts(r.c))), el('span', '', 'Hares ' + f(pts(r.l)))); c.append(ba, p);
     li.append(a, b, c); return li;
   }));
   const fin = [...m.temporadas].filter(([k]) => k < m.temporada).sort((a, b) => a[0] < b[0] ? 1 : -1);
   $('campeones').hidden = !fin.length;
   $('campL').replaceChildren(...fin.map(([k, x]) => { const li = el('li'); li.style.cssText = 'padding:12px 0;border-top:1px solid var(--line)';
-    li.append(el('b', '', 'Temporada ' + (k + 1n) + ': '), el('span', 'q ' + CLASE[x.campeon], x.campeon ? NOMBRE[x.campeon] : 'sin campeón'), el('span', '', '. Semanas ganadas: Conejos ' + x.c + ', Liebres ' + x.l + '.')); return li; }));
-  pon('histN', !todo.length ? 'La primera semana todavía se está jugando. Aquí aparecerá el ganador en cuanto termine.'
-    : (m.pendientes.length ? '“Sin cerrar”: la semana ya terminó, pero nadie ha enviado aún la transacción que guarda el resultado en el contrato. El ganador está calculado con sus mismas reglas. ' : '')
-      + (todo.length > 24 ? 'Se muestran las últimas 24. ' : '') + 'En el contrato las semanas empiezan en 0: la semana 1 de aquí es la 0 allí.');
+    li.append(el('b', '', 'Season ' + (k + 1n) + ': '), el('span', 'q ' + CLASE[x.campeon], x.campeon ? NOMBRE[x.campeon] : 'no champion'), el('span', '', '. Rounds won: Rabbits ' + x.c + ', Hares ' + x.l + '.')); return li; }));
+  pon('histN', !todo.length ? 'The first round is still being played. The winner will appear here as soon as it ends.'
+    : (m.pendientes.length ? '“Not closed”: the round is over, but nobody has sent the transaction that saves the result in the contract yet. The winner is worked out with the same rules. ' : '')
+      + (todo.length > 24 ? 'Showing the last 24. ' : '') + 'In the contract, rounds start at 0: round 1 here is round 0 there.');
   pon('rN', '' + E.minDerrotas); pon('rB', '' + Number(E.bonoBps) / 100); pon('rR', f(uds(Juego.semanalEn(E, m.actual)), 0)); pon('rT', '' + (100 - Number(E.ganadorBps) / 100)); pon('rG', '' + Number(E.ganadorBps) / 100); pon('rD', espera()); pon('rE', espera()); pon('rH', espera()); pon('rS', '' + E.semanasTemporada); pon('rM', '' + Medallas.MIN_SEMANAS);
 }
 
@@ -1272,55 +1272,55 @@ const sacar = (lp, minRbt, minEth) => '0x02751cec' + dir(RBT) + num(lp) + num(mi
 const TOPE = 20n; // MAX_EPOCHS_PER_CALL del contrato
 function siguiente(m, t) {
   // Con muchas semanas atrasadas el contrato obliga a ponerse al dia antes de cobrar
-  if (BigInt(m.pendientes.length) > TOPE) return { tipo: 'cerrar', data: '0x11da60b4', boton: 'Cerrar semanas atrasadas',
-    texto: 'Guarda en el contrato el resultado de hasta ' + TOPE + ' semanas ya terminadas. Hay ' + m.pendientes.length + ' sin cerrar y hace falta antes de cobrar. No mueve tus tokens.' };
-  if (J.dep && m.actual - (J.ult - E.inicio) / E.duracion + 1n > TOPE) return { tipo: 'puntos', data: '0x' + SEL_CATCHUP + dir(J.a), boton: 'Poner al día mis puntos',
-    texto: 'Apunta tus puntos de hasta ' + TOPE + ' semanas en el contrato. Hace falta antes de cobrar. No mueve tus tokens.' };
+  if (BigInt(m.pendientes.length) > TOPE) return { tipo: 'cerrar', data: '0x11da60b4', boton: 'Close overdue rounds',
+    texto: 'Saves in the contract the result of up to ' + TOPE + ' finished rounds. There are ' + m.pendientes.length + ' not closed, and this is needed before claiming. It doesn’t move your tokens.' };
+  if (J.dep && m.actual - (J.ult - E.inicio) / E.duracion + 1n > TOPE) return { tipo: 'puntos', data: '0x' + SEL_CATCHUP + dir(J.a), boton: 'Update my points',
+    texto: 'Records your points for up to ' + TOPE + ' rounds in the contract. This is needed before claiming. It doesn’t move your tokens.' };
   const lista = [...resultados.values(), ...m.pendientes].filter(r => !J.semanas.get(r.n)?.cobrado)
     .map(r => ({ n: r.n, premio: Juego.premio(E, Juego.bandoEn(E, J, r.n), r, Juego.puntosJugador(E, J, r.n, t)) })).filter(r => r.premio).sort((a, b) => a.n < b.n ? -1 : 1);
   if (!lista.length) return null;
   const { n, premio } = lista[0], q = f(uds(premio)) + ' RBT';
-  return { tipo: 'cobrar', data: '0x379607f5' + num(n), boton: 'Cobrar semana ' + (n + 1n) + ': ' + q,
-    texto: 'Cobra tu premio de la semana ' + (n + 1n) + ': el contrato crea ' + q + ' y los envía a tu wallet. Tu depósito sigue en el juego.' + (lista.length > 1 ? ' Cada semana se cobra aparte, con su propia firma: te quedan ' + lista.length + ' por firmar.' : '') };
+  return { tipo: 'cobrar', data: '0x379607f5' + num(n), boton: 'Claim round ' + (n + 1n) + ': ' + q,
+    texto: 'Claims your prize for round ' + (n + 1n) + ': the contract creates ' + q + ' and sends them to your wallet. Your deposit stays in the game.' + (lista.length > 1 ? ' Each round is claimed separately, with its own signature. Left to sign: ' + lista.length + '.' : '') };
 }
 // Pasos para entrar a jugar. Cada uno sale de lo que hay ahora mismo en la red
 let aporte = '0.0002';
-const aWei = x => { x = x.trim(); if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(x)) x = x.replaceAll('.', ''); /* 1.500 = mil quinientos */ const k = /^(\d{1,9})(?:[.,](\d{1,18}))?$/.exec(x); return k ? BigInt(k[1]) * 10n ** 18n + BigInt((k[2] || '').padEnd(18, '0')) : 0n; };
+const aWei = x => { x = x.trim(); if (/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(x)) x = x.replaceAll(',', ''); /* 1,500 = mil quinientos */ const k = /^(\d{1,9})(?:[.,](\d{1,18}))?$/.exec(x); return k ? BigInt(k[1]) * 10n ** 18n + BigInt((k[2] || '').padEnd(18, '0')) : 0n; };
 // Lo que se ve en pantalla esta redondeado. Si se escribe justo lo que se ve como maximo, es que se quiere todo:
 // se usa la cantidad exacta del contrato. d son los decimales con los que se ensena
 const exacta = (txt, max, d) => { const n = aWei(txt); return n && n % 10n ** BigInt(18 - d) === 0n && f(uds(n), d) === f(uds(max), d) ? max : n; };
-const aTexto = x => { const e = x.toString().padStart(19, '0'), d = e.slice(-18).replace(/0+$/, ''); return e.slice(0, -18) + (d ? ',' + d : ''); };
-const eth = x => (Number(x) / 1e18).toLocaleString('es-ES', { maximumSignificantDigits: 4 }) + ' ETH';
+const aTexto = x => { const e = x.toString().padStart(19, '0'), d = e.slice(-18).replace(/0+$/, ''); return e.slice(0, -18) + (d ? '.' + d : ''); };
+const eth = x => (Number(x) / 1e18).toLocaleString('en-GB', { maximumSignificantDigits: 4 }) + ' ETH';
 function entrar() {
   if ((J.dep || J.enEspera) && !J.lp) return null;
-  if (!J.bando) return { titulo: 'Paso 1 de 6: elige bando', texto: 'Te quedas en él hasta que termine la temporada. Para la siguiente podrás pedir el otro.', opciones: [1, 2].map(b => ({
-    data: '0xcb3e9b84' + num(b), boton: 'Unirme a ' + (b === 1 ? 'los Conejos' : 'las Liebres'), hecho: 'Ya tienes bando, pero aún no sumas puntos. Sigue con el paso 2.',
-    texto: 'Te une a ' + (b === 1 ? 'los Conejos' : 'las Liebres') + '. No mueve tus tokens. No podrás cambiar de bando hasta la temporada siguiente.' })) };
+  if (!J.bando) return { titulo: 'Step 1 of 6: pick a team', texto: 'You stay on it until the season ends. You can ask to switch for the next one.', opciones: [1, 2].map(b => ({
+    data: '0xcb3e9b84' + num(b), boton: 'Join ' + (b === 1 ? 'the Rabbits' : 'the Hares'), hecho: 'You have a team, but you aren’t earning points yet. Go on to step 2.',
+    texto: 'Adds you to ' + (b === 1 ? 'the Rabbits' : 'the Hares') + '. It doesn’t move your tokens. You can’t change teams until next season.' })) };
   if (J.lp) {
-    if (J.permisoJuego < J.lp) return { titulo: J.dep ? 'Depositar más: permiso' : 'Paso 5 de 6: permiso para depositar', texto: 'Tienes ' + f(uds(J.lp), 4) + ' LP en la wallet, tu parte de la pool.', opciones: [{ a: POOL, data: '0x095ea7b3' + dir(JUEGO) + num(J.lp), boton: 'Dar permiso al juego',
-      hecho: 'Permiso dado.', texto: 'Permite que el juego recoja exactamente ' + f(uds(J.lp), 4) + ' LP de tu wallet cuando deposites. Todavía no mueve nada.' }] };
-    return { titulo: J.dep ? 'Depositar más' : 'Paso 6 de 6: depositar', texto: J.dep ? 'Estos LP empezarán a sumar puntos.' : 'Con esto empiezas a sumar puntos.', opciones: [{ data: '0xa694fc3a' + num(J.lp), boton: 'Depositar ' + f(uds(J.lp), 4) + ' LP',
-      hecho: 'Has terminado: tu depósito ya está sumando puntos.', texto: 'Mueve ' + f(uds(J.lp), 4) + ' LP de tu wallet al juego. Suman puntos para tu bando y siguen siendo tuyos: para sacarlos se pide la retirada y se recogen ' + espera() + ' después.' }] };
+    if (J.permisoJuego < J.lp) return { titulo: J.dep ? 'Deposit more: permission' : 'Step 5 of 6: permission to deposit', texto: 'You have ' + f(uds(J.lp), 4) + ' LP in your wallet, your share of the pool.', opciones: [{ a: POOL, data: '0x095ea7b3' + dir(JUEGO) + num(J.lp), boton: 'Give the game permission',
+      hecho: 'Permission given.', texto: 'Lets the game collect exactly ' + f(uds(J.lp), 4) + ' LP from your wallet when you deposit. It doesn’t move anything yet.' }] };
+    return { titulo: J.dep ? 'Deposit more' : 'Step 6 of 6: deposit', texto: J.dep ? 'These LP will start earning points.' : 'With this you start earning points.', opciones: [{ data: '0xa694fc3a' + num(J.lp), boton: 'Deposit ' + f(uds(J.lp), 4) + ' LP',
+      hecho: 'You’re done: your deposit is now earning points.', texto: 'Moves ' + f(uds(J.lp), 4) + ' LP from your wallet to the game. They earn points for your team and are still yours: to take them out, you request a withdrawal and collect them ' + espera() + ' later.' }] };
   }
-  const total = aWei(aporte), mitad = total / 2n, base = { cantidad: true, titulo: 'Consigue tu parte de la pool' };
-  if (!total || total > J.poolEth) return { ...base, texto: 'Escribe una cantidad mayor que 0 y de ' + eth(J.poolEth) + ' como máximo, que es lo que hay en la pool.', opciones: [] };
+  const total = aWei(aporte), mitad = total / 2n, base = { cantidad: true, titulo: 'Get your share of the pool' };
+  if (!total || total > J.poolEth) return { ...base, texto: 'Enter an amount greater than 0 and up to ' + eth(J.poolEth) + ', which is what the pool holds.', opciones: [] };
   if (J.rbt < mitad * J.poolRbt / J.poolEth * 95n / 100n) {
     const conComision = mitad * 997n, sale = conComision * J.poolRbt / (J.poolEth * 1000n + conComision), min = sale * 99n / 100n, peor = 100 - pc(sale * J.poolEth, mitad * J.poolRbt);
-    return { ...base, titulo: 'Paso 2 de 6: conseguir RBT', texto: 'Una mitad se cambia por RBT y la otra se aporta a la pool junto a esos RBT. Entre la comisión y el efecto en el precio, en el cambio pierdes un ' + f(peor, 1) + ' %' + (peor > 5 ? ': es mucho para esta pool, prueba con menos.' : '.'), opciones: [{ a: ROUTER, valor: mitad,
-      data: () => comprarRbt(min), boton: 'Cambiar ' + eth(mitad) + ' por RBT', hecho: 'Ya tienes RBT. Sigue con el paso 3.',
-      texto: 'Envía ' + eth(mitad) + ' a la pool de Uniswap y recibes unos ' + f(uds(sale), 0) + ' RBT, como mínimo ' + f(uds(min), 0) + '. Si no se cumple o pasan 20 minutos, se cancela sola.' }] };
+    return { ...base, titulo: 'Step 2 of 6: get RBT', texto: 'Half is swapped for RBT and the other half goes into the pool with that RBT. Between the fee and the effect on the price, the swap costs you ' + f(peor, 1) + '%' + (peor > 5 ? ': that’s a lot for this pool, try less.' : '.'), opciones: [{ a: ROUTER, valor: mitad,
+      data: () => comprarRbt(min), boton: 'Swap ' + eth(mitad) + ' for RBT', hecho: 'You have RBT now. Go on to step 3.',
+      texto: 'Sends ' + eth(mitad) + ' to the Uniswap pool and you get about ' + f(uds(sale), 0) + ' RBT, at least ' + f(uds(min), 0) + '. If that isn’t met, or 20 minutes go by, it cancels itself.' }] };
   }
   // Se usa el 99 % de los RBT para dejar margen si el precio se mueve un poco
   let pone = J.rbt * 99n / 100n * J.poolEth / J.poolRbt; if (pone > mitad) pone = mitad;
   const necesita = (pone * J.poolRbt + J.poolEth - 1n) / J.poolEth;
   let tope = necesita * 101n / 100n; if (tope > J.rbt) tope = J.rbt;
-  if (J.permisoPool < necesita) return { ...base, titulo: 'Paso 3 de 6: permiso para aportar', texto: 'Uniswap necesita tu permiso para recoger los RBT.', opciones: [{ a: RBT, data: '0x095ea7b3' + dir(ROUTER) + num(tope),
-    boton: 'Dar permiso a Uniswap', hecho: 'Permiso dado.', texto: 'Permite que Uniswap recoja como máximo ' + f(uds(tope), 0) + ' RBT de tu wallet. Todavía no mueve nada.' }] };
+  if (J.permisoPool < necesita) return { ...base, titulo: 'Step 3 of 6: permission to add', texto: 'Uniswap needs your permission to collect the RBT.', opciones: [{ a: RBT, data: '0x095ea7b3' + dir(ROUTER) + num(tope),
+    boton: 'Give Uniswap permission', hecho: 'Permission given.', texto: 'Lets Uniswap collect at most ' + f(uds(tope), 0) + ' RBT from your wallet. It doesn’t move anything yet.' }] };
   if (tope > J.permisoPool) tope = J.permisoPool;
   const lpEsperado = pone * J.poolLp / J.poolEth;
-  return { ...base, titulo: 'Paso 4 de 6: aportar a la pool', texto: 'A cambio recibes LP, que es lo que se deposita en el juego.', opciones: [{ a: ROUTER, valor: pone, data: () => aportar(tope, necesita * 99n / 100n, pone * 99n / 100n),
-    boton: 'Aportar ' + eth(pone) + ' y RBT', hecho: 'Ya tienes tus LP. Sigue con el paso 5.',
-    texto: 'Envía ' + eth(pone) + ' y unos ' + f(uds(necesita), 0) + ' RBT (como máximo ' + f(uds(tope), 0) + ') a la pool, y recibes unos ' + f(uds(lpEsperado), 4) + ' LP. Si el precio se mueve más de un 1 % o pasan 20 minutos, se cancela sola. Se pueden recuperar retirándolos, aunque la proporción entre ETH y RBT cambia con el precio.' }] };
+  return { ...base, titulo: 'Step 4 of 6: add to the pool', texto: 'In return you get LP, which is what you deposit in the game.', opciones: [{ a: ROUTER, valor: pone, data: () => aportar(tope, necesita * 99n / 100n, pone * 99n / 100n),
+    boton: 'Add ' + eth(pone) + ' and RBT', hecho: 'You have your LP now. Go on to step 5.',
+    texto: 'Sends ' + eth(pone) + ' and about ' + f(uds(necesita), 0) + ' RBT (at most ' + f(uds(tope), 0) + ') to the pool, and you get about ' + f(uds(lpEsperado), 4) + ' LP. If the price moves more than 1% or 20 minutes go by, it cancels itself. You can get them back by withdrawing, although the ratio of ETH to RBT changes with the price.' }] };
 }
 // Dentro de un marco de otra web no se ofrece ninguna transaccion: podrian tapar los botones con otra cosa
 const enMarco = window.top !== window.self;
@@ -1333,7 +1333,7 @@ function campo(id, texto, valor, alCambiar, todo) {
   i.addEventListener('change', () => { alCambiar(i.value); pintar(); });
   if (!todo) return [l, i];
   const c = el('div', 'atajos');
-  c.append(i, bot('Todo', () => { alCambiar(aTexto(todo)); pintar(); }, 'sec'));
+  c.append(i, bot('All', () => { alCambiar(aTexto(todo)); pintar(); }, 'sec'));
   return [l, c];
 }
 // Dibuja una zona solo si algo ha cambiado. La zona que tiene una transaccion en marcha muestra su estado
@@ -1345,89 +1345,89 @@ function zona(id, datos, contenido) {
   if (clave === pintado[id]) return;
   pintado[id] = clave;
   const hijos = [];
-  if (p.fase === 'revisar') hijos.push(el('h3', '', 'Antes de enviar'), el('p', '', p.tx.texto), el('p', '', p.msg),
-    bot('Continuar en la wallet', enviar), bot('Cancelar', () => poner({ fase: null }), 'sec'));
-  else if (p.fase === 'mirando') hijos.push(el('p', '', 'Comprobando la transacción sin enviarla…'));
-  else if (p.fase === 'wallet') hijos.push(el('p', '', 'Revísala y apruébala en tu wallet. Si no quieres seguir, recházala allí.'));
-  else if (p.fase === 'espera') hijos.push(el('p', '', 'Enviada. Esperando a que Sepolia la confirme…'));
+  if (p.fase === 'revisar') hijos.push(el('h3', '', 'Before you send'), el('p', '', p.tx.texto), el('p', '', p.msg),
+    bot('Continue in your wallet', enviar), bot('Cancel', () => poner({ fase: null }), 'sec'));
+  else if (p.fase === 'mirando') hijos.push(el('p', '', 'Checking the transaction without sending it…'));
+  else if (p.fase === 'wallet') hijos.push(el('p', '', 'Review it and approve it in your wallet. If you don’t want to go on, reject it there.'));
+  else if (p.fase === 'espera') hijos.push(el('p', '', 'Sent. Waiting for Sepolia to confirm it…'));
   else if (p.fase === 'atasco') hijos.push(el('p', '', p.msg));
   else {
     if (p.fase) hijos.push(el('p', '', p.msg));
     if (datos) hijos.push(...contenido());
     if (datos && ocupada) {
       hijos.forEach(x => (x.matches('button') ? [x] : x.querySelectorAll('button')).forEach(b => { b.disabled = true; }));
-      hijos.push(el('p', '', paso.fase === 'atasco' ? 'Recarga la página antes de seguir.' : 'Espera a que termine la transacción que tienes en marcha.'));
+      hijos.push(el('p', '', paso.fase === 'atasco' ? 'Reload the page before going on.' : 'Wait for your current transaction to finish.'));
     }
   }
-  if (p.hash) { const a = el('a', '', 'Ver la transacción en Etherscan'); a.href = 'https://sepolia.etherscan.io/tx/' + p.hash; a.target = '_blank'; a.rel = 'noopener noreferrer'; hijos.push(a); }
+  if (p.hash) { const a = el('a', '', 'See the transaction on Etherscan'); a.href = 'https://sepolia.etherscan.io/tx/' + p.hash; a.target = '_blank'; a.rel = 'noopener noreferrer'; hijos.push(a); }
   c.replaceChildren(...hijos);
 }
 // Barra con los 6 pasos para entrar: hechos, el de ahora y los que faltan
 function pasos(titulo) {
-  const k = Number(/^Paso (\d) de 6/.exec(titulo)?.[1]);
+  const k = Number(/^Step (\d) of 6/.exec(titulo)?.[1]);
   if (!k) return [];
   const d = el('div', 'pasos'); d.setAttribute('aria-hidden', 'true');
   for (let i = 1; i <= 6; i++) d.append(el('i', i < k ? 'ya' : i === k ? 'hoy' : ''));
   return [d];
 }
 function bandoSiguiente(m) {
-  const sig = J.bandos.get(m.temporada + 1n), otro = J.bando === 1 ? 2 : 1, los = b => (b === 1 ? 'los Conejos' : 'las Liebres');
+  const sig = J.bandos.get(m.temporada + 1n), otro = J.bando === 1 ? 2 : 1, los = b => (b === 1 ? 'the Rabbits' : 'the Hares');
   if (!sig) return null;
-  const cuando = 'La temporada ' + (m.temporada + 2n) + ' empieza el ' + fecha(m.finTemporada) + '.', pedido = sig !== J.bando;
-  return { texto: cuando + (pedido ? ' Has pedido pasar a ' + los(sig) + '. Hasta entonces sigues con ' + los(J.bando) + '.' : ' Si no pides nada, sigues con ' + los(J.bando) + '.'),
-    opciones: [{ data: '0xee548a91' + num(pedido ? J.bando : otro), boton: pedido ? 'Anular el cambio de bando' : 'Pedir el cambio a ' + los(otro), hecho: pedido ? 'Cambio anulado.' : 'Cambio pedido.',
-      texto: pedido ? 'Anula el cambio: en la temporada siguiente seguirás con ' + los(J.bando) + '. No mueve tus tokens.'
-        : 'Pide pasar a ' + los(otro) + ' en la temporada siguiente. Tu depósito sigue sumando para ' + los(J.bando) + ' hasta entonces, y luego pasa solo. No mueve tus tokens y lo puedes anular antes de que empiece.' }] };
+  const cuando = 'Season ' + (m.temporada + 2n) + ' starts on ' + fecha(m.finTemporada) + '.', pedido = sig !== J.bando;
+  return { texto: cuando + (pedido ? ' You have asked to move to ' + los(sig) + '. Until then you stay with ' + los(J.bando) + '.' : ' If you don’t ask for anything, you stay with ' + los(J.bando) + '.'),
+    opciones: [{ data: '0xee548a91' + num(pedido ? J.bando : otro), boton: pedido ? 'Cancel the team change' : 'Ask to move to ' + los(otro), hecho: pedido ? 'Change cancelled.' : 'Change requested.',
+      texto: pedido ? 'Cancels the change: next season you will stay with ' + los(J.bando) + '. It doesn’t move your tokens.'
+        : 'Asks to move to ' + los(otro) + ' next season. Your deposit keeps earning for ' + los(J.bando) + ' until then, and moves over by itself after that. It doesn’t move your tokens, and you can cancel it before the season starts.' }] };
 }
 function cobro(m, t) {
   const sig = mia() && J.bando ? siguiente(m, t) : null, ent = mia() && !['cerrar', 'puntos'].includes(sig?.tipo) ? entrar() : null; // el contrato no deja depositar sin ponerse al dia
   zona('cobro', sig ? sig.data + sig.texto : '', () => [bot(sig.boton, () => revisar(sig, 'cobro'))]);
   zona('entrada', ent ? ent.titulo + ent.texto + ent.opciones.map(o => o.boton + o.texto) + aporte : '', () =>
-    [el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'ETH de Sepolia que quieres poner en total', aporte, v => { aporte = v; }) : []),
+    [el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporte', 'Total Sepolia ETH you want to put in', aporte, v => { aporte = v; }) : []),
       ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'entrada')))]);
   const cb = mia() && J.bando && sig?.tipo !== 'cerrar' ? bandoSiguiente(m) : null;
-  zona('bando', cb ? cb.texto + cb.opciones[0].boton : '', () => [el('h3', '', 'Tu bando para la temporada siguiente'), el('p', '', cb.texto), ...cb.opciones.map(o => bot(o.boton, () => revisar(o, 'bando'), 'sec'))]);
+  zona('bando', cb ? cb.texto + cb.opciones[0].boton : '', () => [el('h3', '', 'Your team for next season'), el('p', '', cb.texto), ...cb.opciones.map(o => bot(o.boton, () => revisar(o, 'bando'), 'sec'))]);
   const ret = mia() && J.bando ? retirar(!['cerrar', 'puntos'].includes(sig?.tipo)) : null;
-  zona('retiro', ret ? J.dep + '|' + ret.texto + ret.opciones.map(o => o.boton) + retirada : '', () => [el('h3', '', 'Retirar del juego'), ...(ret.fijo ? [] : campo('retirada', 'LP que quieres retirar', retirada, v => { retirada = v; }, J.dep)),
+  zona('retiro', ret ? J.dep + '|' + ret.texto + ret.opciones.map(o => o.boton) + retirada : '', () => [el('h3', '', 'Withdraw from the game'), ...(ret.fijo ? [] : campo('retirada', 'LP you want to withdraw', retirada, v => { retirada = v; }, J.dep)),
     el('p', '', ret.texto), ...ret.opciones.map(o => bot(o.boton, () => revisar(o, 'retiro'), 'sec'))]);
   const sal = mia() ? salir() : null;
-  zona('salida', sal ? J.lp + '|' + sal.texto + salida + sal.opciones.map(o => o.boton) : '', () => [el('h3', '', 'Sacar tu liquidez de la pool'),
-    ...campo('sacaLp', 'LP que quieres sacar (vacío = todos)', salida, v => { salida = v.trim(); }, J.lp), el('p', '', sal.texto), ...sal.opciones.map(o => bot(o.boton, () => revisar(o, 'salida'), 'sec'))]);
+  zona('salida', sal ? J.lp + '|' + sal.texto + salida + sal.opciones.map(o => o.boton) : '', () => [el('h3', '', 'Take your liquidity out of the pool'),
+    ...campo('sacaLp', 'LP you want to take out (empty = all)', salida, v => { salida = v.trim(); }, J.lp), el('p', '', sal.texto), ...sal.opciones.map(o => bot(o.boton, () => revisar(o, 'salida'), 'sec'))]);
   intercambio();
 }
 let salida = '';
 function salir() {
   if (!J.lp) return null;
   const n = salida ? exacta(salida, J.lp, 4) : J.lp, lp = x => f(uds(x), 4) + ' LP'; // vacio = todos
-  if (!n || n > J.lp) return { texto: 'Escribe una cantidad mayor que 0 y de ' + lp(J.lp) + ' como máximo, o deja el campo vacío para sacarlos todos.', opciones: [] };
+  if (!n || n > J.lp) return { texto: 'Enter an amount greater than 0 and up to ' + lp(J.lp) + ', or leave the field empty to take them all out.', opciones: [] };
   const daEth = n * J.poolEth / J.poolLp, daRbt = n * J.poolRbt / J.poolLp;
-  const texto = 'Tienes ' + lp(J.lp) + ' en la wallet, fuera del juego. Por ' + lp(n) + ' recuperas unos ' + eth(daEth) + ' y ' + rbtTxt(daRbt) + '.';
-  if (J.permisoLp < n) return { texto: texto + ' Son 2 pasos: primero el permiso y después sacarlos.', opciones: [{ a: POOL, data: '0x095ea7b3' + dir(ROUTER) + num(n), boton: 'Paso 1 de 2: dar permiso para ' + lp(n),
-    hecho: 'Permiso dado. Todavía no has sacado nada: falta el paso 2.', texto: 'Permite que Uniswap recoja como máximo ' + lp(n) + ' de tu wallet. Todavía no mueve nada.' }] };
-  return { texto, opciones: [{ a: ROUTER, data: () => sacar(n, daRbt * 99n / 100n, daEth * 99n / 100n), boton: 'Paso 2 de 2: sacar ' + lp(n) + ' de la pool', hecho: 'Hecho. El ETH y los RBT están en tu wallet.',
-    texto: 'Entrega ' + lp(n) + ' a la pool y recibes unos ' + eth(daEth) + ' y ' + rbtTxt(daRbt) + '. Si el precio se mueve más de un 1 % o pasan 20 minutos, se cancela sola. Esos LP dejan de existir y ya no se pueden depositar en el juego.' }] };
+  const texto = 'You have ' + lp(J.lp) + ' in your wallet, outside the game. For ' + lp(n) + ' you get back about ' + eth(daEth) + ' and ' + rbtTxt(daRbt) + '.';
+  if (J.permisoLp < n) return { texto: texto + ' It takes 2 steps: first the permission, then taking them out.', opciones: [{ a: POOL, data: '0x095ea7b3' + dir(ROUTER) + num(n), boton: 'Step 1 of 2: give permission for ' + lp(n),
+    hecho: 'Permission given. You haven’t taken anything out yet: step 2 is left.', texto: 'Lets Uniswap collect at most ' + lp(n) + ' from your wallet. It doesn’t move anything yet.' }] };
+  return { texto, opciones: [{ a: ROUTER, data: () => sacar(n, daRbt * 99n / 100n, daEth * 99n / 100n), boton: 'Step 2 of 2: take ' + lp(n) + ' out of the pool', hecho: 'Done. The ETH and RBT are in your wallet.',
+    texto: 'Hands ' + lp(n) + ' to the pool and you get about ' + eth(daEth) + ' and ' + rbtTxt(daRbt) + '. If the price moves more than 1% or 20 minutes go by, it cancels itself. Those LP stop existing and can no longer be deposited in the game.' }] };
 }
-let compra = true, cantidad = '0,0001', retirada = '0,1';
+let compra = true, cantidad = '0.0001', retirada = '0.1';
 const rbtTxt = x => f(uds(x), 2) + ' RBT';
 // Las mismas cuentas que hace Uniswap. Sin wallet tambien se puede mirar cuanto saldria
 function cambiar() {
   const mio = mia() ? J : null, n = compra || !mio ? aWei(cantidad) : exacta(cantidad, mio.rbt, 2);
   const [entra, sale] = compra ? [E.poolEth, E.poolRbt] : [E.poolRbt, E.poolEth], ver = compra ? eth : rbtTxt, ver2 = compra ? rbtTxt : eth;
-  if (!n) return { texto: 'Escribe una cantidad mayor que 0.' };
-  if (n > entra) return { texto: 'Es demasiado para esta pool. El máximo aquí es ' + ver(entra) + '.' };
+  if (!n) return { texto: 'Enter an amount greater than 0.' };
+  if (n > entra) return { texto: 'That’s too much for this pool. The maximum here is ' + ver(entra) + '.' };
   const c = n * 997n, da = c * sale / (entra * 1000n + c), min = da * 99n / 100n;
-  if (!min) return { texto: 'Esa cantidad es demasiado pequeña.' };
-  const peor = 100 - pc(da * entra, n * sale), q = { da, min, peor, comision: n * 3n / 1000n, ver, ver2, texto: peor > 5 ? 'Pierdes mucho en este cambio. Prueba con menos cantidad.' : '' };
+  if (!min) return { texto: 'That amount is too small.' };
+  const peor = 100 - pc(da * entra, n * sale), q = { da, min, peor, comision: n * 3n / 1000n, ver, ver2, texto: peor > 5 ? 'You lose a lot in this swap. Try a smaller amount.' : '' };
   if (!mio) return q;
   const tengo = compra ? mio.eth : mio.rbt;
-  if (n > tengo) return { ...q, texto: 'Solo tienes ' + ver(tengo) + '.' };
-  if (!compra && mio.permisoPool < n) return { ...q, nota: 'Son 2 pasos: primero el permiso y después el cambio.', opcion: { a: RBT, data: '0x095ea7b3' + dir(ROUTER) + num(n), boton: 'Paso 1 de 2: dar permiso para ' + ver(n), hecho: 'Permiso dado. Todavía no has cambiado nada: falta el paso 2.',
-    texto: 'Permite que Uniswap recoja como máximo ' + ver(n) + ' de tu wallet. Todavía no mueve nada.' } };
-  return { ...q, opcion: { a: ROUTER, valor: compra ? n : 0n, data: () => compra ? comprarRbt(min) : venderRbt(n, min), boton: (compra ? 'Cambiar ' : 'Paso 2 de 2: cambiar ') + ver(n), hecho: 'Cambio hecho.',
-    texto: 'Envía ' + ver(n) + ' a la pool de Uniswap y recibes unos ' + ver2(da) + ', como mínimo ' + ver2(min) + '. Si no se cumple o pasan 20 minutos, se cancela sola.' } };
+  if (n > tengo) return { ...q, texto: 'You only have ' + ver(tengo) + '.' };
+  if (!compra && mio.permisoPool < n) return { ...q, nota: 'It takes 2 steps: first the permission, then the swap.', opcion: { a: RBT, data: '0x095ea7b3' + dir(ROUTER) + num(n), boton: 'Step 1 of 2: give permission for ' + ver(n), hecho: 'Permission given. You haven’t swapped anything yet: step 2 is left.',
+    texto: 'Lets Uniswap collect at most ' + ver(n) + ' from your wallet. It doesn’t move anything yet.' } };
+  return { ...q, opcion: { a: ROUTER, valor: compra ? n : 0n, data: () => compra ? comprarRbt(min) : venderRbt(n, min), boton: (compra ? 'Swap ' : 'Step 2 of 2: swap ') + ver(n), hecho: 'Swap done.',
+    texto: 'Sends ' + ver(n) + ' to the Uniswap pool and you get about ' + ver2(da) + ', at least ' + ver2(min) + '. If that isn’t met, or 20 minutes go by, it cancels itself.' } };
 }
 function intercambio() {
-  const yo = mia() ? J : null, q = cambiar(), [a, b] = compra ? ['ETH', 'RBT'] : ['RBT', 'ETH'], saldo = x => yo ? 'Tienes ' + (x === 'ETH' ? eth(yo.eth) : rbtTxt(yo.rbt)) : '';
+  const yo = mia() ? J : null, q = cambiar(), [a, b] = compra ? ['ETH', 'RBT'] : ['RBT', 'ETH'], saldo = x => yo ? 'You have ' + (x === 'ETH' ? eth(yo.eth) : rbtTxt(yo.rbt)) : '';
   // Con una transaccion en marcha no se puede tocar la cantidad: lo que se ve es lo que se envia
   const enMarcha = paso.zona === 'cambio' && paso.fase && !['fin', 'error'].includes(paso.fase);
   $('cantidad').disabled = $('girar').disabled = $('todoRbt').disabled = !!enMarcha;
@@ -1435,37 +1435,37 @@ function intercambio() {
   if (!enMarcha) {
     pon('recibes', q.da ? q.ver2(q.da).replace(/ \w+$/, '') : '–'); pon('cambioT', q.texto);
     $('cuentas').hidden = !q.da;
-    if (q.da) { pon('cMin', q.ver2(q.min)); pon('cCom', q.ver(q.comision)); pon('cPeor', f(q.peor, 1) + ' % menos'); }
+    if (q.da) { pon('cMin', q.ver2(q.min)); pon('cCom', q.ver(q.comision)); pon('cPeor', f(q.peor, 1) + '% less'); }
   }
-  pon('pPrecio', E.poolEth ? '1 ETH = ' + f(Number(E.poolRbt) / Number(E.poolEth), 0) + ' RBT' : 'Sin liquidez'); pon('pEth', eth(E.poolEth)); pon('pRbt', rbtTxt(E.poolRbt));
+  pon('pPrecio', E.poolEth ? '1 ETH = ' + f(Number(E.poolRbt) / Number(E.poolEth), 0) + ' RBT' : 'No liquidity'); pon('pEth', eth(E.poolEth)); pon('pRbt', rbtTxt(E.poolRbt));
   $('cambioN').hidden = !!yo;
-  pon('cambioN', enMarco ? 'Para cambiar, abre Rabbit directamente en tu navegador.' : conectada && jugador.toLowerCase() !== conectada.cuenta.toLowerCase() ? 'Estás mirando otra dirección. Pulsa Desconectar y vuelve a conectar para usar la tuya.' : conectada ? 'Leyendo tu wallet…' : 'Conecta tu wallet para poder cambiar.');
+  pon('cambioN', enMarco ? 'To swap, open Rabbit directly in your browser.' : conectada && jugador.toLowerCase() !== conectada.cuenta.toLowerCase() ? 'You’re viewing another address. Press Disconnect and connect again to use yours.' : conectada ? 'Reading your wallet…' : 'Connect your wallet to swap.');
   // La cantidad exacta va en la clave: dos cantidades distintas pueden verse igual al redondear
   const o = yo && q.opcion;
   zona('cambio', o ? [compra, cantidad, yo.rbt, q.min, o.boton, o.texto].join('|') : '', () => [...(q.nota ? [el('p', '', q.nota)] : []), bot(o.boton, () => revisar(o, 'cambio'))]);
 }
 function tocarCambio() { if (paso.zona === 'cambio' && ['fin', 'error'].includes(paso.fase)) paso = { fase: null }; pintar(); }
 $('cantidad').addEventListener('input', () => { cantidad = $('cantidad').value; tocarCambio(); });
-$('girar').addEventListener('click', () => { compra = !compra; cantidad = $('cantidad').value = compra ? '0,0001' : '1000'; tocarCambio(); });
+$('girar').addEventListener('click', () => { compra = !compra; cantidad = $('cantidad').value = compra ? '0.0001' : '1000'; tocarCambio(); });
 $('todoRbt').addEventListener('click', () => { if (!mia()) return; cantidad = $('cantidad').value = aTexto(J.rbt); tocarCambio(); });
 const espera = () => dur(Number(E.duracion));
-const fecha = x => new Date(Number(x) * 1000).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const fecha = x => new Date(Number(x) * 1000).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 // Retirar son dos transacciones: pedirlo y, pasada la espera, recogerlo
 function retirar(puedePedir) {
   const lp = x => f(uds(x), 4) + ' LP', hay = J.enEspera > 0n, listo = hay && ahora() >= J.desde + 15n; // margen: la hora de la red va algo por detras
   const partes = [], opciones = [];
   if (listo) {
-    partes.push('Ya puedes recoger ' + lp(J.enEspera) + '.');
-    opciones.push({ data: '0x3ccfd60b', boton: 'Paso 2 de 2: recoger ' + lp(J.enEspera), hecho: 'Recogido. Los LP están en tu wallet.', texto: 'Mueve ' + lp(J.enEspera) + ' del juego a tu wallet. La espera ya ha terminado.' });
-  } else if (hay) partes.push('Has pedido retirar ' + lp(J.enEspera) + '. Podrás recogerlos aquí a partir del ' + fecha(J.desde) + '.');
+    partes.push('You can now collect ' + lp(J.enEspera) + '.');
+    opciones.push({ data: '0x3ccfd60b', boton: 'Step 2 of 2: collect ' + lp(J.enEspera), hecho: 'Collected. The LP are in your wallet.', texto: 'Moves ' + lp(J.enEspera) + ' from the game to your wallet. The wait is over.' });
+  } else if (hay) partes.push('You have asked to withdraw ' + lp(J.enEspera) + '. You can collect them here from ' + fecha(J.desde) + '.');
   if (!J.dep || !puedePedir) return partes.length ? { fijo: true, texto: partes.join(' '), opciones } : null;
   const n = exacta(retirada, J.dep, 4);
-  if (!n || n > J.dep) partes.push('Escribe una cantidad mayor que 0 y de ' + lp(J.dep) + ' como máximo.');
+  if (!n || n > J.dep) partes.push('Enter an amount greater than 0 and up to ' + lp(J.dep) + '.');
   else {
-    partes.push('Tienes ' + lp(J.dep) + ' dentro. Lo que retires deja de sumar puntos al pedirlo y se recoge ' + espera() + ' después.');
-    if (hay) partes.push('Si pides más ahora, la espera vuelve a empezar para todo' + (listo ? ': recoge antes lo que ya está listo.' : '.'));
-    opciones.push({ data: '0x23095721' + num(n), boton: 'Paso 1 de 2: pedir la retirada de ' + lp(n), hecho: 'Retirada pedida. Todavía no están en tu wallet: falta recogerlos cuando acabe la espera.',
-      texto: 'Pide retirar ' + lp(n) + '. Dejan de sumar puntos ahora mismo y podrás recogerlos dentro de ' + espera() + '. No se puede cancelar.' + (hay ? ' Atención: ya tienes ' + lp(J.enEspera) + ' pedidos, y la espera vuelve a empezar para todo.' : '') + ' Los puntos y premios que ya tienes no se pierden.' });
+    partes.push('You have ' + lp(J.dep) + ' inside. What you withdraw stops earning points when you request it, and is collected ' + espera() + ' later.');
+    if (hay) partes.push('If you request more now, the wait starts again for everything' + (listo ? ': collect what is ready first.' : '.'));
+    opciones.push({ data: '0x23095721' + num(n), boton: 'Step 1 of 2: request the withdrawal of ' + lp(n), hecho: 'Withdrawal requested. They aren’t in your wallet yet: you still have to collect them when the wait ends.',
+      texto: 'Asks to withdraw ' + lp(n) + '. They stop earning points right away and you can collect them after ' + espera() + '. This can’t be cancelled.' + (hay ? ' Careful: you already have ' + lp(J.enEspera) + ' requested, and the wait starts again for everything.' : '') + ' You keep the points and prizes you already have.' });
   }
   return { texto: partes.join(' '), opciones };
 }
@@ -1484,14 +1484,14 @@ async function revisar(tx, z) {
     const [, gas, precio, saldo] = await rpc([['eth_call', [ll, 'latest']], ['eth_estimateGas', [ll]], ['eth_gasPrice', []], ['eth_getBalance', [de, 'latest']]]);
     const coste = BigInt(gas) * BigInt(precio);
     if (paso !== este) return;
-    if (BigInt(saldo) < coste + tx.valor) throw new Error('no tienes ETH de Sepolia suficiente. Es gratis: la guía explica cómo conseguirlo');
-    poner({ fase: 'revisar', tx, de, msg: 'Simulada y funciona. Comisión de red aproximada: ' + (Number(coste) / 1e18).toLocaleString('es-ES', { maximumSignificantDigits: 2 }) + ' ETH de Sepolia, sin valor real. Una vez confirmada no se puede deshacer.' });
-  } catch (err) { if (paso === este) poner({ fase: 'error', msg: 'No se ha enviado nada. La comprobación ha fallado: ' + err.message }); }
+    if (BigInt(saldo) < coste + tx.valor) throw new Error('you don’t have enough Sepolia ETH. It’s free: the guide explains how to get it');
+    poner({ fase: 'revisar', tx, de, msg: 'Simulated, and it works. Approximate network fee: ' + (Number(coste) / 1e18).toLocaleString('en-GB', { maximumSignificantDigits: 2 }) + ' Sepolia ETH, with no real value. Once confirmed, it can’t be undone.' });
+  } catch (err) { if (paso === este) poner({ fase: 'error', msg: 'Nothing was sent. The check failed: ' + err.message }); }
 }
 async function enviar() {
   if (paso.fase !== 'revisar') return;
   const { tx, de } = paso, w = conectada;
-  if (!w || w.cuenta !== de) return poner({ fase: 'error', msg: 'Has cambiado de cuenta. No se ha enviado nada.' });
+  if (!w || w.cuenta !== de) return poner({ fase: 'error', msg: 'You have changed accounts. Nothing was sent.' });
   poner({ fase: 'wallet' });
   let hash;
   try {
@@ -1503,12 +1503,12 @@ async function enviar() {
         await w.p.request({ method: 'wallet_addEthereumChain', params: [{ chainId: '0xaa36a7', chainName: 'Sepolia', rpcUrls: [RPC],
           nativeCurrency: { name: 'Sepolia ETH', symbol: 'ETH', decimals: 18 }, blockExplorerUrls: ['https://sepolia.etherscan.io'] }] });
       }
-      if (BigInt(await w.p.request({ method: 'eth_chainId' })) !== 11155111n) throw new Error('la wallet no está en Sepolia');
+      if (BigInt(await w.p.request({ method: 'eth_chainId' })) !== 11155111n) throw new Error('the wallet is not on Sepolia');
     }
     hash = await w.p.request({ method: 'eth_sendTransaction', params: [{ from: de, to: tx.a, data: tx.data, value: '0x' + tx.valor.toString(16), chainId: '0xaa36a7' }] });
-    if (!/^0x[0-9a-fA-F]{64}$/.test(hash)) throw new Error('respuesta inesperada');
+    if (!/^0x[0-9a-fA-F]{64}$/.test(hash)) throw new Error('unexpected response');
   } catch (err) {
-    return poner({ fase: 'error', msg: err?.code === 4001 ? 'La has rechazado en la wallet. No se ha enviado nada.' : 'La wallet ha devuelto un error: ' + (err?.message || 'desconocido') + '. Mira en ella si llegó a enviarse antes de repetir.' });
+    return poner({ fase: 'error', msg: err?.code === 4001 ? 'You rejected it in your wallet. Nothing was sent.' : 'The wallet returned an error: ' + (err?.message || 'unknown') + '. Check in it whether it was sent before trying again.' });
   }
   poner({ fase: 'espera', hash });
   for (let i = 0; i < 60; i++) {
@@ -1516,17 +1516,17 @@ async function enviar() {
     let rec = null;
     try { [rec] = await rpc([['eth_getTransactionReceipt', [hash]]], true); } catch {}
     if (!rec) continue;
-    if (BigInt(rec.status) !== 1n) return poner({ fase: 'error', hash, msg: 'La transacción ha fallado en la red. Solo se ha gastado la comisión.' });
+    if (BigInt(rec.status) !== 1n) return poner({ fase: 'error', hash, msg: 'The transaction failed on the network. Only the fee was spent.' });
     // Se vuelve a leer antes de ofrecer el siguiente cobro, para no repetir el mismo
     for (let k = 0; k < 15; k++) {
       await cargar(); while (cargando) await new Promise(z => setTimeout(z, 200));
       if (BigInt(E.bloque) >= BigInt(rec.blockNumber)) break;
       await new Promise(z => setTimeout(z, 2000));
     }
-    if (BigInt(E.bloque) < BigInt(rec.blockNumber)) return poner({ fase: 'atasco', hash, msg: 'Confirmada, pero no se han podido leer los datos nuevos. Recarga la página antes de seguir.' });
-    return poner({ fase: 'fin', hash, msg: tx.tipo === 'cobrar' ? 'Cobrado. Los RBT ya están en tu wallet.' : tx.hecho || 'Hecho. Ya puedes seguir con el siguiente paso.' });
+    if (BigInt(E.bloque) < BigInt(rec.blockNumber)) return poner({ fase: 'atasco', hash, msg: 'Confirmed, but the new data couldn’t be read. Reload the page before going on.' });
+    return poner({ fase: 'fin', hash, msg: tx.tipo === 'cobrar' ? 'Claimed. The RBT are in your wallet.' : tx.hecho || 'Done. You can go on to the next step.' });
   }
-  poner({ fase: 'error', hash, msg: 'Está tardando más de lo normal. Mira en Etherscan si se ha confirmado antes de repetir.' });
+  poner({ fase: 'error', hash, msg: 'It’s taking longer than usual. Check on Etherscan whether it was confirmed before trying again.' });
 }
 
 // ---- Wallet: para conectar solo se le pide la direccion ----
@@ -1536,35 +1536,35 @@ const recordada = () => { try { return localStorage.getItem('rabbit-wallet'); } 
 // Sin wallet: en el movil se abre esta misma pagina dentro de la app de MetaMask; en el ordenador, la guia para instalar una
 const movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function sinWallet() {
-  const k = el('a', 'boton', movil ? 'Abrir en MetaMask' : 'Cómo instalar una');
-  k.href = movil ? 'https://link.metamask.io/dapp/' + location.host + location.pathname : 'guia.html#wallet';
+  const k = el('a', 'boton', movil ? 'Open in MetaMask' : 'How to install one');
+  k.href = movil ? 'https://link.metamask.io/dapp/' + location.host + location.pathname : 'guide.html#wallet';
   return k;
 }
 function botones() {
   $('olvidar').hidden = !conectada;
   $('conectar').replaceChildren(...(conectada ? [] : [...wallets.values()].map(w => {
-    const b = el('button', '', 'Conectar ' + w.nombre); b.type = 'button';
+    const b = el('button', '', 'Connect ' + w.nombre); b.type = 'button';
     b.addEventListener('click', () => conectar(w)); return b;
   })));
   const web = location.protocol !== 'file:';
   if (!conectada && !wallets.size && web && !enMarco) $('conectar').replaceChildren(sinWallet());
-  if (enMarco) { $('conectar').replaceChildren(); pon('wEstado', 'Estás viendo Rabbit dentro de otra página. Para jugar, ábrelo directamente en tu navegador.'); return; }
+  if (enMarco) { $('conectar').replaceChildren(); pon('wEstado', 'You’re viewing Rabbit inside another page. To play, open it directly in your browser.'); return; }
   if (!conectada) pon('wEstado', wallets.size ? '' : location.protocol === 'file:'
-    ? 'Para conectar la wallet, abre la web con el comando de web/servidor.pl. Con doble clic, el navegador no deja que la wallet la vea.'
-    : (movil ? 'En el móvil se juega desde el navegador que lleva dentro la app de la wallet. Este botón abre Rabbit ahí. Con otra wallet, abre su app y escribe allí la dirección de esta página.' : 'No se ha encontrado ninguna wallet en este navegador. Cuando la instales, recarga la página.'));
+    ? 'To connect a wallet, open the site through a web server. If you open the file with a double click, the browser hides it from the wallet.'
+    : (movil ? 'On a phone you play from the browser inside your wallet app. This button opens Rabbit there. With another wallet, open its app and type this page’s address there.' : 'No wallet was found in this browser. Once you install one, reload the page.'));
 }
 function usar(w, cuentas) {
   const a = cuentas?.[0];
   if (!a) { conectada = null; soltar(); recordar(null); botones(); pintar(); return; }
   conectada = w; w.cuenta = a; recordar(w.id); botones();
   soltar();
-  pon('wEstado', 'Conectado con ' + w.nombre + ': ' + a.slice(0, 8) + '…' + a.slice(-6));
+  pon('wEstado', 'Connected with ' + w.nombre + ': ' + a.slice(0, 8) + '…' + a.slice(-6));
   elegir(a);
 }
 async function conectar(w) {
   pon('wEstado', '');
   try { usar(w, await w.p.request({ method: 'eth_requestAccounts' })); }
-  catch (err) { pon('wEstado', err?.code === 4001 ? 'Has cancelado la conexión.' : err?.code === -32002 ? 'La wallet ya tiene una petición abierta. Ábrela para responder.' : 'La wallet no ha respondido. Desbloquéala y prueba otra vez.'); }
+  catch (err) { pon('wEstado', err?.code === 4001 ? 'You cancelled the connection.' : err?.code === -32002 ? 'Your wallet already has a request open. Open it to respond.' : 'The wallet didn’t respond. Unlock it and try again.'); }
 }
 function anadir(id, nombre, p) {
   if (enMarco || !p?.request || wallets.has(id) || [...wallets.values()].some(w => w.p === p)) return;
@@ -1585,7 +1585,7 @@ $('olvidar').addEventListener('click', () => {
 });
 
 // ---- Paginas: juego, intercambio y clasificacion. Es un solo archivo para no perder la wallet al pasar de una a otra ----
-const PAGINAS = new Map([['juego', 'Rabbit: Conejos contra Liebres'], ['intercambio', 'Intercambio de ETH y RBT: Rabbit'], ['clasificacion', 'Clasificación: Rabbit']]);
+const PAGINAS = new Map([['juego', 'Rabbit: Rabbits vs Hares'], ['intercambio', 'Swap ETH and RBT: Rabbit'], ['clasificacion', 'Ranking: Rabbit']]);
 function irA() {
   const h = location.hash.slice(1), v = h !== 'juego' && PAGINAS.has(h) ? h : 'juego', cambia = v !== vista;
   vista = v; document.title = PAGINAS.get(v);
@@ -1609,7 +1609,7 @@ $('cantidad').value = cantidad;
 // ---- Arranque ----
 function elegir(a) {
   a = a.trim();
-  if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { pon('errj', 'Esa dirección no es válida. Empieza por 0x y tiene 42 caracteres en total.'); return; }
+  if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { pon('errj', 'That address isn’t valid. It starts with 0x and has 42 characters in total.'); return; }
   pon('errj', ''); soltar(); $('direccion').value = a; jugador = a; J = null; pintar();
   try { localStorage.setItem('rabbit-jugador', a); } catch {}
   cargar();
@@ -1617,9 +1617,9 @@ function elegir(a) {
 $('buscar').addEventListener('submit', ev => { ev.preventDefault(); elegir($('direccion').value); });
 document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => elegir(b.dataset.w)));
 window.rabbitListo = true; $('aviso').hidden = true; $('reintentar').onclick = cargar;
-[['Juego', JUEGO], ['Pool de Uniswap', POOL], ['Router de Uniswap', ROUTER], ['RBT', RBT]].forEach(([n, a], i) => {
+[['Game', JUEGO], ['Uniswap pool', POOL], ['Uniswap router', ROUTER], ['RBT', RBT]].forEach(([n, a], i) => {
   const k = el('a', '', n); k.href = 'https://sepolia.etherscan.io/address/' + a; k.target = '_blank'; k.rel = 'noopener noreferrer';
-  $('contratos').append(i ? ', ' : 'Contratos en Etherscan: ', k);
+  $('contratos').append(i ? ', ' : 'Contracts on Etherscan: ', k);
 });
 irA();
 let guardado = ''; try { guardado = localStorage.getItem('rabbit-jugador') || ''; } catch {}
