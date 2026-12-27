@@ -67,8 +67,8 @@ button.sec{background:var(--papel2)}
 /* En el movil, arriba el nombre, la ayuda y el idioma, y abajo las paginas del juego en tres casillas iguales */
 @media(max-width:700px){.caja{padding:20px 18px}
 .cabecera .in{gap:6px;padding-block:6px 8px}.cabecera nav{display:contents}
-.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 40%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
-.cabecera nav a:nth-child(n+5){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
+.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 28%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
+.cabecera nav a:nth-child(n+6){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
 .pie nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:21px}.boton{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Propio de la guia y los documentos */
@@ -97,7 +97,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 </style>
 </head>
 <body>
-<header class="cabecera"><div class="in"><a class="marca" href="index.html">Rabbit</a><nav aria-label="Pages"><a href="index.html">Play</a><a href="index.html#intercambio">Swap</a><a href="index.html#clasificacion">Ranking</a><a href="index.html#perfil">My profile</a><a href="guide.html">Guide</a><a href="docs.html" aria-current="page">Documents</a><a id="idioma" class="idioma" href="es/documentos.html" lang="es" hreflang="es" aria-label="Versión en español">ES</a></nav></div></header>
+<header class="cabecera"><div class="in"><a class="marca" href="index.html">Rabbit</a><nav aria-label="Pages"><a href="index.html">Play</a><a href="index.html#intercambio">Swap</a><a href="index.html#earn">Earn</a><a href="index.html#clasificacion">Ranking</a><a href="index.html#perfil">My profile</a><a href="guide.html">Guide</a><a href="docs.html" aria-current="page">Documents</a><a id="idioma" class="idioma" href="es/documentos.html" lang="es" hreflang="es" aria-label="Versión en español">ES</a></nav></div></header>
 <div class="tira" aria-hidden="true"></div><div class="hierba" aria-hidden="true"></div>
 <main><h1 class="cartel">Rabbit documents</h1><div class="caja">
 <p style="margin-top:12px">This is how Rabbit works on the inside: the rules, the token, the plans, the contracts and who controls what. If you just want to play, start with the <a href="guide.html">guide</a>.</p>
@@ -105,6 +105,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <nav class="indice" aria-label="Contents"><ul>
 <li><a href="#what">What Rabbit is</a></li>
 <li><a href="#rules">Game rules</a></li>
+<li><a href="#farm">Earn: the farm</a></li>
 <li><a href="#tokenomics">Tokenomics</a></li>
 <li><a href="#roadmap">Roadmap</a></li>
 <li><a href="#contracts">Contracts</a></li>
@@ -149,6 +150,16 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <h3>Leaving</h3>
 <p>You can request a withdrawal at any time. What you withdraw stops earning points and can be collected one round later. If you request another withdrawal while you wait, the wait starts again for everything pending.</p>
 
+<h2 class="cartel" id="farm">Earn: the farm</h2>
+<p>The farm is for people who don’t want to play. You leave your LP, which is your share of the pool, and get RBT every second. There are no teams, game rounds or medals.</p>
+<ul>
+<li>The first farm round shares out 10,000 RBT a day among everyone, for 90 days: 900,000 in total. You get a part that matches your share of the LP inside at each moment.</li>
+<li>Whoever created Rabbit puts them in, from their own. The farm can’t create RBT.</li>
+<li>You take your LP out whenever you want, with no wait, and what you have earned is still yours.</li>
+<li>Each LP is in one place only: the farm or the game. You can split yours between the two.</li>
+<li>Whatever is released while nobody is inside is kept for the next farm round. Whether there will be one isn’t decided.</li>
+</ul>
+
 <h2 class="cartel" id="tokenomics">Tokenomics</h2>
 <p>“Tokenomics” means how many tokens there are, how they are created and who gets them. Right now, RBT is only used for the pool and as the game’s prize.</p>
 <table class="lista">
@@ -156,6 +167,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <tr><th scope="row">Created at the start</th><td>10 million, all for whoever created Rabbit. Part of it is in the pool.</td></tr>
 <tr><th scope="row">Locked</th><td>2 million of those held by whoever created Rabbit. None can leave until 27 June 2027. After that they are released little by little, until 24 December 2028.</td></tr>
 <tr><th scope="row">Game prizes</th><td>Up to 100,000 RBT per round. It drops by 10% every 52 rounds.</td></tr>
+<tr><th scope="row">Farm rewards</th><td>900,000 RBT over 90 days, from those that already existed. They aren’t new.</td></tr>
 <tr><th scope="row">Most this game can create</th><td>52 million, adding up every prize from beginning to end.</td></tr>
 </table>
 <p>At most, this game’s prizes add up to:</p>
@@ -189,6 +201,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <dt>RBT token</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xa4153448d3C3241c7d2e689783546296bD726b7A" target="_blank" rel="noopener noreferrer">0xa4153448d3C3241c7d2e689783546296bD726b7A</a><br><a href="https://repo.sourcify.dev/11155111/0xa4153448d3C3241c7d2e689783546296bD726b7A" target="_blank" rel="noopener noreferrer">See the code</a></dd>
 <dt>Current game</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x0bB389Df8bf107fD94579C9DadC2d8bd5509FDF9" target="_blank" rel="noopener noreferrer">0x0bB389Df8bf107fD94579C9DadC2d8bd5509FDF9</a><br><a href="https://repo.sourcify.dev/11155111/0x0bB389Df8bf107fD94579C9DadC2d8bd5509FDF9" target="_blank" rel="noopener noreferrer">See the code</a></dd>
 <dt>Season medals</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x1A51B1Df8c42B40cb4D67975c15DA4561b599641" target="_blank" rel="noopener noreferrer">0x1A51B1Df8c42B40cb4D67975c15DA4561b599641</a><br><a href="https://repo.sourcify.dev/11155111/0x1A51B1Df8c42B40cb4D67975c15DA4561b599641" target="_blank" rel="noopener noreferrer">See the code</a></dd>
+<dt>ETH/RBT pool farm</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x33835fBc77fF5514a75a9762F1541B7C4ee76f8B" target="_blank" rel="noopener noreferrer">0x33835fBc77fF5514a75a9762F1541B7C4ee76f8B</a><br><a href="https://repo.sourcify.dev/11155111/0x33835fBc77fF5514a75a9762F1541B7C4ee76f8B" target="_blank" rel="noopener noreferrer">See the code</a></dd>
 <dt>ETH/RBT pool (Uniswap v2)</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x972B08A799de6bDF0c18dA021dBED6C3D6EFa1df" target="_blank" rel="noopener noreferrer">0x972B08A799de6bDF0c18dA021dBED6C3D6EFa1df</a></dd>
 <dt>Uniswap router, which makes the swaps in the pool</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3" target="_blank" rel="noopener noreferrer">0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3</a></dd>
 <dt>Lock holding 2 million RBT from whoever created Rabbit</dt><dd><a class="dir" href="https://sepolia.etherscan.io/address/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">0x52f9232a958eF4f19b66ccEaB93320692361dA7e</a><br><a href="https://repo.sourcify.dev/11155111/0x52f9232a958eF4f19b66ccEaB93320692361dA7e" target="_blank" rel="noopener noreferrer">See the code</a></dd>
@@ -209,7 +222,8 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 </ul>
 <h3>They can’t</h3>
 <ul>
-<li>Take out what you have deposited in the game, or stop you from withdrawing it.</li>
+<li>Take out what you have deposited in the game or the farm, or stop you from withdrawing it.</li>
+<li>Take back the RBT they have put in the farm, or lower the payout of a running round.</li>
 <li>Change the rules of the current game. Changing them means creating another game, and each person decides whether to move.</li>
 <li>Take out the 2 million locked RBT early, or change the dates.</li>
 <li>Raise the maximum of 100 million RBT.</li>
@@ -227,7 +241,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 <p class="clave">Rabbit will never ask for your recovery phrase, your password or real money. If someone does so in its name, it’s a scam.</p>
 </div></main>
 <footer class="pie"><div class="in">
-<nav aria-label="Footer"><a href="index.html">Play</a><a href="index.html#intercambio">Swap</a><a href="index.html#clasificacion">Ranking</a><a href="index.html#perfil">My profile</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a href="docs.html#tokenomics">Tokenomics</a><a href="docs.html#roadmap">Roadmap</a><a href="docs.html#contracts">Contracts</a><a href="docs.html#security">Security</a></nav>
+<nav aria-label="Footer"><a href="index.html">Play</a><a href="index.html#intercambio">Swap</a><a href="index.html#earn">Earn</a><a href="index.html#clasificacion">Ranking</a><a href="index.html#perfil">My profile</a><a href="guide.html">Guide</a><a href="docs.html">Documents</a><a href="docs.html#tokenomics">Tokenomics</a><a href="docs.html#roadmap">Roadmap</a><a href="docs.html#contracts">Contracts</a><a href="docs.html#security">Security</a></nav>
 <p>Contact: <a href="mailto:rabbitpool@proton.me">rabbitpool@proton.me</a>. On X: <a href="https://x.com/RabbitpoolPlay" target="_blank" rel="noopener noreferrer">@RabbitpoolPlay</a>. Questions? <a href="https://discord.gg/XKu2xuDTCw" target="_blank" rel="noopener noreferrer">Rabbit Discord</a></p>
 <p>Rabbit, a test on the Sepolia network. No real money. Data checked on 27 December 2026.</p>
 </div></footer>

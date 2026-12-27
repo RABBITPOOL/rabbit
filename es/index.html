@@ -67,8 +67,8 @@ button.sec{background:var(--papel2)}button:disabled{opacity:.55;cursor:default}
 /* En el movil, arriba el nombre, la ayuda y el idioma, y abajo las paginas del juego en tres casillas iguales */
 @media(max-width:700px){.caja{padding:20px 18px}
 .cabecera .in{gap:6px;padding-block:6px 8px}.cabecera nav{display:contents}
-.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 40%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
-.cabecera nav a:nth-child(n+5){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
+.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 28%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
+.cabecera nav a:nth-child(n+6){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
 .pie nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:21px}.boton{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Propio del juego */
@@ -183,6 +183,7 @@ input{flex:1 1 300px;font:600 16px/1.2 ui-monospace,Consolas,monospace;padding:0
 .datos dt{color:var(--mut);font-size:23px}
 .datos dd{margin:0}
 .datos dd.num{font:400 36px/1.1 Pixel,ui-monospace,monospace;margin:2px 0}
+.datos.farm{padding:18px 0 4px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .datos small{font-size:15px;color:var(--mut)}
 ol{list-style:none;margin:0;padding:0}
 #hist li{display:grid;grid-template-columns:130px 150px 1fr;gap:6px 20px;align-items:center;padding:12px 0}
@@ -215,7 +216,7 @@ ol{list-style:none;margin:0;padding:0}
 </style>
 </head>
 <body>
-<header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Páginas"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="#perfil">Mi perfil</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a id="idioma" class="idioma" href="../index.html" lang="en" hreflang="en" aria-label="English version">EN</a></nav></div></header>
+<header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Páginas"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#earn">Earn</a><a href="#clasificacion">Clasificación</a><a href="#perfil">Mi perfil</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a id="idioma" class="idioma" href="../index.html" lang="en" hreflang="en" aria-label="English version">EN</a></nav></div></header>
 <div class="prueba"><p class="in"><b>Es una prueba en la red Sepolia, sin dinero real.</b> Ni su ETH ni los RBT tienen valor, y jugar no da derecho a nada. No envíes nunca dinero de verdad. El código no está auditado.</p></div>
 <div id="aviso" role="alert" hidden><div class="in"><span id="avisoT"></span><button id="reintentar" type="button">Reintentar</button></div></div>
 <script>
@@ -266,7 +267,7 @@ setTimeout(() => {
     <dl class="datos" id="jDatos"></dl>
   </div></div>
   <div class="caja con" id="aPerfil" hidden><i class="ic i-copa"></i><div><h3 id="aPerfilT"></h3><p class="nota">En el perfil están las medallas, el puesto en la clasificación y todo lo que hay dentro del juego.</p><a class="boton sec" id="aPerfilB" href="#perfil">Ver mi perfil</a></div></div>
-  <div class="zonas">
+  <div class="zonas" id="zonasJuego">
   <div class="zona caja" id="cobro" aria-live="polite" hidden></div>
   <div class="zona caja" id="entrada" aria-live="polite" hidden></div>
   <div class="zona caja" id="bando" aria-live="polite" hidden></div>
@@ -325,6 +326,43 @@ setTimeout(() => {
 </div></section>
 </div>
 
+<div data-vista="earn" hidden>
+<section class="band"><div class="in">
+  <h2 class="cartel">Earn</h2>
+  <div class="dos">
+    <div class="caja"><h3>Sin bandos ni batallas</h3><p class="nota">Pon ETH y RBT en la pool, recibe LP y déjalos en la farm. Cobras RBT cada segundo, según tu parte, y sacas tus LP cuando quieras.</p><p class="nota">¿Prefieres competir? Los mismos LP sirven para <a href="#jugar">jugar</a>, pero cada LP solo puede estar en un sitio: en la farm o en el juego.</p></div>
+    <div class="hueco" data-hueco="earn"></div>
+  </div>
+  <div class="caja" style="margin-top:26px"><h3>Farm ETH/RBT</h3><p class="nota" id="fEstado" role="status">Leyendo la farm…</p>
+    <dl class="datos farm" id="fDatos" hidden>
+      <div><dt>Tus LP en la farm</dt><dd class="num" id="fMio">–</dd><small id="fParte"></small></div>
+      <div><dt>Tus RBT por cobrar</dt><dd class="num" id="fGanado">–</dd><small>Suben cada segundo mientras dure la ronda</small></div>
+      <div><dt>Reparto entre todos</dt><dd class="num" id="fDia">–</dd><small>Al día</small></div>
+      <div><dt>LP en la farm</dt><dd class="num" id="fTotal">–</dd><small>De todo el mundo</small></div>
+      <div><dt>Le toca a cada LP</dt><dd class="num" id="fPorLp">–</dd><small>Al día, con los LP que hay ahora. Baja si entra más gente</small></div>
+    </dl></div>
+  <div class="zonas" id="zonasEarn">
+  <div class="zona caja" id="fCobro" aria-live="polite" hidden></div>
+  <div class="zona caja" id="fEntrada" aria-live="polite" hidden></div>
+  <div class="zona caja" id="fSalida" aria-live="polite" hidden></div>
+  </div>
+</div></section>
+<section class="band"><div class="in">
+  <h2 class="cartel">Pools</h2>
+  <div class="dos">
+    <div class="caja"><h3>ETH/RBT</h3><dl class="cuentas">
+      <div><dt>Precio</dt><dd id="fPrecio">–</dd></div>
+      <div><dt>ETH en la pool</dt><dd id="fPoolEth">–</dd></div>
+      <div><dt>RBT en la pool</dt><dd id="fPoolRbt">–</dd></div>
+      <div><dt>LP en el juego</dt><dd id="fJuego">–</dd></div>
+      <div><dt>LP en la farm</dt><dd id="fFarm">–</dd></div>
+      <div><dt>Comisión de cada cambio</dt><dd>0,3 %</dd></div>
+    </dl><p class="nota">Es la única pool por ahora. La comisión de cada cambio se queda en la pool y se reparte entre todos los LP, estén donde estén.</p></div>
+    <div class="caja"><h3>Antes de entrar</h3><p class="nota">Al sacar tus LP de la pool puede que recuperes menos de lo que valdrían tus monedas si las hubieras guardado. Pasa cuando el precio cambia.</p><p class="nota">Los premios de la farm salen de una cantidad fija de RBT que ha puesto quien creó Rabbit. No se crean RBT nuevos, y cuando se acaban, se acaba la ronda.</p><p class="nota">Todo es de prueba, no tiene valor y el contrato no está auditado.</p></div>
+  </div>
+</div></section>
+</div>
+
 <div data-vista="clasificacion" hidden>
 <section class="band"><div class="in">
   <h2 class="cartel">Clasificación</h2>
@@ -366,7 +404,7 @@ setTimeout(() => {
     <p class="nota" id="eAviso" role="status"></p></div>
 </dialog>
 <footer class="pie"><div class="in">
-<nav aria-label="Pie de página"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="#perfil">Mi perfil</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a href="documentos.html#tokenomics">Tokenomics</a><a href="documentos.html#ruta">Hoja de ruta</a><a href="documentos.html#contratos">Contratos</a><a href="documentos.html#seguridad">Seguridad</a></nav>
+<nav aria-label="Pie de página"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#earn">Earn</a><a href="#clasificacion">Clasificación</a><a href="#perfil">Mi perfil</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a href="documentos.html#tokenomics">Tokenomics</a><a href="documentos.html#ruta">Hoja de ruta</a><a href="documentos.html#contratos">Contratos</a><a href="documentos.html#seguridad">Seguridad</a></nav>
 <p>Contacto: <a href="mailto:rabbitpool@proton.me">rabbitpool@proton.me</a>. En X: <a href="https://x.com/RabbitpoolPlay" target="_blank" rel="noopener noreferrer">@RabbitpoolPlay</a>. Para preguntar: <a href="https://discord.gg/XKu2xuDTCw" target="_blank" rel="noopener noreferrer">Discord de Rabbit</a></p>
 <p>Red de pruebas Sepolia, sin dinero real. En esta prueba cada semana dura <span id="rD">1 día</span>.</p><p id="contratos"></p>
 </div></footer>
@@ -772,6 +810,8 @@ const BLOQUE_JUEGO = 12422867;
 const ROUTER = '0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3';
 // Contrato de medallas (RabbitMedals). Si se deja vacio, se ven las semanas que llevas, pero no se ofrece recoger nada
 const MEDALLAS = '0x1A51B1Df8c42B40cb4D67975c15DA4561b599641';
+// Farm de la pool (RabbitFarm). Mientras no exista en la red, la pagina Earn lo dice y no ofrece depositar
+const FARM = '0x33835fBc77fF5514a75a9762F1541B7C4ee76f8B';
 const RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
 const MAX_SEMANAS = 200n, SEL_CATCHUP = '7503a52c';
 
@@ -876,6 +916,29 @@ async function leerPrecio(e) {
   normal = { v: Precio.normal(logs, e.rbtPrimero, desde, hasta) ?? Number(e.poolRbt) / Number(e.poolEth), bloque: hasta };
 }
 const sinPrecio = () => !normal || Number(E.bloque) - normal.bloque > 300;
+// ---- Farm: el juego no depende de esta lectura ----
+const granja = { vale: false, falta: false, fallo: false, dato: null, mia: null };
+async function leerFarm(e, a) {
+  if (!granja.vale) {
+    const [codigo] = await rpc([['eth_getCode', [FARM, e.bloque]]]);
+    granja.falta = codigo === '0x';
+    if (granja.falta) return;
+    const [[lp], [rbt]] = await leer([[FARM, '0x313c06a0'], [FARM, '0x18f7d862']], e.bloque);
+    if (lp !== BigInt(POOL) || rbt !== BigInt(RBT)) throw new Error('la farm no es de esta pool');
+    granja.vale = true;
+  }
+  const r = await leer([...['0x2c4e722e', '0xc02e580e', '0xc0463711', '0x78c426e4', '0x817b1cd2'].map(d => [FARM, d]),
+    ...(a ? [[FARM, '0x5e5c06e2' + dir(a)], [POOL, '0xdd62ed3e' + dir(a) + dir(FARM)]] : [])], e.bloque);
+  if (granja.dato?.hora > e.hora) return; // una lectura vieja que llega tarde no pisa a la nueva
+  granja.dato = { hora: e.hora, ritmo: r[0][0], fin: r[1][0], ult: r[2][0], porLp: r[3][0], total: r[4][0] };
+  if (a === jugador) granja.mia = a ? { a, dep: r[5][0], pagado: r[5][1], debe: r[5][2], permiso: r[6][0] } : null;
+}
+const miFarm = () => J && granja.mia?.a === J.a ? granja.mia : null;
+// Lo mismo que earned() del contrato, para verlo subir sin preguntar a la red
+function premioFarm(t) {
+  const d = granja.dato, g = miFarm(), h = t < d.fin ? t : d.fin;
+  return g.debe + g.dep * (d.porLp + (h > d.ult && d.total ? d.ritmo * (h - d.ult) * 10n ** 18n / d.total : 0n) - g.pagado) / 10n ** 18n;
+}
 // que: compra, venta, entrar o aportar. Devuelve '' si no hay nada que avisar
 function precioRaro(que) {
   if (sinPrecio() || !normal.v) return '';
@@ -1242,10 +1305,12 @@ async function cargar() {
     E = e; leido = Date.now();
     if (a === jugador) J = j;
     leerPrecio(e).then(pintar, () => {});
+    const pf = leerFarm(e, a).then(() => { granja.fallo = false; }, () => { granja.fallo = true; granja.mia = null; }).then(pintar);
     // Tras una transaccion se espera a las medallas, para no volver a ofrecer la que se acaba de recoger. Si falla, se deja de ofrecer
     const pm = leerMedallas(e, a).catch(() => { med.mias = null; });
     pm.then(() => leerMedallasDeTodos(e)).then(pintar, () => {});
     if (paso.fase === 'espera' && paso.zona === 'medalla') await pm; else pm.then(pintar);
+    if (paso.fase === 'espera' && FARM_ZONAS.includes(paso.zona)) await pf;
     $('aviso').hidden = true;
     pintar(); historial();
     contar(e); // sin esperar: el marcador no depende de esto
@@ -1295,6 +1360,7 @@ function pintar() {
   try { clasificacion(m, t); } catch {}
   try { perfil(m, t); } catch {}
   try { tablon(t); } catch {}
+  try { earn(m, t); } catch {}
 }
 function ficha(m, t) {
   $('ficha').hidden = !J;
@@ -1321,6 +1387,7 @@ function ficha(m, t) {
       ['Depositado en el juego', f(uds(J.dep)) + ' LP', 'Suma puntos cada segundo']);
   }
   if (J.enEspera) filas.push(['Esperando para recoger', f(uds(J.enEspera)) + ' LP', 'No suma puntos']);
+  if (miFarm()?.dep) filas.push(['LP en la farm', f(uds(miFarm().dep)), 'Cobran RBT, no suman puntos']);
   filas.push(['LP en la wallet', f(uds(J.lp)), 'Fuera del juego, no suma puntos'], ['RBT en la wallet', f(uds(J.rbt)), 'Saldo del token']);
   const dl = $('jDatos');
   if (dl.children.length !== filas.length) dl.replaceChildren(...filas.map(() => { const d = el('div'); d.append(el('dt'), el('dd', 'num'), el('small')); return d; }));
@@ -1467,7 +1534,7 @@ function entrarJunto(aunqueNo) {
   return { titulo: J.dep ? 'Depositar más' : 'Entra con una sola firma', cantidad: nuevo, texto: texto + (J.bando ? '' : ' Elige tu bando: te quedas en él hasta que termine la temporada.'), aviso,
     opciones: J.bando ? [opcion(0)] : [opcion(1), opcion(2)] };
 }
-// Pasos 2 a 4: de ETH a LP
+// Pasos 2 a 4: de ETH a LP. Los usan el juego y la farm
 function conseguirLp() {
   const total = aWei(aporte), mitad = total / 2n, base = { cantidad: true, titulo: 'Consigue tu parte de la pool' };
   if (!total || total > J.poolEth) return { ...base, texto: 'Escribe una cantidad mayor que 0 y de ' + eth(J.poolEth) + ' como máximo, que es lo que hay en la pool.', opciones: [] };
@@ -1485,7 +1552,7 @@ function conseguirLp() {
     boton: 'Dar permiso a Uniswap', hecho: 'Permiso dado.', texto: 'Permite que Uniswap recoja como máximo ' + f(uds(tope), 0) + ' RBT de tu wallet. Todavía no mueve nada.' }] };
   if (tope > J.permisoPool) tope = J.permisoPool;
   const lpEsperado = pone * J.poolLp / J.poolEth;
-  return { ...base, titulo: 'Paso 4 de 6: aportar a la pool', texto: 'A cambio recibes LP, que es lo que se deposita en el juego.', aviso: precioRaro('aportar'), opciones: [{ a: ROUTER, valor: pone, aviso: avisoPrecio('aportar'), data: () => aportar(tope, necesita * 99n / 100n, pone * 99n / 100n),
+  return { ...base, titulo: 'Paso 4 de 6: aportar a la pool', texto: 'A cambio recibes LP, que es lo que se deposita en el paso siguiente.', aviso: precioRaro('aportar'), opciones: [{ a: ROUTER, valor: pone, aviso: avisoPrecio('aportar'), data: () => aportar(tope, necesita * 99n / 100n, pone * 99n / 100n),
     boton: 'Aportar ' + eth(pone) + ' y RBT', hecho: 'Ya tienes tus LP. Sigue con el paso 5.',
     texto: 'Envía ' + eth(pone) + ' y unos ' + f(uds(necesita), 0) + ' RBT (como máximo ' + f(uds(tope), 0) + ') a la pool, y recibes unos ' + f(uds(lpEsperado), 4) + ' LP. Si el precio se mueve más de un 1 % o pasan 20 minutos, se cancela sola. Se pueden recuperar retirándolos, aunque la proporción entre ETH y RBT cambia con el precio.' }] };
 }
@@ -1512,7 +1579,7 @@ function campo(id, texto, valor, alCambiar, todo) {
 // Ayuda para quien no ha firmado nunca: que es esta firma y que tiene que salir en la wallet. Sale de la propia transaccion
 function enLaWallet(tx) {
   if (tx.llamadas && !tx.seguidas) return []; // varios cobros de golpe: la wallet lo ensena de otra manera
-  const quien = x => [[JUEGO, 'el juego'], [POOL, 'la pool'], [RBT, 'la moneda RBT'], [ROUTER, 'Uniswap'], [MEDALLAS, 'las medallas']]
+  const quien = x => [[JUEGO, 'el juego'], [POOL, 'la pool'], [RBT, 'la moneda RBT'], [ROUTER, 'Uniswap'], [FARM, 'la farm'], [MEDALLAS, 'las medallas']]
     .find(([a]) => a && a.toLowerCase() === x.toLowerCase())?.[1];
   const permiso = !tx.seguidas && tx.data.startsWith('0x095ea7b3'), otro = permiso ? '0x' + tx.data.slice(34, 74) : '';
   const linea = (texto, direccion) => { const x = el('p', '', texto); if (direccion) x.append(el('code', '', direccion)); return x; };
@@ -1527,7 +1594,7 @@ function enLaWallet(tx) {
       linea(permiso ? 'Es un permiso: dejas que un contrato use como máximo esa cantidad. Con esta firma todavía no se mueve ninguna moneda. La wallet suele llamarlo «Solicitud de límite de gasto».'
         : 'Es una transacción: hace en la red lo que pone arriba. La wallet suele llamarlo «Solicitud de transacción».'));
     if (permiso) {
-      const n = [...new Set([JUEGO, POOL, RBT, ROUTER, MEDALLAS])].find(a => a && a.toLowerCase() === otro); // con sus mayusculas
+      const n = [...new Set([JUEGO, POOL, RBT, ROUTER, FARM, MEDALLAS])].find(a => a && a.toLowerCase() === otro); // con sus mayusculas
       c.append(linea('El permiso es para ' + (quien(otro) || 'este contrato') + ': ', n || otro), linea('Y es sobre ' + (quien(tx.a) || 'este contrato') + ': ', tx.a));
     } else c.append(linea('En «Interactuando con» tiene que estar ' + (quien(tx.a) || 'este contrato') + ': ', tx.a));
   }
@@ -1562,12 +1629,12 @@ function zona(id, datos, contenido) {
   if (p.hash) { const a = el('a', '', 'Ver la transacción en Etherscan'); a.href = 'https://sepolia.etherscan.io/tx/' + p.hash; a.target = '_blank'; a.rel = 'noopener noreferrer'; hijos.push(a); }
   c.replaceChildren(...hijos);
 }
-// Barra con los 6 pasos para entrar: hechos, el de ahora y los que faltan
+// Barra con los pasos para entrar, 6 en el juego y 5 en la farm: hechos, el de ahora y los que faltan
 function pasos(titulo) {
-  const k = Number(/^Paso (\d) de 6/.exec(titulo)?.[1]);
+  const k = Number(/^Paso (\d) de/.exec(titulo)?.[1]), n = titulo.includes(' de 5: ') ? 5 : 6;
   if (!k) return [];
   const d = el('div', 'pasos'); d.setAttribute('aria-hidden', 'true');
-  for (let i = 1; i <= 6; i++) d.append(el('i', i < k ? 'ya' : i === k ? 'hoy' : ''));
+  for (let i = 1; i <= n; i++) d.append(el('i', i < k ? 'ya' : i === k ? 'hoy' : ''));
   return [d];
 }
 function bandoSiguiente(m) {
@@ -1610,6 +1677,56 @@ function cobro(m, t) {
   // Al conectar, en el movil los pasos quedan una pantalla mas abajo: se baja hasta ellos
   if (irAPasos && J && mia() && vista === 'juego') { irAPasos = false; if (ent) $('entrada').scrollIntoView({ behavior: 'smooth' }); }
   intercambio();
+}
+// ---- Pagina Earn: la pool y la farm, sin juego ----
+const FARM_ZONAS = ['fCobro', 'fEntrada', 'fSalida'];
+// Los mismos pasos que en el juego, pero sin el de elegir bando
+const sinBando = x => x.replace(/([Pp]aso) (\d)( de 6)?/g, (_, p, n, d) => p + ' ' + (n - 1) + (d ? ' de 5' : ''));
+let retiradaFarm = '';
+function entrarFarm(t) {
+  const g = miFarm(), lp = x => f(uds(x), 4) + ' LP';
+  if (!J.lp) {
+    if (g.dep) return null;
+    const x = conseguirLp();
+    return { ...x, titulo: sinBando(x.titulo), opciones: x.opciones.map(o => ({ ...o, hecho: sinBando(o.hecho) })) };
+  }
+  if (g.permiso < J.lp) return { titulo: g.dep ? 'Depositar más en la farm: permiso' : 'Paso 4 de 5: permiso para la farm', texto: 'Tienes ' + lp(J.lp) + ' en la wallet, tu parte de la pool.', opciones: [{ a: POOL, data: '0x095ea7b3' + dir(FARM) + num(J.lp),
+    boton: 'Dar permiso a la farm', hecho: 'Permiso dado.', texto: 'Permite que la farm recoja exactamente ' + lp(J.lp) + ' de tu wallet cuando deposites. Todavía no mueve nada.' }] };
+  return { titulo: g.dep ? 'Depositar más en la farm' : 'Paso 5 de 5: depositar en la farm', texto: 'Desde ese momento cobras tu parte de los RBT, segundo a segundo.', opciones: [{ a: FARM, data: '0xa694fc3a' + num(J.lp),
+    boton: 'Depositar ' + lp(J.lp) + ' en la farm', hecho: 'Hecho: tus LP ya están en la farm.', texto: 'Mueve ' + lp(J.lp) + ' de tu wallet a la farm. Siguen siendo tuyos y los sacas cuando quieras, sin espera. Mientras estén aquí no suman puntos en el juego.' }] };
+}
+function salirFarm(t) {
+  const g = miFarm(), lp = x => f(uds(x), 4) + ' LP', n = retiradaFarm ? exacta(retiradaFarm, g.dep, 4) : g.dep; // vacio = todos
+  if (!n || n > g.dep) return { texto: 'Escribe una cantidad mayor que 0 y de ' + lp(g.dep) + ' como máximo, o deja el campo vacío para sacarlos todos.', opciones: [] };
+  const todo = n === g.dep, texto = 'Tienes ' + lp(g.dep) + ' en la farm. Vuelven a tu wallet al momento.';
+  return { texto, opciones: [{ a: FARM, data: todo ? '0xe9fad8ee' : '0x2e1a7d4d' + num(n), boton: todo ? 'Sacar todo y cobrar' : 'Sacar ' + lp(n) + ' de la farm', hecho: 'Hecho. Los LP están en tu wallet.',
+    texto: 'Mueve ' + lp(n) + ' de la farm a tu wallet' + (todo ? ' y te envía también los RBT que tengas por cobrar.' : '. Los RBT que ya has ganado siguen ahí y se cobran aparte.') }] };
+}
+function earn(m, t) {
+  if (vista !== 'earn') return;
+  const d = granja.dato, g = miFarm(), viva = d && t < d.fin;
+  pon('fPoolEth', eth(E.poolEth)); pon('fPoolRbt', rbtTxt(E.poolRbt)); pon('fPrecio', E.poolEth ? '1 ETH = ' + f(Number(E.poolRbt) / Number(E.poolEth), 0) + ' RBT' : 'Sin liquidez');
+  pon('fJuego', f(uds(m.depC + m.depL)) + ' LP'); pon('fFarm', d ? f(uds(d.total)) + ' LP' : '–');
+  pon('fEstado', granja.falta ? 'La farm todavía no está en marcha. En cuanto empiece, podrás depositar aquí.'
+    : granja.fallo && !d ? 'Ahora mismo no se puede leer la farm. Se vuelve a intentar sola cada pocos segundos.' : !d ? 'Leyendo la farm…'
+    : (viva ? 'Esta ronda termina el ' + fecha(d.fin) + '.' : d.fin ? 'La ronda ha terminado y ya no reparte más. Puedes cobrar lo ganado y sacar tus LP.' : 'La farm todavía no está en marcha. En cuanto empiece, podrás depositar aquí.')
+      + (granja.fallo ? ' Ahora mismo no se puede actualizar.' : ''));
+  $('fDatos').hidden = !d?.fin;
+  if (d?.fin) {
+    const dia = viva ? d.ritmo * 86400n : 0n;
+    pon('fDia', f(uds(dia), 0) + ' RBT'); pon('fTotal', f(uds(d.total)) + ' LP');
+    pon('fPorLp', !d.total ? '–' : f(Number(dia) / Number(d.total)) + ' RBT'); // sin nadie dentro no hay reparto que dividir
+    pon('fMio', g ? f(uds(g.dep), 4) + ' LP' : '–'); pon('fParte', !g ? 'Conecta tu wallet para verlo' : g.dep ? 'El ' + f(pc(g.dep, d.total), 1) + ' % de la farm' : 'Todavía no has depositado');
+    pon('fGanado', g ? f(uds(premioFarm(t))) + ' RBT' : '–');
+  }
+  const mio = mia() && g && d, ent = mio && viva ? entrarFarm(t) : null, sal = mio && g.dep ? salirFarm(t) : null, hay = mio && premioFarm(t) >= 10n ** 16n;
+  zona('fCobro', hay ? 'si' : '', () => [el('h3', '', 'Cobrar'), el('p', '', 'Tus LP siguen en la farm y siguen cobrando.'), bot('Cobrar mis RBT', () => revisar({ a: FARM, data: '0x4e71d92d', hecho: 'Cobrado. Los RBT ya están en tu wallet.',
+    texto: 'Te envía los RBT que has ganado en la farm, unos ' + f(uds(premioFarm(ahora()))) + ' ahora mismo. Tus LP no se mueven.' }, 'fCobro'))]);
+  zona('fEntrada', ent ? ent.titulo + ent.texto + (ent.aviso || '') + ent.opciones.map(o => o.boton + o.texto + (o.aviso || '')) + aporte + (J.eth < POCO_ETH ? eth(J.eth) + J.a : '') : '', () =>
+    [...pideEth(), el('h3', '', ent.titulo), ...pasos(ent.titulo), el('p', '', ent.texto), ...(ent.cantidad ? campo('aporteF', 'ETH de Sepolia que quieres poner en total', aporte, v => { aporte = v; }) : []),
+      ...avisar(ent.aviso), ...ent.opciones.map(o => bot(o.boton, () => revisar(o, 'fEntrada')))]);
+  zona('fSalida', sal ? g.dep + '|' + sal.texto + retiradaFarm + sal.opciones.map(o => o.boton) : '', () => [el('h3', '', 'Sacar de la farm'),
+    ...campo('sacaFarm', 'LP que quieres sacar (vacío = todos)', retiradaFarm, v => { retiradaFarm = v.trim(); }, g.dep), el('p', '', sal.texto), ...sal.opciones.map(o => bot(o.boton, () => revisar(o, 'fSalida'), 'sec'))]);
 }
 let irAPasos = false;
 let salida = '';
@@ -1692,7 +1809,7 @@ const poner = p => { paso = { ...p, zona: p.zona || paso.zona }; pintar(); };
 // Lo que contestan los contratos, dicho con otras palabras
 const MOTIVOS = { 'Aun en espera': 'la espera aún no ha terminado.', 'Nada que recoger': 'no hay nada que recoger.', 'Elige bando primero': 'primero hay que elegir bando.', 'Ya tienes bando': 'esta wallet ya tiene bando.', 'Ya es tu bando': 'ya estás en ese bando.',
   'Ya cobrado': 'ese premio ya está cobrado.', 'Sin puntos': 'no sumaste puntos esa semana.', 'Semana abierta': 'esa semana aún no ha terminado.', 'Semanas pendientes': 'antes hay que cerrar semanas atrasadas.', 'Pon al dia los puntos': 'antes hay que poner al día los puntos.',
-  'Sin permiso o sin cupo': 'el juego no puede crear esos RBT ahora.', 'Temporada sin terminar': 'la temporada aún no ha terminado.', 'Faltan semanas jugadas': 'faltan semanas jugadas para esa medalla.', 'Ya la tienes': 'ya tienes esa medalla.',
+  'Sin permiso o sin cupo': 'el juego no puede crear esos RBT ahora.', 'Temporada sin terminar': 'la temporada aún no ha terminado.', 'Faltan semanas jugadas': 'faltan semanas jugadas para esa medalla.', 'Ya la tienes': 'ya tienes esa medalla.', 'Nada que cobrar': 'todavía no hay nada que cobrar.', 'Saldo insuficiente': 'no tienes tantos LP dentro.',
   'INSUFFICIENT': 'el precio se ha movido más de un 1 %. Prueba otra vez.', 'insufficient funds': 'no tienes ETH de Sepolia suficiente. Es gratis: la guía explica cómo conseguirlo' };
 const motivo = x => { const k = Object.keys(MOTIVOS).find(m => x.includes(m)); return k ? MOTIVOS[k] : x; };
 // El motivo de un fallo viene codificado como texto dentro de returnData
@@ -1863,19 +1980,20 @@ $('olvidar').addEventListener('click', () => {
 });
 
 // ---- Paginas: juego, intercambio y clasificacion. Es un solo archivo para no perder la wallet al pasar de una a otra ----
-const PAGINAS = new Map([['juego', 'Rabbit: Conejos contra Liebres'], ['intercambio', 'Intercambio de ETH y RBT: Rabbit'], ['clasificacion', 'Clasificación: Rabbit'], ['perfil', 'Mi perfil: Rabbit']]);
+const PAGINAS = new Map([['juego', 'Rabbit: Conejos contra Liebres'], ['intercambio', 'Intercambio de ETH y RBT: Rabbit'], ['earn', 'Earn, la pool y la farm: Rabbit'], ['clasificacion', 'Clasificación: Rabbit'], ['perfil', 'Mi perfil: Rabbit']]);
 function irA() {
   const h = location.hash.slice(1), v = h !== 'juego' && PAGINAS.has(h) ? h : 'juego', cambia = v !== vista;
   vista = v; document.title = PAGINAS.get(v);
   document.querySelectorAll('[data-vista]').forEach(x => { x.hidden = !x.dataset.vista.split(' ').includes(v); });
   document.querySelector('[data-hueco=' + v + ']').append($('cajaWallet'));
   document.querySelector('[data-ficha=' + v + ']')?.append($('ficha')); // la misma ficha sale en Jugar y en el perfil
+  $(v === 'earn' ? 'zonasEarn' : 'zonasJuego').append($('salida')); // sacar de la pool sale en las dos paginas
   document.querySelectorAll('.cabecera nav a[href^="#"]').forEach(a => { if (a.hash === '#' + (v === 'juego' ? 'jugar' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('idioma').hash = location.hash; // al cambiar de idioma se sigue en la misma pagina
   if (v !== 'juego' || h === 'inicio') scrollTo(0, 0); else if (h === 'jugar') $('jugar').scrollIntoView(); else if (cambia) scrollTo(0, 0);
   if (!E) return;
   pintar();
-  if (cambia && (v === 'clasificacion' || v === 'perfil')) cargar();
+  if (cambia && (v === 'clasificacion' || v === 'perfil' || v === 'earn')) cargar();
 }
 window.addEventListener('hashchange', irA);
 document.querySelectorAll('[data-modo],[data-bando]').forEach(b => b.addEventListener('click', () => {
@@ -1896,7 +2014,7 @@ function elegir(a) {
 $('buscar').addEventListener('submit', ev => { ev.preventDefault(); elegir($('direccion').value); });
 document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => elegir(b.dataset.w)));
 window.rabbitListo = true; $('aviso').hidden = true; $('reintentar').onclick = cargar;
-[['Juego', JUEGO], ['Pool de Uniswap', POOL], ['Router de Uniswap', ROUTER], ['RBT', RBT]].forEach(([n, a], i) => {
+[['Juego', JUEGO], ['Farm', FARM], ['Pool de Uniswap', POOL], ['Router de Uniswap', ROUTER], ['RBT', RBT]].forEach(([n, a], i) => {
   const k = el('a', '', n); k.href = 'https://sepolia.etherscan.io/address/' + a; k.target = '_blank'; k.rel = 'noopener noreferrer';
   $('contratos').append(i ? ', ' : 'Contratos en Etherscan: ', k);
 });
