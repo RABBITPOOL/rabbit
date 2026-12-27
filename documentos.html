@@ -6,6 +6,8 @@
 <title>Documentos de Rabbit</title>
 <meta name="description" content="Reglas, tokenomics, hoja de ruta, contratos y seguridad de Rabbit, en pruebas en Sepolia.">
 <meta name="theme-color" content="#2a1410">
+<link rel="alternate" hreflang="es" href="https://rabbitpool.github.io/rabbit/documentos.html">
+<link rel="alternate" hreflang="en" href="https://rabbitpool.github.io/rabbit/en/docs.html">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAALCAYAAABGbhwYAAAAdElEQVR4nGNggAItEYH/WiIC/3Hx4YL//379///v1/8wBch8BgYGBiYUHQtWMODioyrEA4hWiOFGdAxzI6OWiMD/qy+f4jVIW1wau9Xa4tIYbOLdiMtt//9+/f8gyB/uTsb/f79CQj9XDrv7Vv1luPbmAyMAXoFoUzEoRZQAAAAASUVORK5CYII=">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -56,16 +58,17 @@ button.sec{background:var(--papel2)}
 .cabecera nav a{color:inherit;padding:8px 12px 12px;text-decoration:none;text-align:center}
 .cabecera nav a:hover{background:var(--tierra)}
 .cabecera nav a[aria-current]{background:var(--oro);color:var(--ink)}
+.cabecera nav .idioma{border:4px solid var(--tierra);padding:4px 10px 8px}
 .prueba{background:var(--oro);color:var(--ink)}
 .pie{background:var(--ink);color:var(--papel);padding:28px 0 44px;font-size:15px;border-top:12px solid #1c0d0a}
 .pie nav{display:flex;flex-wrap:wrap;gap:2px 22px;font:400 23px/1.1 Pixel,ui-monospace,monospace;margin-bottom:12px}
 .pie a{color:inherit}.pie nav a{padding:10px 0 12px;text-decoration:none}.pie nav a:hover{color:var(--oro)}
 .pie p{margin-top:6px;overflow-wrap:anywhere}
-/* En el movil, el menu son seis casillas iguales: arriba el nombre y la ayuda, abajo las paginas del juego */
+/* En el movil, arriba el nombre, la ayuda y el idioma, y abajo las paginas del juego en tres casillas iguales */
 @media(max-width:700px){.caja{padding:20px 18px}
-.cabecera .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-block:6px 8px}.cabecera nav{display:contents}
-.marca{font-size:18px;margin:0;grid-area:1/1}.cabecera nav a{font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
-.cabecera nav a:nth-child(n+4){grid-row:1;background:none;text-decoration:underline}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
+.cabecera .in{gap:6px;padding-block:6px 8px}.cabecera nav{display:contents}
+.marca{font-size:18px}.cabecera nav a{order:3;flex:1 1 30%;font:400 21px/1.1 Pixel,ui-monospace,monospace;padding:9px 2px 13px;background:var(--tierra2)}
+.cabecera nav a:nth-child(n+4){order:1;flex:none;background:none;text-decoration:underline;padding-inline:5px}.cabecera nav a.idioma:nth-child(n){order:2;text-decoration:none;padding:5px 8px 9px}.cabecera nav a[aria-current]{background:var(--oro);text-decoration:none}
 .pie nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:21px}.boton{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Propio de la guia y los documentos */
@@ -94,7 +97,7 @@ table.lista tr{display:grid;padding:8px 0;border-bottom:2px solid var(--line)}ta
 </style>
 </head>
 <body>
-<header class="cabecera"><div class="in"><a class="marca" href="index.html">Rabbit</a><nav aria-label="Páginas"><a href="index.html">Jugar</a><a href="index.html#intercambio">Intercambio</a><a href="index.html#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html" aria-current="page">Documentos</a></nav></div></header>
+<header class="cabecera"><div class="in"><a class="marca" href="index.html">Rabbit</a><nav aria-label="Páginas"><a href="index.html">Jugar</a><a href="index.html#intercambio">Intercambio</a><a href="index.html#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html" aria-current="page">Documentos</a><a id="idioma" class="idioma" href="en/docs.html" lang="en" hreflang="en" aria-label="English version">EN</a></nav></div></header>
 <div class="tira" aria-hidden="true"></div><div class="hierba" aria-hidden="true"></div>
 <main><h1 class="cartel">Documentos de Rabbit</h1><div class="caja">
 <p style="margin-top:12px">Aquí está cómo funciona Rabbit por dentro: las reglas, la moneda, los planes, los contratos y quién controla cada cosa. Si solo quieres jugar, empieza por la <a href="guia.html">guía</a>.</p>
