@@ -560,15 +560,15 @@ function cobro(m, t) {
   const cb = mia() && J.bando && sig?.tipo !== 'cerrar' ? bandoSiguiente(m) : null;
   zona('bando', cb ? cb.texto + cb.opciones[0].boton : '', () => [el('h3', '', 'Tu bando para la temporada siguiente'), el('p', '', cb.texto), ...cb.opciones.map(o => bot(o.boton, () => revisar(o, 'bando'), 'sec'))]);
   const ret = mia() && J.bando ? retirar(!['cerrar', 'puntos'].includes(sig?.tipo)) : null;
-  zona('retiro', ret ? ret.texto + ret.opciones.map(o => o.boton) + retirada : '', () => [el('h3', '', 'Retirar del juego'), ...(ret.fijo ? [] : campo('retirada', 'LP que quieres retirar', retirada, v => { retirada = v; }, J.dep)),
+  zona('retiro', ret ? J.dep + '|' + ret.texto + ret.opciones.map(o => o.boton) + retirada : '', () => [el('h3', '', 'Retirar del juego'), ...(ret.fijo ? [] : campo('retirada', 'LP que quieres retirar', retirada, v => { retirada = v; }, J.dep)),
     el('p', '', ret.texto), ...ret.opciones.map(o => bot(o.boton, () => revisar(o, 'retiro'), 'sec'))]);
   $('cambioN').hidden = !!mia();
   pon('cambioN', conectada ? 'Estás mirando otra dirección. Pulsa Desconectar y vuelve a conectar para usar la tuya.' : 'Conecta tu wallet para usar la pool de Uniswap.');
   const sal = mia() ? salir() : null;
-  zona('salida', sal ? sal.texto + salida + sal.opciones.map(o => o.boton) : '', () => [el('h3', '', 'Sacar tu liquidez de la pool'),
+  zona('salida', sal ? J.lp + '|' + sal.texto + salida + sal.opciones.map(o => o.boton) : '', () => [el('h3', '', 'Sacar tu liquidez de la pool'),
     ...campo('sacaLp', 'LP que quieres sacar (vacío = todos)', salida, v => { salida = v.trim(); }, J.lp), el('p', '', sal.texto), ...sal.opciones.map(o => bot(o.boton, () => revisar(o, 'salida'), 'sec'))]);
   const cam = mia() ? cambiar() : null;
-  zona('cambio', cam ? compra + cantidad + cam.texto + cam.opciones.map(o => o.boton + o.texto) : '', () => [
+  zona('cambio', cam ? J.rbt + '|' + compra + cantidad + cam.texto + cam.opciones.map(o => o.boton + o.texto) : '', () => [
     ...campo('cantidad', compra ? 'ETH que quieres cambiar por RBT' : 'RBT que quieres cambiar por ETH', cantidad, v => { cantidad = v; }, compra ? 0n : J.rbt), el('p', '', cam.texto),
     ...cam.opciones.map(o => bot(o.boton, () => revisar(o, 'cambio'))),
     bot(compra ? 'Prefiero cambiar RBT por ETH' : 'Prefiero cambiar ETH por RBT', () => { compra = !compra; cantidad = compra ? '0,0001' : '1000'; if (paso.zona === 'cambio' && ['fin', 'error'].includes(paso.fase)) paso = { fase: null }; pintar(); }, 'sec')]);
