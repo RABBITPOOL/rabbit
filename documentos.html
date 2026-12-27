@@ -41,6 +41,7 @@ button.sec{background:var(--papel2)}
 .marca{font:400 26px/1.3 Ocho,ui-monospace,monospace;color:var(--oro);margin-right:auto;text-decoration:none}
 .cabecera nav{display:flex;flex-wrap:wrap;gap:0 22px;font:400 25px Pixel,ui-monospace,monospace}
 .cabecera nav a{color:inherit;padding:9px 0}
+.cabecera nav a[aria-current]{color:var(--oro)}
 .prueba{background:var(--oro);color:var(--ink)}
 .pie{background:var(--ink);color:var(--papel);padding:28px 0 44px;font-size:15px;border-top:12px solid #1c0d0a}
 .pie nav{display:flex;flex-wrap:wrap;gap:10px;font:400 24px Pixel,ui-monospace,monospace;margin-bottom:12px}
@@ -68,7 +69,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;
 </style>
 </head>
 <body>
-<header class="cabecera"><div class="in"><a class="marca" href="index.html">Rabbit</a><nav aria-label="Páginas"><a href="index.html">Jugar</a><a href="guia.html">Guía</a><a href="documentos.html" aria-current="page">Documentos</a></nav></div></header>
+<header class="cabecera"><div class="in"><a class="marca" href="index.html">Rabbit</a><nav aria-label="Páginas"><a href="index.html">Jugar</a><a href="index.html#intercambio">Intercambio</a><a href="index.html#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html" aria-current="page">Documentos</a></nav></div></header>
 <div class="tira" aria-hidden="true"></div><div class="hierba" aria-hidden="true"></div>
 <main><h1 class="cartel">Documentos de Rabbit</h1><div class="caja">
 <p style="margin-top:12px">Aquí está cómo funciona Rabbit por dentro: las reglas, la moneda, los planes, los contratos y quién controla cada cosa. Si solo quieres jugar, empieza por la <a href="guia.html">guía</a>.</p>
@@ -185,7 +186,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px}th,td{text-align:left;
 <p class="clave">Rabbit nunca te pedirá tu frase de recuperación, tu contraseña ni dinero real. Si alguien lo hace en su nombre, es una estafa.</p>
 </div></main>
 <footer class="pie"><div class="in">
-<nav aria-label="Pie de página"><a href="index.html">Jugar</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a href="documentos.html#tokenomics">Tokenomics</a><a href="documentos.html#ruta">Hoja de ruta</a><a href="documentos.html#contratos">Contratos</a><a href="documentos.html#seguridad">Seguridad</a></nav>
+<nav aria-label="Pie de página"><a href="index.html">Jugar</a><a href="index.html#intercambio">Intercambio</a><a href="index.html#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a href="documentos.html#tokenomics">Tokenomics</a><a href="documentos.html#ruta">Hoja de ruta</a><a href="documentos.html#contratos">Contratos</a><a href="documentos.html#seguridad">Seguridad</a></nav>
 <!-- Contacto. Cuando existan la cuenta de X y el correo de Rabbit, poner aqui, igual en las tres paginas:
 <nav aria-label="Contacto"><a href="https://x.com/CUENTA" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:CORREO">CORREO</a></nav> -->
 <p>Rabbit, prueba en la red Sepolia. Sin dinero real. Datos revisados el 27 de diciembre de 2026.</p>

@@ -33,7 +33,7 @@ button:hover,.boton:hover{filter:brightness(1.08)}
 .ic{display:inline-block;flex:none;width:48px;height:48px;background:center/contain no-repeat;image-rendering:pixelated}
 .hierba{height:36px;margin-bottom:-36px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAJCAYAAAB0d6/iAAAAj0lEQVR4nGPM3GT2n2EIA6aBdgClgOXx/U94FTy+9QuFL6vGhiIO46OrxyWObg4ufcSaz0LI4ItT7zGiyE/U+I8inq30H1kfTBymDmY+LnMw7IGah24OujqYOAu6wegOIgRwWYThMDSAHnDkqmch1UG4DEIXx6WOkENxmYuunpD5DPrZSv/1obExCkYBbgAAtHtoFYFpdHAAAAAASUVORK5CYII=) 0 0/192px 36px repeat-x;image-rendering:pixelated;pointer-events:none}
 button:active{box-shadow:inset 0 6px 0 #0003;padding:10px 18px 8px}
-button.sec{background:var(--papel2)}
+button.sec{background:var(--papel2)}button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
 .caja :focus-visible{outline-color:var(--lie)}
 .cabecera{background:var(--ink);color:var(--papel)}
@@ -41,6 +41,7 @@ button.sec{background:var(--papel2)}
 .marca{font:400 26px/1.3 Ocho,ui-monospace,monospace;color:var(--oro);margin-right:auto;text-decoration:none}
 .cabecera nav{display:flex;flex-wrap:wrap;gap:0 22px;font:400 25px Pixel,ui-monospace,monospace}
 .cabecera nav a{color:inherit;padding:9px 0}
+.cabecera nav a[aria-current]{color:var(--oro)}
 .prueba{background:var(--oro);color:var(--ink)}
 .pie{background:var(--ink);color:var(--papel);padding:28px 0 44px;font-size:15px;border-top:12px solid #1c0d0a}
 .pie nav{display:flex;flex-wrap:wrap;gap:10px;font:400 24px Pixel,ui-monospace,monospace;margin-bottom:12px}
@@ -86,7 +87,36 @@ section .cartel{font-size:clamp(16px,2.4vw,26px)}
 .nota{color:var(--papel);font-size:16px;margin-top:14px;max-width:72ch}
 .nota a{color:inherit}
 .caja .nota{color:var(--mut)}
-.caja a{color:var(--enlace)}.caja>.nota:only-child,#cambioC .nota{margin:0}#cambioC:has(#cambioN[hidden]){display:none}
+.marca a{color:inherit;text-decoration:none}
+.apila{display:grid;gap:18px;align-content:start}.apila>.cartel{margin-bottom:-4px}
+/* Intercambio */
+.lado{background:var(--papel2);border:4px solid var(--ink);padding:12px 16px 14px}
+.lado label,.lado .t{font:400 25px/1.1 Pixel,ui-monospace,monospace;color:var(--mut)}
+.lado .fila{display:flex;align-items:center;gap:12px;margin-top:4px}
+.lado input,.lado output{flex:1 1 0;width:100%;font:400 clamp(30px,5vw,44px)/1.1 Pixel,ui-monospace,monospace;min-height:58px;overflow:hidden;text-overflow:ellipsis}
+.lado output{display:flex;align-items:center;padding-left:4px}
+.lado .fila b{font:400 30px/1 Pixel,ui-monospace,monospace;background:var(--ink);color:var(--oro);padding:8px 14px 12px}
+.lado .pies{align-items:center;margin-top:8px;min-height:22px}.lado .pies button{font-size:20px;min-height:36px;padding:2px 12px 7px}
+.girar{display:block;margin:-6px auto;position:relative;z-index:1;text-align:center}
+.cuentas{margin:14px 0 0;font-size:16px}.cuentas div{display:flex;justify-content:space-between;gap:14px;padding:7px 0}.cuentas div+div{border-top:4px dotted var(--line)}
+.cuentas dt{font:inherit;color:var(--mut)}.cuentas dd{margin:0;text-align:right;font-weight:700}
+#cambioT{margin-top:12px}#cambioT:empty{display:none}
+#cambio{margin:14px 0 0}#cambio::before{display:none}
+/* Clasificacion */
+.filtros{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:18px}.filtros .atajos{margin:0}
+.filtros button{background:var(--papel2);font-size:23px;min-height:46px}.filtros button[aria-pressed=true]{background:var(--ink);color:var(--oro)}
+.tabla{width:100%;border-collapse:collapse}
+.tabla th{font:400 23px/1.1 Pixel,ui-monospace,monospace;color:var(--mut);text-align:right;padding:4px 10px 10px}
+.tabla td{padding:10px;text-align:right;border-top:4px dotted var(--line);font-size:16px}
+.tabla th:nth-child(2),.tabla td:nth-child(2){text-align:left}.tabla th:first-child,.tabla td:first-child{text-align:center;width:76px;padding-inline:4px}
+.tabla td.p{font:400 30px/1 Pixel,ui-monospace,monospace}
+.tabla .pu{display:inline-block;min-width:54px;padding:9px 8px 7px;font:400 16px/1 Ocho,ui-monospace,monospace;border:4px solid transparent}
+.pu.m1,.pu.m2,.pu.m3{border-color:var(--ink)}.pu.m1{background:var(--oro)}.pu.m2{background:#d5d9e2}.pu.m3{background:#dd9a5f}
+.quien{display:flex;align-items:center;gap:12px}.quien canvas{width:50px;height:55px;flex:none;image-rendering:pixelated}
+.quien code{display:block;font-size:15px;overflow-wrap:anywhere}.quien .q{display:inline-block;font:400 20px/1 Pixel,ui-monospace,monospace;margin-top:4px}
+.tabla tr.yo td{background:var(--papel2)}
+.puesto{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}.puesto .num{font-size:clamp(34px,6vw,58px)}.puesto .num:empty{display:none}
+.caja a{color:var(--enlace)}.caja>.nota:only-child{margin:0}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .con{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start}.con .nota{margin-top:6px}
 .i-escudo{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAjklEQVR4nGNkYGBg0BIR+M9ABLj25gMjo5aIwH/h8FsYkocmcWOIaYtLMzARYzIyIEpDwEZX4jUgK8bQIOQcgFXxBv/duG2AacKmmIGBgYGRgQESrLCQQrYFWbG2uDTDtTcfGDFseLd3A1aTUZx07c0Hxrcr1TA0oZuO4gd0TdgUw/2ADNCTCbJiBgYGBgCCFjOmWnjQxAAAAABJRU5ErkJggg==)}.i-wallet{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAiUlEQVR4nGNgIBEwMjAwMGiJCPwnpPDamw+MDAwMDIxaIgL/55fb4VV88PwjhgW7HjBce/OBkZEY05FtYWFgYGAgZAMMJHYe+s9CQAGGGE4NiZ2HGK7u04NwtLczMFz1ZNB2usTARJRbrnoStmF+uR2DthMJToJpQncmCwMDJJyJBUTHNAMDJB4ArBwriSGsa0AAAAAASUVORK5CYII=)}.i-lupa{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAfElEQVR4nGNkgAItEYH/DGjg2psPjOhicMXnj2z5///vVzg+f2TLf2yGYFWMV5OWiABWxTCMroEJqxvxAPI0XDi+H6skLnG8oYTuB0ZkTegGzS+3Y2BgYGBI7DwEjxO4H669+cCIjNE1wgzE6elrbz4wJnYewiWNG6D7AwBrbYpYAvgpgwAAAABJRU5ErkJggg==)}.i-bandera{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAgUlEQVR4nGNgYGBg0BIR+K8lIvCfgQjAqCUi8H9+uR0DAwMDQ2LnIayKrr35wAhjs6BLXi2TxtCg3cXwH6YRQwMysHu4n4GBgYFBOBzC11qp9p+JGHcjA8o1aHc9ZdDueopTA4YfYCEC8agahhxOTyMHJV4nEQIka2BETxK4nAIDAAFvJOsG9lCqAAAAAElFTkSuQmCC)}.i-zanahoria{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAx0lEQVR4nIWRMRKCMBBFXxwKOynobCykCZWN5/AUOYKHYMYLcB6ktTINDY0dM9DI0Dix0GUIMPqb7Oz+//M3UfyAjkIHYOtWSb2aEmSgo9DFmSbO9FADBGOyNDHWSb+69cSZpjQWW7dKLUUQYXXr2R3WlMYi0TyBiO7nLQCn/cabidAjuzRx7vX8nGniZC+53dtBnLkcPSNbt0MS75UArkXDtWgASNKHRwZQM/cvlsheJHEHMHm3SAYIxu4m72aZpxi+/B9R8Aa7RmPoBKZmcQAAAABJRU5ErkJggg==)}.i-copa{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAkElEQVR4nGNkgAItEYH/DHjAtTcfGBkYGBgYkRVe3aeHofDWiQcMgVWf4HwmDIXa27HaAFPDhM8Z2ADJGhgZGBAeRvfDrRMPGBgYGOB+uPbmAyMjsgItEYH/ME3IimEhhBVoiQj8/3/J7v/NWXL/sQU1ZZ5GdpKahQLD+jY+jAhlwqYYGaBrYkGW1Ha6RNBJAOhrOPdQIJvWAAAAAElFTkSuQmCC)}.i-moneda{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAk0lEQVR4nGNkQANaIgL/kfnX3nxgROYzoiu8uk8PxQBtp0soGhlhilEUam+H0Fc9UTRee/OBkQnVOCSFSIpvnXgAZzNhmA41DeYUBgYGBjULBYb1bXwMWiIC/1FtQDIVF2AiqIJSDdhDCQ3cOvGAIbDqE5ZQwqEYwwaYLQwMDAzr2/hQFARWfWJgYECLOGRAKGkAAIlrOu0PAyAVAAAAAElFTkSuQmCC)}.i-cambio{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAhUlEQVR4nJ2RsQ2DUAxE30cZwFLc0VOYGTJHhkjPEGzCQKSgp0EgZQOn+hISdpFcad+zzzIEMhU3FY96TVQEmIeWCLplkyrUj/h7/5RaK6bi89BmDAD9uFKhNFKmkkWqW8/TAcrZZCp+fy4AHFMXb4jMmY6p++OGXyNdZCr+eG3pp1MoA74Rmy8jKzi/wAAAAABJRU5ErkJggg==)}
@@ -133,22 +163,24 @@ ol{list-style:none;margin:0;padding:0}
 .reglas .caja{display:grid;grid-template-columns:auto 1fr;gap:0 16px}.reglas .ic{grid-row:1/3}.reglas h3{margin-top:0}
 .suelo .caja{grid-template-columns:auto auto;justify-content:space-between}.suelo .caja>div{grid-column:1/-1;grid-row:2}
 .hud .in{grid-template-columns:1fr 1fr;gap:10px}.reloj{grid-column:1/-1;grid-row:2;grid-template-columns:auto auto auto;gap:14px;align-items:center;justify-content:center;padding:8px 10px}.reloj .ic{width:32px;height:32px;margin:0}.eq{padding:10px;gap:0 8px}.eq .cara{width:48px;height:42px}.eq p,.reloj b{font-size:14px}.reloj b{text-align:left}.campo{height:320px}
+.tabla .d{display:none}.tabla td{padding:10px 4px}.tabla th{padding-inline:4px}.quien{gap:8px}.quien canvas{width:40px;height:44px}.tabla td.p{font-size:25px}.quien code{font-size:13px}.tabla th:first-child,.tabla td:first-child{width:56px}.tabla .pu{min-width:44px;font-size:13px;padding-inline:4px}
 #hist li{grid-template-columns:auto auto}#hist li>div:last-child{grid-column:1/-1}#hist .q{justify-self:end}
 }
 </style>
 </head>
 <body>
-<header class="cabecera"><div class="in"><h1 class="marca">Rabbit</h1><nav aria-label="Páginas"><a href="#jugar">Jugar</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a></nav></div></header>
+<header class="cabecera"><div class="in"><h1 class="marca"><a href="#inicio">Rabbit</a></h1><nav aria-label="Páginas"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a></nav></div></header>
 <div class="prueba"><p class="in"><b>Esto es una prueba.</b> Funciona en Sepolia, una red de ensayo: ni su ETH ni el RBT tienen valor, y jugar no da derecho a nada. No envíes nunca dinero real. El código no ha pasado una auditoría externa.</p></div>
 <div id="aviso" role="alert" hidden><div class="in"><span id="avisoT"></span><button id="reintentar" type="button">Reintentar</button></div></div>
 
 <main>
-<section class="hud" aria-label="Marcador de la semana"><div class="in">
+<section class="hud" data-vista="juego clasificacion" aria-label="Marcador de la semana"><div class="in">
   <div class="eq c"><i class="cara"></i><div><h2>Conejos</h2><div class="num" id="ptsC">–</div><p>puntos</p><p id="depC">&nbsp;</p></div></div>
   <div class="reloj"><i class="ic"></i><b id="semana">Semana</b><div class="num" id="queda">--:--</div></div>
   <div class="eq l"><div><h2>Liebres</h2><div class="num" id="ptsL">–</div><p>puntos</p><p id="depL">&nbsp;</p></div><i class="cara"></i></div>
   <div class="barra" aria-hidden="true"><i class="c" id="ladoC" style="width:50%"></i><i class="l" id="ladoL" style="width:50%"></i></div>
 </div></section>
+<div data-vista="juego">
 <div class="campo"><canvas id="campo" role="img" aria-label="Pradera con un animal por cada jugador"></canvas></div>
 <div class="hierba" aria-hidden="true"></div>
 <div class="suelo"><div class="in"><div class="caja"><b id="nC"></b><div><p id="leyenda">Contando los jugadores…</p><p id="estado" role="status">Leyendo Sepolia…</p></div><b id="nL"></b></div></div></div>
@@ -158,9 +190,9 @@ ol{list-style:none;margin:0;padding:0}
 <section class="band" id="jugar"><div class="in">
   <h2 class="cartel">Juega</h2>
   <div class="dos">
-    <div class="caja con"><i class="ic i-wallet"></i><div><h3>Tu wallet</h3><p class="nota">Conéctala y la página te lleva paso a paso. Si no tienes, empieza por la <a href="guia.html">guía</a>.</p>
+    <div class="hueco" data-hueco="juego"><div class="caja con" id="cajaWallet"><i class="ic i-wallet"></i><div><h3>Tu wallet</h3><p class="nota">Conéctala y la página te lleva paso a paso. Si no tienes, empieza por la <a href="guia.html">guía</a>.</p>
       <div class="atajos"><span id="conectar" class="atajos"></span><button class="sec" id="olvidar" type="button" hidden>Desconectar</button></div>
-      <p class="nota" id="wEstado"></p></div></div>
+      <p class="nota" id="wEstado"></p></div></div></div>
     <div class="caja con"><i class="ic i-lupa"></i><div><h3>Mira a un jugador</h3><p class="nota">Pega su dirección pública y verás cómo le va.</p>
       <form id="buscar"><input id="direccion" aria-label="Dirección del jugador" placeholder="0x… dirección pública" autocomplete="off" spellcheck="false"><button>Ver jugador</button></form>
       <p id="errj" role="alert"></p></div></div>
@@ -174,17 +206,9 @@ ol{list-style:none;margin:0;padding:0}
   <div class="zona caja" id="entrada" aria-live="polite" hidden></div>
   <div class="zona caja" id="bando" aria-live="polite" hidden></div>
   <div class="zona caja" id="retiro" aria-live="polite" hidden></div>
-  </div>
-  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>Tranquilidad.</b> Solo hace falta la dirección pública, la que empieza por 0x. Conectar la wallet solo le enseña esa dirección a la página. Nunca se piden claves, y cada transacción la apruebas tú en la wallet.</p></div>
-</div></section>
-
-<section class="band"><div class="in">
-  <h2 class="cartel">Cambiar ETH y RBT</h2>
-  <div class="caja" id="cambioC"><p class="nota" id="cambioN">Conecta tu wallet para usar la pool de Uniswap.</p></div>
-  <div class="zonas">
-  <div class="zona caja" id="cambio" aria-live="polite" hidden></div>
   <div class="zona caja" id="salida" aria-live="polite" hidden></div>
   </div>
+  <div class="caja aviso2"><i class="ic i-escudo"></i><p class="nota"><b>Tranquilidad.</b> Solo hace falta la dirección pública, la que empieza por 0x. Conectar la wallet solo le enseña esa dirección a la página. Nunca se piden claves, y cada transacción la apruebas tú en la wallet.</p></div>
 </div></section>
 
 <section class="band"><div class="in">
@@ -198,9 +222,61 @@ ol{list-style:none;margin:0;padding:0}
   <li class="caja"><i class="ic i-copa"></i><h3>Gana la semana</h3><p>Gana el bando con más puntos. Tras <span id="rN">2</span> derrotas seguidas, tu bando cuenta un <span id="rB">10</span> % más.</p></li>
   <li class="caja"><i class="ic i-moneda"></i><h3>Cobra tu parte</h3><p>Esta semana se reparten hasta <span id="rR">5.000</span> RBT. El <span id="rG">70</span> % va al bando ganador. El perdedor cobra según su parte de los puntos, con un máximo del <span id="rT">30</span> %. Si hay empate, mitad y mitad. El reparto baja un <span id="rJ">10</span> % cada <span id="rA">52</span> semanas.</p></li>
 </ul></div></section>
+</div>
+
+<div data-vista="intercambio" hidden>
+<section class="band"><div class="in">
+  <h2 class="cartel">Intercambio</h2>
+  <div class="dos">
+    <div class="caja">
+      <div class="lado"><label for="cantidad">Das</label>
+        <div class="fila"><input id="cantidad" inputmode="decimal" autocomplete="off" value="0,0001"><b id="monedaDa">ETH</b></div>
+        <div class="pies"><span id="saldoDa"></span><button class="sec" id="todoRbt" type="button" hidden>Todo</button></div></div>
+      <button class="girar" id="girar" type="button">Dar la vuelta</button>
+      <div class="lado"><span class="t">Recibes, más o menos</span>
+        <div class="fila"><output id="recibes" for="cantidad">–</output><b id="monedaRe">RBT</b></div>
+        <div class="pies"><span id="saldoRe"></span></div></div>
+      <p id="cambioT" role="status"></p>
+      <dl class="cuentas" id="cuentas" hidden>
+        <div><dt>Mínimo que aceptas</dt><dd id="cMin"></dd></div>
+        <div><dt>Comisión de la pool, 0,3 %</dt><dd id="cCom"></dd></div>
+        <div><dt>Diferencia con el precio actual</dt><dd id="cPeor"></dd></div>
+      </dl>
+      <div class="zona" id="cambio" aria-live="polite" hidden></div>
+      <p class="nota" id="cambioN">Conecta tu wallet para poder cambiar.</p>
+    </div>
+    <div class="apila">
+      <div class="hueco" data-hueco="intercambio"></div>
+      <div class="caja"><h3>Cómo está la pool</h3><dl class="cuentas">
+        <div><dt>Precio</dt><dd id="pPrecio">–</dd></div>
+        <div><dt>ETH en la pool</dt><dd id="pEth">–</dd></div>
+        <div><dt>RBT en la pool</dt><dd id="pRbt">–</dd></div>
+      </dl><p class="nota">La pool es el fondo común con el que se cambia una moneda por otra. Cuanto más cambias de una vez, peor precio te toca.</p></div>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div data-vista="clasificacion" hidden>
+<section class="band"><div class="in">
+  <h2 class="cartel">Clasificación</h2>
+  <div class="dos">
+    <div class="caja puesto"><div class="num" id="miPuesto"></div><div><h3 id="miTitulo">Tu puesto</h3><p class="nota" id="miTexto"></p></div></div>
+    <div class="hueco" data-hueco="clasificacion"></div>
+  </div>
+  <div class="caja" style="margin-top:26px">
+    <div class="filtros">
+      <div class="atajos" role="group" aria-label="Qué puntos se cuentan"><button type="button" data-modo="semana" aria-pressed="true">Esta semana</button><button type="button" data-modo="total" aria-pressed="false">Desde el principio</button></div>
+      <div class="atajos" role="group" aria-label="Qué bando se ve"><button type="button" data-bando="0" aria-pressed="true">Todos</button><button type="button" data-bando="1" aria-pressed="false">Conejos</button><button type="button" data-bando="2" aria-pressed="false">Liebres</button></div>
+    </div>
+    <table class="tabla" id="tabla" hidden><thead><tr><th scope="col">Puesto</th><th scope="col">Jugador</th><th scope="col">Puntos</th><th scope="col" class="d">Depósito</th><th scope="col" class="d">Premio previsto</th></tr></thead><tbody id="filas"></tbody></table>
+    <p class="nota" id="clasN" role="status">Contando los jugadores…</p>
+  </div>
+</div></section>
+</div>
 </main>
 <footer class="pie"><div class="in">
-<nav aria-label="Pie de página"><a href="#jugar">Jugar</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a href="documentos.html#tokenomics">Tokenomics</a><a href="documentos.html#ruta">Hoja de ruta</a><a href="documentos.html#contratos">Contratos</a><a href="documentos.html#seguridad">Seguridad</a></nav>
+<nav aria-label="Pie de página"><a href="#jugar">Jugar</a><a href="#intercambio">Intercambio</a><a href="#clasificacion">Clasificación</a><a href="guia.html">Guía</a><a href="documentos.html">Documentos</a><a href="documentos.html#tokenomics">Tokenomics</a><a href="documentos.html#ruta">Hoja de ruta</a><a href="documentos.html#contratos">Contratos</a><a href="documentos.html#seguridad">Seguridad</a></nav>
 <!-- Contacto. Cuando existan la cuenta de X y el correo de Rabbit, poner aqui, igual en las tres paginas:
 <nav aria-label="Contacto"><a href="https://x.com/CUENTA" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:CORREO">CORREO</a></nav> -->
 <p>Red de pruebas Sepolia, sin dinero real. En esta prueba cada semana dura <span id="rD">1 hora</span>.</p><p id="contratos"></p>
@@ -511,6 +587,7 @@ async function leer(llamadas, bloque) {
   return out.map(palabras);
 }
 
+let vista = 'juego'; // pagina que se ve: juego, intercambio o clasificacion
 let conectada = null; // wallet conectada, con su direccion en .cuenta
 let E = null, J = null, jugador = '', desfase = 0, leido = 0, cargando = false, otra = false;
 const resultados = new Map();
@@ -525,14 +602,15 @@ async function leerJuego() {
   const r = await leer([g('0x78e97925'), g('0x57d775f8'), g('0xda0adedf'), g('0x204552ff'), g('0xfc60e8ce'), g('0xad470a60'),
     g('0xc7205973' + num(1)), g('0xc7205973' + num(2)), g('0x3b345b12' + num(1)), g('0x3b345b12' + num(2)),
     g('0xb6425fcb'), g('0x6b3ba233'), g('0xf920a94d'), g('0xc9e0706c'), g('0x8dd8e06f'), g('0x313c06a0'), g('0x18f7d862'), g('0x2cf5c0f4')], b.number);
-  const par = await leer([[POOL, '0x0dfe1681'], [POOL, '0xd21220a7'], [ROUTER, '0xad5c4648']], b.number);
+  const par = await leer([[POOL, '0x0dfe1681'], [POOL, '0xd21220a7'], [ROUTER, '0xad5c4648'], [POOL, '0x0902f1ac']], b.number);
+  if (par[3].length < 2) throw new Error('la pool no ha dado sus reservas');
   const rbtPrimero = par[0][0] === BigInt(RBT), weth = par[2][0]; // Uniswap ordena los dos tokens por direccion
   if (par[rbtPrimero ? 1 : 0][0] !== weth || par[rbtPrimero ? 0 : 1][0] !== BigInt(RBT)) throw new Error('la pool no es la de ETH y RBT de Uniswap');
   if (r[15][0] !== BigInt(POOL) || r[16][0] !== BigInt(RBT)) throw new Error('las tres direcciones no son del mismo despliegue');
   const eq = ([dep, puntos, ult]) => ({ dep, puntos, ult });
   const e = { bloque: b.number, hora: Number(BigInt(b.timestamp)), inicio: r[0][0], duracion: r[1][0], semanal: r[2][0], cerradas: r[3][0],
     perdedor: Number(r[4][0]), racha: r[5][0], c: eq(r[6]), l: eq(r[7]), fotoC: r[8][0], fotoL: r[9][0],
-    ganadorBps: r[10][0], bonoBps: r[11][0], minDerrotas: r[12][0], semanasAno: r[13][0], bajadaBps: r[14][0], semanasTemporada: r[17][0], rbtPrimero, weth, temporadas: new Map() };
+    ganadorBps: r[10][0], bonoBps: r[11][0], minDerrotas: r[12][0], semanasAno: r[13][0], bajadaBps: r[14][0], semanasTemporada: r[17][0], rbtPrimero, weth, poolRbt: par[3][rbtPrimero ? 0 : 1], poolEth: par[3][rbtPrimero ? 1 : 0], temporadas: new Map() };
   // Temporada sin cerrar, las ultimas terminadas, y la liquidez que cambiara de bando en la siguiente
   const act = e.cerradas / e.semanasTemporada, ts = [];
   for (let k = act > 12n ? act - 12n : 0n; k <= act; k++) ts.push(k);
@@ -547,13 +625,13 @@ async function leerJuego() {
 }
 async function leerJugador(a, e) {
   const [[dep, , ult], [lp], [rbt]] = await leer([[JUEGO, '0x5e5c06e2' + dir(a)], [POOL, '0x70a08231' + dir(a)], [RBT, '0x70a08231' + dir(a)]], e.bloque);
-  const [[permisoPool], [permisoJuego], [reserva0, reserva1], [poolLp], [enEspera, desde], [permisoLp]] = await leer([[RBT, '0xdd62ed3e' + dir(a) + dir(ROUTER)], [POOL, '0xdd62ed3e' + dir(a) + dir(JUEGO)],
-    [POOL, '0x0902f1ac'], [POOL, '0x18160ddd'], [JUEGO, '0x7a9262a2' + dir(a)], [POOL, '0xdd62ed3e' + dir(a) + dir(ROUTER)]], e.bloque);
-  const [poolRbt, poolEth] = e.rbtPrimero ? [reserva0, reserva1] : [reserva1, reserva0];
+  const [[permisoPool], [permisoJuego], [poolLp], [enEspera, desde], [permisoLp]] = await leer([[RBT, '0xdd62ed3e' + dir(a) + dir(ROUTER)], [POOL, '0xdd62ed3e' + dir(a) + dir(JUEGO)],
+    [POOL, '0x18160ddd'], [JUEGO, '0x7a9262a2' + dir(a)], [POOL, '0xdd62ed3e' + dir(a) + dir(ROUTER)]], e.bloque);
+  const [saldo] = await rpc([['eth_getBalance', [a, e.bloque]]]);
   const act = (BigInt(e.hora) - e.inicio) / e.duracion, ts = [], bandos = new Map();
   for (let k = (act > MAX_SEMANAS ? act - MAX_SEMANAS : 0n) / e.semanasTemporada; k <= act / e.semanasTemporada + 1n; k++) ts.push(k);
   (await leer(ts.map(k => [JUEGO, '0x0ae0e221' + dir(a) + num(k)]), e.bloque)).forEach(([x], i) => bandos.set(ts[i], Number(x)));
-  const j = { a, bandos, bando: bandos.get(act / e.semanasTemporada), dep, ult, lp, rbt, permisoPool, permisoJuego, permisoLp, poolRbt, poolLp, poolEth, enEspera, desde, semanas: new Map() };
+  const j = { a, bandos, bando: bandos.get(act / e.semanasTemporada), dep, ult, lp, rbt, permisoPool, permisoJuego, permisoLp, poolRbt: e.poolRbt, poolLp, poolEth: e.poolEth, eth: BigInt(saldo), enEspera, desde, semanas: new Map() };
   if (j.bando) {
     if (fijas.a !== a) fijas = { a, semanas: new Map() };
     const memo = fijas.semanas, ns = [];
@@ -601,9 +679,9 @@ async function contar(e) {
     const g = new Map();
     for (const x of eventos) {
       if (x.b > fin) continue;
-      let j = g.get(x.quien); if (!j) g.set(x.quien, j = { dep: 0n, bandos: new Map() });
+      let j = g.get(x.quien); if (!j) g.set(x.quien, j = { dep: 0n, movs: 0, bandos: new Map() });
       if (x.t === 'entra') j.bandos.set(-1n, Number(x.v)); else if (x.t === 'cambia') j.bandos.set(x.s, Number(x.v));
-      else j.dep += x.t === 'mete' ? x.v : -x.v;
+      else { j.dep += x.t === 'mete' ? x.v : -x.v; j.movs++; }
     }
     const m = Juego.calcular(e, BigInt(e.hora)), suma = [0n, 0n, 0n];
     for (const j of g.values()) suma[bandoDe(j, m.temporada)] += j.dep;
@@ -611,9 +689,76 @@ async function contar(e) {
     // Si algun bando no cuadra con sus depositos en el contrato, faltan eventos: se empieza de cero en vez de ensenar un numero falso
     if (suma[0] || suma[1] !== m.depC || suma[2] !== m.depL) { eventos = []; hasta = BLOQUE_JUEGO - 1; throw new Error('el recuento no cuadra'); }
     gente = [...g].filter(([, j]) => j.dep > 0n); falloGente = false;
+    if (vista === 'clasificacion') await leerClasificacion(e, g, m);
   } catch { falloGente = true; }
   contando = false;
   if (E) pintar();
+}
+// ---- Clasificacion: solo lectura. Los puntos salen del contrato y avanzan solos con el deposito de cada uno ----
+const MAX_FILAS = 100, MAX_LEIDOS = 400;
+const puntosDe = new Map(); // wallet -> { movs, dep, puntos, ult, semanas }
+let clas = null, falloClas = false, modo = 'semana', verBando = 0, tablaPintada = '';
+async function leerClasificacion(e, g, m) {
+  try {
+    let lista = [...g].filter(([q, j]) => j.movs && /^0x0{24}[0-9a-f]{40}$/.test(q));
+    const todos = lista.length;
+    if (todos > MAX_LEIDOS) lista = lista.sort((a, b) => a[1].dep < b[1].dep ? 1 : a[1].dep > b[1].dep ? -1 : 0).slice(0, MAX_LEIDOS);
+    // Mientras una wallet no deposite ni retire, sus puntos se calculan sin volver a preguntar
+    const faltan = lista.filter(([q, j]) => puntosDe.get(q)?.movs !== j.movs), t = BigInt(e.hora);
+    const r = await leer(faltan.flatMap(([q]) => { const a = '0x' + q.slice(26); return [[JUEGO, '0x5e5c06e2' + dir(a)], [JUEGO, '0x26f696ba' + dir(a) + num(m.actual)]]; }), e.bloque);
+    faltan.forEach(([q, j], i) => { const [dep, puntos, ult] = r[2 * i]; puntosDe.set(q, { movs: j.movs, dep, puntos, ult, semanas: new Map([[m.actual, { puntos: r[2 * i + 1][0] }]]) }); });
+    const filas = lista.map(([q, j]) => ({ a: '0x' + q.slice(26), bandos: j, ...puntosDe.get(q) }));
+    // La suma de los jugadores tiene que dar justo los puntos de cada bando en el contrato. Si no, no se ensena
+    const suma = [0n, 0n, 0n];
+    for (const j of filas) suma[bandoDe(j.bandos, m.temporada)] += Juego.puntosJugador(e, j, m.actual, t);
+    if (todos <= MAX_LEIDOS && (suma[1] !== m.c || suma[2] !== m.l)) { puntosDe.clear(); throw new Error('los puntos no cuadran'); }
+    clas = { filas, todos }; falloClas = false;
+  } catch { falloClas = true; }
+}
+const orden = (a, b) => a.p < b.p ? 1 : a.p > b.p ? -1 : a.a < b.a ? -1 : 1;
+function clasificacion(m, t) {
+  if (vista !== 'clasificacion') return;
+  const mi = jugador.toLowerCase(), semana = modo === 'semana', soy = mia() ? 'Tu wallet' : 'La dirección que miras';
+  if (!clas) {
+    pon('clasN', falloClas || falloGente ? 'Ahora mismo no se puede leer la clasificación. Se vuelve a intentar sola cada pocos segundos.' : 'Contando los jugadores…');
+    pon('miPuesto', ''); pon('miTexto', mi ? 'Buscando el puesto…' : 'Conecta tu wallet y aquí verás en qué puesto vas.');
+    return;
+  }
+  const todas = clas.filas.map(j => ({ ...j, b: bandoDe(j.bandos, m.temporada), p: semana ? Juego.puntosJugador(E, j, m.actual, t) : j.puntos + (t > j.ult ? j.dep * (t - j.ult) : 0n) })).filter(j => j.b && j.p > 0n).sort(orden);
+  // Con los mismos puntos, el mismo puesto
+  const numerar = l => { let n = 0; return l.map((j, i) => ({ ...j, n: i && l[i - 1].p === j.p ? n : n = i + 1 })); };
+  const general = numerar(todas), lista = verBando ? numerar(todas.filter(j => j.b === verBando)) : general;
+  let ver = lista.slice(0, MAX_FILAS); const mio = lista.find(j => j.a === mi);
+  if (mio && !ver.includes(mio)) ver = [...ver, mio];
+  const clave = [modo, verBando, mi, !!mia(), ...ver.map(j => j.a + j.b)].join('|');
+  if (clave !== tablaPintada) {
+    tablaPintada = clave;
+    $('tabla').querySelector('th:last-child').hidden = !semana;
+    $('filas').replaceChildren(...ver.map(j => {
+      const tr = el('tr', j.a === mi ? 'yo' : ''), quien = el('div', 'quien'), cara = el('canvas'), txt = el('div'), code = el('code', '', j.a.slice(0, 6) + '…' + j.a.slice(-4)), c = [el('td'), el('td'), el('td', 'p'), el('td', 'd'), el('td', 'd')];
+      cara.setAttribute('aria-hidden', 'true'); Pradera.retrato(cara, j.b - 1); code.title = j.a;
+      txt.append(code, el('span', 'q ' + CLASE[j.b], j.a === mi && mia() ? NOMBRE[j.b] + ', eres tú' : NOMBRE[j.b])); quien.append(cara, txt);
+      c[0].append(el('span', 'pu')); c[1].append(quien); c[4].hidden = !semana; tr.append(...c); return tr;
+    }));
+  }
+  ver.forEach((j, i) => {
+    const c = $('filas').children[i].children, pu = c[0].firstChild, cl = 'pu' + (j.n < 4 ? ' m' + j.n : ''), poner = (x, v) => { if (x.textContent !== v) x.textContent = v; };
+    poner(pu, '' + j.n); if (pu.className !== cl) pu.className = cl;
+    poner(c[2], f(pts(j.p))); poner(c[3], f(uds(j.dep), 4) + ' LP');
+    if (semana) poner(c[4], f(uds(Juego.premio(E, j.b, { n: m.actual, c: m.finalC, l: m.finalL, gana: m.ganaFinal }, Juego.puntosJugador(E, j, m.actual, m.fin)))) + ' RBT');
+  });
+  $('tabla').hidden = !ver.length;
+  pon('clasN', (!lista.length ? (semana ? 'Todavía no hay nadie con puntos esta semana.' : 'Todavía no hay nadie con puntos.') : (semana ? 'Los puntos de la semana vuelven a cero cuando empieza la siguiente.' + ($('tabla').querySelector('th:last-child').offsetWidth ? ' El premio previsto cuenta con que nadie mueva su depósito.' : '') : 'Suma los puntos de todas las semanas de este juego, aunque ya se hayan cobrado los premios. El bando es el de ahora.'))
+    + (lista.length > MAX_FILAS ? ' Se ven los ' + MAX_FILAS + ' primeros de ' + f(lista.length, 0) + '.' : '') + (clas.todos > MAX_LEIDOS ? ' Hay ' + f(clas.todos, 0) + ' wallets y solo se cuentan las ' + MAX_LEIDOS + ' con más depósito.' : '')
+    + ' Cada fila es una wallet, y una persona puede tener varias.' + (falloClas || falloGente ? ' Ahora mismo no se puede actualizar, así que puede faltar algún cambio reciente.' : ''));
+  const yo = general.find(j => j.a === mi);
+  pon('miTitulo', mi && !mia() ? 'El puesto que miras' : 'Tu puesto');
+  pon('miPuesto', yo ? yo.n + '.º' : '');
+  if (!mi) return pon('miTexto', 'Conecta tu wallet y aquí verás en qué puesto vas.');
+  if (!yo) return pon('miTexto', soy + (semana ? ' no tiene puntos esta semana.' : ' no tiene puntos en este juego.') + ' Se consiguen depositando en la página Jugar.');
+  const suyos = todas.filter(j => j.b === yo.b), enBando = numerar(suyos).find(j => j.a === mi).n, delante = general.filter(j => j.p > yo.p).pop(), detras = general.find(j => j.p < yo.p);
+  pon('miTexto', 'De ' + f(general.length, 0) + (general.length === 1 ? ' wallet' : ' wallets') + ' con puntos. En ' + (yo.b === 1 ? 'los Conejos' : 'las Liebres') + ', ' + enBando + '.º de ' + f(suyos.length, 0) + '. '
+    + (delante ? 'Faltan ' + f(pts(delante.p - yo.p)) + ' puntos para alcanzar el puesto ' + delante.n + '.' : detras ? 'Va en cabeza, con ' + f(pts(yo.p - detras.p)) + ' puntos de ventaja.' : 'Va en cabeza.'));
 }
 const prado = Pradera.crear($('campo'));
 let pradoPintado = '';
@@ -685,7 +830,9 @@ function pintar() {
   pon('estado', 'Sepolia, datos de hace ' + (seg < 60 ? seg + ' s' : Math.round(seg / 60) + ' min'));
   ficha(m, t);
   cobro(m, t);
-  try { animales(m); } catch {} // el dibujo nunca puede parar lo demas
+  // Ni el dibujo ni la clasificacion pueden parar lo demas
+  try { animales(m); } catch {}
+  try { clasificacion(m, t); } catch {}
 }
 function ficha(m, t) {
   $('ficha').hidden = !J;
@@ -821,7 +968,8 @@ function campo(id, texto, valor, alCambiar, todo) {
 function zona(id, datos, contenido) {
   const c = $(id), p = paso.zona === id ? paso : { fase: null };
   c.hidden = !mia() || (!datos && !p.fase);
-  const clave = [c.hidden, datos, p.fase, p.msg, p.hash].join('|');
+  const ocupada = paso.zona !== id && ['mirando', 'wallet', 'espera', 'atasco'].includes(paso.fase); // solo una transaccion a la vez
+  const clave = [c.hidden, ocupada, datos, p.fase, p.msg, p.hash].join('|');
   if (clave === pintado[id]) return;
   pintado[id] = clave;
   const hijos = [];
@@ -834,6 +982,10 @@ function zona(id, datos, contenido) {
   else {
     if (p.fase) hijos.push(el('p', '', p.msg));
     if (datos) hijos.push(...contenido());
+    if (datos && ocupada) {
+      hijos.forEach(x => (x.matches('button') ? [x] : x.querySelectorAll('button')).forEach(b => { b.disabled = true; }));
+      hijos.push(el('p', '', paso.fase === 'atasco' ? 'Recarga la página antes de seguir.' : 'Espera a que termine la transacción que tienes en marcha.'));
+    }
   }
   if (p.hash) { const a = el('a', '', 'Ver la transacción en Etherscan'); a.href = 'https://sepolia.etherscan.io/tx/' + p.hash; a.target = '_blank'; a.rel = 'noopener noreferrer'; hijos.push(a); }
   c.replaceChildren(...hijos);
@@ -858,16 +1010,10 @@ function cobro(m, t) {
   const ret = mia() && J.bando ? retirar(!['cerrar', 'puntos'].includes(sig?.tipo)) : null;
   zona('retiro', ret ? J.dep + '|' + ret.texto + ret.opciones.map(o => o.boton) + retirada : '', () => [el('h3', '', 'Retirar del juego'), ...(ret.fijo ? [] : campo('retirada', 'LP que quieres retirar', retirada, v => { retirada = v; }, J.dep)),
     el('p', '', ret.texto), ...ret.opciones.map(o => bot(o.boton, () => revisar(o, 'retiro'), 'sec'))]);
-  $('cambioN').hidden = !!mia();
-  pon('cambioN', conectada ? 'Estás mirando otra dirección. Pulsa Desconectar y vuelve a conectar para usar la tuya.' : 'Conecta tu wallet para usar la pool de Uniswap.');
   const sal = mia() ? salir() : null;
   zona('salida', sal ? J.lp + '|' + sal.texto + salida + sal.opciones.map(o => o.boton) : '', () => [el('h3', '', 'Sacar tu liquidez de la pool'),
     ...campo('sacaLp', 'LP que quieres sacar (vacío = todos)', salida, v => { salida = v.trim(); }, J.lp), el('p', '', sal.texto), ...sal.opciones.map(o => bot(o.boton, () => revisar(o, 'salida'), 'sec'))]);
-  const cam = mia() ? cambiar() : null;
-  zona('cambio', cam ? J.rbt + '|' + compra + cantidad + cam.texto + cam.opciones.map(o => o.boton + o.texto) : '', () => [
-    ...campo('cantidad', compra ? 'ETH que quieres cambiar por RBT' : 'RBT que quieres cambiar por ETH', cantidad, v => { cantidad = v; }, compra ? 0n : J.rbt), el('p', '', cam.texto),
-    ...cam.opciones.map(o => bot(o.boton, () => revisar(o, 'cambio'))),
-    bot(compra ? 'Prefiero cambiar RBT por ETH' : 'Prefiero cambiar ETH por RBT', () => { compra = !compra; cantidad = compra ? '0,0001' : '1000'; if (paso.zona === 'cambio' && ['fin', 'error'].includes(paso.fase)) paso = { fase: null }; pintar(); }, 'sec')]);
+  intercambio();
 }
 let salida = '';
 function salir() {
@@ -883,20 +1029,45 @@ function salir() {
 }
 let compra = true, cantidad = '0,0001', retirada = '0,1';
 const rbtTxt = x => f(uds(x), 2) + ' RBT';
+// Las mismas cuentas que hace Uniswap. Sin wallet tambien se puede mirar cuanto saldria
 function cambiar() {
-  const n = compra ? aWei(cantidad) : exacta(cantidad, J.rbt, 2), [entra, sale] = compra ? [J.poolEth, J.poolRbt] : [J.poolRbt, J.poolEth], ver = compra ? eth : rbtTxt, ver2 = compra ? rbtTxt : eth;
-  if (!n) return { texto: 'Escribe una cantidad mayor que 0.', opciones: [] };
-  if (!compra && n > J.rbt) return { texto: 'Solo tienes ' + rbtTxt(J.rbt) + '.', opciones: [] };
-  if (n > entra) return { texto: 'Es demasiado para esta pool. El máximo aquí es ' + ver(entra) + '.', opciones: [] };
+  const mio = mia() ? J : null, n = compra || !mio ? aWei(cantidad) : exacta(cantidad, mio.rbt, 2);
+  const [entra, sale] = compra ? [E.poolEth, E.poolRbt] : [E.poolRbt, E.poolEth], ver = compra ? eth : rbtTxt, ver2 = compra ? rbtTxt : eth;
+  if (!n) return { texto: 'Escribe una cantidad mayor que 0.' };
+  if (n > entra) return { texto: 'Es demasiado para esta pool. El máximo aquí es ' + ver(entra) + '.' };
   const c = n * 997n, da = c * sale / (entra * 1000n + c), min = da * 99n / 100n;
-  if (!min) return { texto: 'Esa cantidad es demasiado pequeña.', opciones: [] };
-  const peor = 100 - pc(da * entra, n * sale);
-  const texto = 'Recibes unos ' + ver2(da) + '. Entre la comisión del 0,3 % y el efecto en el precio, pierdes un ' + f(peor, 1) + ' % frente al precio actual' + (peor > 5 ? ': es mucho, prueba con menos.' : '.');
-  if (!compra && J.permisoPool < n) return { texto: texto + ' Son 2 pasos: primero el permiso y después el cambio.', opciones: [{ a: RBT, data: '0x095ea7b3' + dir(ROUTER) + num(n), boton: 'Paso 1 de 2: dar permiso para ' + ver(n), hecho: 'Permiso dado. Todavía no has cambiado nada: falta el paso 2.',
-    texto: 'Permite que Uniswap recoja como máximo ' + ver(n) + ' de tu wallet. Todavía no mueve nada.' }] };
-  return { texto, opciones: [{ a: ROUTER, valor: compra ? n : 0n, data: () => compra ? comprarRbt(min) : venderRbt(n, min), boton: (compra ? '' : 'Paso 2 de 2: ') + (compra ? 'Cambiar ' : 'cambiar ') + ver(n), hecho: 'Cambio hecho.',
-    texto: 'Envía ' + ver(n) + ' a la pool de Uniswap y recibes unos ' + ver2(da) + ', como mínimo ' + ver2(min) + '. Si no se cumple o pasan 20 minutos, se cancela sola.' }] };
+  if (!min) return { texto: 'Esa cantidad es demasiado pequeña.' };
+  const peor = 100 - pc(da * entra, n * sale), q = { da, min, peor, comision: n * 3n / 1000n, ver, ver2, texto: peor > 5 ? 'Pierdes mucho en este cambio. Prueba con menos cantidad.' : '' };
+  if (!mio) return q;
+  const tengo = compra ? mio.eth : mio.rbt;
+  if (n > tengo) return { ...q, texto: 'Solo tienes ' + ver(tengo) + '.' };
+  if (!compra && mio.permisoPool < n) return { ...q, nota: 'Son 2 pasos: primero el permiso y después el cambio.', opcion: { a: RBT, data: '0x095ea7b3' + dir(ROUTER) + num(n), boton: 'Paso 1 de 2: dar permiso para ' + ver(n), hecho: 'Permiso dado. Todavía no has cambiado nada: falta el paso 2.',
+    texto: 'Permite que Uniswap recoja como máximo ' + ver(n) + ' de tu wallet. Todavía no mueve nada.' } };
+  return { ...q, opcion: { a: ROUTER, valor: compra ? n : 0n, data: () => compra ? comprarRbt(min) : venderRbt(n, min), boton: (compra ? 'Cambiar ' : 'Paso 2 de 2: cambiar ') + ver(n), hecho: 'Cambio hecho.',
+    texto: 'Envía ' + ver(n) + ' a la pool de Uniswap y recibes unos ' + ver2(da) + ', como mínimo ' + ver2(min) + '. Si no se cumple o pasan 20 minutos, se cancela sola.' } };
 }
+function intercambio() {
+  const yo = mia() ? J : null, q = cambiar(), [a, b] = compra ? ['ETH', 'RBT'] : ['RBT', 'ETH'], saldo = x => yo ? 'Tienes ' + (x === 'ETH' ? eth(yo.eth) : rbtTxt(yo.rbt)) : '';
+  // Con una transaccion en marcha no se puede tocar la cantidad: lo que se ve es lo que se envia
+  const enMarcha = paso.zona === 'cambio' && paso.fase && !['fin', 'error'].includes(paso.fase);
+  $('cantidad').disabled = $('girar').disabled = $('todoRbt').disabled = !!enMarcha;
+  pon('monedaDa', a); pon('monedaRe', b); pon('saldoDa', saldo(a)); pon('saldoRe', saldo(b)); $('todoRbt').hidden = compra || !yo?.rbt;
+  if (!enMarcha) {
+    pon('recibes', q.da ? q.ver2(q.da).replace(/ \w+$/, '') : '–'); pon('cambioT', q.texto);
+    $('cuentas').hidden = !q.da;
+    if (q.da) { pon('cMin', q.ver2(q.min)); pon('cCom', q.ver(q.comision)); pon('cPeor', f(q.peor, 1) + ' % menos'); }
+  }
+  pon('pPrecio', E.poolEth ? '1 ETH = ' + f(Number(E.poolRbt) / Number(E.poolEth), 0) + ' RBT' : 'Sin liquidez'); pon('pEth', eth(E.poolEth)); pon('pRbt', rbtTxt(E.poolRbt));
+  $('cambioN').hidden = !!yo;
+  pon('cambioN', enMarco ? 'Para cambiar, abre Rabbit directamente en tu navegador.' : conectada && jugador.toLowerCase() !== conectada.cuenta.toLowerCase() ? 'Estás mirando otra dirección. Pulsa Desconectar y vuelve a conectar para usar la tuya.' : conectada ? 'Leyendo tu wallet…' : 'Conecta tu wallet para poder cambiar.');
+  // La cantidad exacta va en la clave: dos cantidades distintas pueden verse igual al redondear
+  const o = yo && q.opcion;
+  zona('cambio', o ? [compra, cantidad, yo.rbt, q.min, o.boton, o.texto].join('|') : '', () => [...(q.nota ? [el('p', '', q.nota)] : []), bot(o.boton, () => revisar(o, 'cambio'))]);
+}
+function tocarCambio() { if (paso.zona === 'cambio' && ['fin', 'error'].includes(paso.fase)) paso = { fase: null }; pintar(); }
+$('cantidad').addEventListener('input', () => { cantidad = $('cantidad').value; tocarCambio(); });
+$('girar').addEventListener('click', () => { compra = !compra; cantidad = $('cantidad').value = compra ? '0,0001' : '1000'; tocarCambio(); });
+$('todoRbt').addEventListener('click', () => { if (!mia()) return; cantidad = $('cantidad').value = aTexto(J.rbt); tocarCambio(); });
 const espera = () => dur(Number(E.duracion));
 const fecha = x => new Date(Number(x) * 1000).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 // Retirar son dos transacciones: pedirlo y, pasada la espera, recogerlo
@@ -918,20 +1089,24 @@ function retirar(puedePedir) {
   }
   return { texto: partes.join(' '), opciones };
 }
+// Al cambiar de direccion o perder la cuenta se deja lo que aun no se ha pedido a la wallet. Lo ya pedido sigue su curso
+const soltar = () => { if (['mirando', 'revisar', 'fin', 'error'].includes(paso.fase)) paso = { fase: null }; };
 const poner = p => { paso = { ...p, zona: p.zona || paso.zona }; pintar(); };
 async function revisar(tx, z) {
   if (paso.fase && !['revisar', 'fin', 'error'].includes(paso.fase)) return;
   const de = conectada.cuenta;
   poner({ fase: 'mirando', zona: z });
+  const este = paso; // si se suelta mientras se comprueba, el resultado ya no vale
   try {
     // Se fijan aqui destino, datos y valor: lo que se simula es lo que se envia
     tx = { ...tx, a: tx.a || JUEGO, valor: tx.valor || 0n, data: typeof tx.data === 'function' ? tx.data() : tx.data };
     const ll = { from: de, to: tx.a, data: tx.data, value: '0x' + tx.valor.toString(16) };
     const [, gas, precio, saldo] = await rpc([['eth_call', [ll, 'latest']], ['eth_estimateGas', [ll]], ['eth_gasPrice', []], ['eth_getBalance', [de, 'latest']]]);
     const coste = BigInt(gas) * BigInt(precio);
+    if (paso !== este) return;
     if (BigInt(saldo) < coste + tx.valor) throw new Error('no tienes ETH de Sepolia suficiente. Es gratis: la guía explica cómo conseguirlo');
     poner({ fase: 'revisar', tx, de, msg: 'Simulada y funciona. Comisión de red aproximada: ' + (Number(coste) / 1e18).toLocaleString('es-ES', { maximumSignificantDigits: 2 }) + ' ETH de Sepolia, sin valor real. Una vez confirmada no se puede deshacer.' });
-  } catch (err) { poner({ fase: 'error', msg: 'No se ha enviado nada. La comprobación ha fallado: ' + err.message }); }
+  } catch (err) { if (paso === este) poner({ fase: 'error', msg: 'No se ha enviado nada. La comprobación ha fallado: ' + err.message }); }
 }
 async function enviar() {
   if (paso.fase !== 'revisar') return;
@@ -991,16 +1166,16 @@ function botones() {
 }
 function usar(w, cuentas) {
   const a = cuentas?.[0];
-  if (!a) { conectada = null; recordar(null); botones(); return; }
+  if (!a) { conectada = null; soltar(); recordar(null); botones(); pintar(); return; }
   conectada = w; w.cuenta = a; recordar(w.id); botones();
-  if (['revisar', 'fin', 'error'].includes(paso.fase)) paso = { fase: null };
+  soltar();
   pon('wEstado', 'Conectado con ' + w.nombre + ': ' + a.slice(0, 8) + '…' + a.slice(-6));
   elegir(a);
 }
 async function conectar(w) {
-  pon('errj', '');
+  pon('wEstado', '');
   try { usar(w, await w.p.request({ method: 'eth_requestAccounts' })); }
-  catch (err) { pon('errj', err?.code === 4001 ? 'Has cancelado la conexión.' : err?.code === -32002 ? 'La wallet ya tiene una petición abierta. Ábrela para responder.' : 'La wallet no ha respondido. Desbloquéala y prueba otra vez.'); }
+  catch (err) { pon('wEstado', err?.code === 4001 ? 'Has cancelado la conexión.' : err?.code === -32002 ? 'La wallet ya tiene una petición abierta. Ábrela para responder.' : 'La wallet no ha respondido. Desbloquéala y prueba otra vez.'); }
 }
 function anadir(id, nombre, p) {
   if (enMarco || !p?.request || wallets.has(id) || [...wallets.values()].some(w => w.p === p)) return;
@@ -1016,15 +1191,36 @@ $('olvidar').addEventListener('click', () => {
   // En un ordenador compartido no debe quedar la ultima direccion
   try { localStorage.removeItem('rabbit-jugador'); } catch {}
   jugador = ''; J = null; $('direccion').value = '';
-  if (['revisar', 'fin', 'error'].includes(paso.fase)) paso = { fase: null };
+  soltar();
   botones(); pintar();
 });
+
+// ---- Paginas: juego, intercambio y clasificacion. Es un solo archivo para no perder la wallet al pasar de una a otra ----
+const PAGINAS = new Map([['juego', 'Rabbit: Conejos contra Liebres'], ['intercambio', 'Intercambio de ETH y RBT: Rabbit'], ['clasificacion', 'Clasificación: Rabbit']]);
+function irA() {
+  const h = location.hash.slice(1), v = h !== 'juego' && PAGINAS.has(h) ? h : 'juego', cambia = v !== vista;
+  vista = v; document.title = PAGINAS.get(v);
+  document.querySelectorAll('[data-vista]').forEach(x => { x.hidden = !x.dataset.vista.split(' ').includes(v); });
+  document.querySelector('[data-hueco=' + v + ']').append($('cajaWallet'));
+  document.querySelectorAll('.cabecera nav a[href^="#"]').forEach(a => { if (a.hash === '#' + (v === 'juego' ? 'jugar' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v !== 'juego' || h === 'inicio') scrollTo(0, 0); else if (h === 'jugar') $('jugar').scrollIntoView(); else if (cambia) scrollTo(0, 0);
+  if (!E) return;
+  pintar();
+  if (cambia && v === 'clasificacion') cargar();
+}
+window.addEventListener('hashchange', irA);
+document.querySelectorAll('[data-modo],[data-bando]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.modo) modo = b.dataset.modo; else verBando = Number(b.dataset.bando);
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); pintar();
+}));
+// Al recargar, algunos navegadores conservan lo escrito
+$('cantidad').value = cantidad;
 
 // ---- Arranque ----
 function elegir(a) {
   a = a.trim();
   if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { pon('errj', 'Esa dirección no es válida. Empieza por 0x y tiene 42 caracteres en total.'); return; }
-  pon('errj', ''); $('direccion').value = a; jugador = a; J = null; pintar();
+  pon('errj', ''); soltar(); $('direccion').value = a; jugador = a; J = null; pintar();
   try { localStorage.setItem('rabbit-jugador', a); } catch {}
   cargar();
 }
@@ -1035,6 +1231,7 @@ $('reintentar').addEventListener('click', cargar);
   const k = el('a', '', n); k.href = 'https://sepolia.etherscan.io/address/' + a; k.target = '_blank'; k.rel = 'noopener noreferrer';
   $('contratos').append(i ? ', ' : 'Contratos en Etherscan: ', k);
 });
+irA();
 let guardado = ''; try { guardado = localStorage.getItem('rabbit-jugador') || ''; } catch {}
 if (/^0x[0-9a-fA-F]{40}$/.test(guardado)) elegir(guardado); else cargar();
 botones();
